@@ -1,0 +1,29 @@
+name: Delete All Releases And Tags
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type DELETE to confirm
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  reset:
+    if: inputs.confirm == 'DELETE'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Delete releases
+        run: |
+          gh api --paginate "repos/$REPO/releases" -q '.[].id' > ids
+          while read -r id; do gh api -X DELETE "repos/$REPO/releases/$id"; done < ids
+
+      - name: Delete tags
+        run: |
+          gh api --paginate "repos/$REPO/git/matching-refs/tags" -q '.[].ref' > refs
+          while read -r ref; do gh api -X DELETE "repos/$REPO/git/$ref"; done < refs
