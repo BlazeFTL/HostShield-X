@@ -59,6 +59,8 @@ import com.hostshield.ui.HostShieldTestTags
 import com.hostshield.ui.components.HostShieldFilterChip
 import com.hostshield.ui.components.HostShieldPanelHeader
 import com.hostshield.ui.components.HostShieldScreenHeader
+import com.hostshield.ui.components.HostShieldIconBadge
+import com.hostshield.ui.components.HostShieldSwitch
 import com.hostshield.ui.components.HostShieldStatusBanner
 import com.hostshield.ui.screens.home.GlassCard
 import com.hostshield.ui.theme.*
@@ -325,7 +327,7 @@ fun SettingsScreen(
             SettingsSection(stringResource(R.string.section_battery), Icons.Filled.BatteryAlert, Yellow) {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(14.dp),
                     color = Yellow.copy(alpha = 0.08f)
                 ) {
                     Row(
@@ -337,8 +339,8 @@ fun SettingsScreen(
                         Text(
                             stringResource(R.string.settings_battery_warning),
                             color = Yellow,
-                            fontSize = 11.sp,
-                            lineHeight = 14.sp,
+                            fontSize = 12.sp,
+                            lineHeight = 17.sp,
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -355,17 +357,17 @@ fun SettingsScreen(
                     Spacer(Modifier.height(4.dp))
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(14.dp),
                         color = Peach.copy(alpha = 0.08f)
                     ) {
                         Row(modifier = Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Filled.PhoneAndroid, null, tint = Peach, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(8.dp))
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(stringResource(R.string.settings_oem_detected, state.oemBatteryKiller.orEmpty()), color = Peach, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                                Text(stringResource(R.string.settings_oem_detected, state.oemBatteryKiller.orEmpty()), color = Peach, fontSize = 13.sp, fontWeight = FontWeight.Medium)
                                 Text(
                                     stringResource(R.string.settings_oem_whitelist_hint),
-                                    color = TextDim, fontSize = 10.sp, lineHeight = 13.sp
+                                    color = TextDim, fontSize = 12.sp, lineHeight = 16.sp
                                 )
                             }
                         }
@@ -388,11 +390,11 @@ fun SettingsScreen(
                         val selected = state.scheduleMode == key
                         Surface(
                             onClick = { viewModel.setScheduleMode(key) },
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(14.dp),
                             color = if (selected) Sky.copy(alpha = 0.12f) else Surface2
                         ) {
                             Text(label, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                                color = if (selected) Sky else TextDim, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                                color = if (selected) Sky else TextDim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -407,21 +409,21 @@ fun SettingsScreen(
                 ) {
                     Column(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(14.dp))
                             .clickable { editingScheduleStart = true }
                             .padding(horizontal = 8.dp, vertical = 4.dp)
                     ) {
-                        Text(stringResource(R.string.label_start), color = TextDim, fontSize = 10.sp)
+                        Text(stringResource(R.string.label_start), color = TextDim, fontSize = 12.sp)
                         Text(state.scheduleStart, color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.Medium)
                     }
                     Icon(Icons.AutoMirrored.Filled.ArrowForward, null, tint = TextDim, modifier = Modifier.padding(top = 12.dp).size(16.dp))
                     Column(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(14.dp))
                             .clickable { editingScheduleEnd = true }
                             .padding(horizontal = 8.dp, vertical = 4.dp)
                     ) {
-                        Text(stringResource(R.string.label_end), color = TextDim, fontSize = 10.sp)
+                        Text(stringResource(R.string.label_end), color = TextDim, fontSize = 12.sp)
                         Text(state.scheduleEnd, color = TextPrimary, fontSize = 16.sp, fontWeight = FontWeight.Medium)
                     }
                 }
@@ -451,7 +453,7 @@ fun SettingsScreen(
                 Text(
                     if (state.scheduleMode == "block") "Blocking is active ${state.scheduleStart} - ${state.scheduleEnd}"
                     else "Blocking is paused ${state.scheduleStart} - ${state.scheduleEnd} (bedtime mode)",
-                    color = TextDim, fontSize = 10.sp
+                    color = TextDim, fontSize = 12.sp
                 )
             }
         }
@@ -599,15 +601,15 @@ fun SettingsScreen(
                     Text(
                         stringResource(R.string.settings_diagnostic_ready_summary, diagState.fileName),
                         color = TextSecondary,
-                        fontSize = 11.sp,
-                        lineHeight = 15.sp,
+                        fontSize = 12.sp,
+                        lineHeight = 17.sp,
                         modifier = Modifier.padding(vertical = 2.dp)
                     )
                     Text(
                         diagState.privacyNotice,
                         color = Peach,
-                        fontSize = 11.sp,
-                        lineHeight = 15.sp,
+                        fontSize = 12.sp,
+                        lineHeight = 17.sp,
                         modifier = Modifier.padding(vertical = 2.dp)
                     )
                     FlowRow(
@@ -618,32 +620,29 @@ fun SettingsScreen(
                         OutlinedButton(
                             onClick = { viewModel.shareDiagnosticReport() },
                             modifier = Modifier.heightIn(min = 44.dp),
-                            shape = RoundedCornerShape(8.dp),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = Teal)
                         ) {
                             Icon(Icons.Filled.Share, null, modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text("${stringResource(R.string.action_share)} (${sizeKb} KB)", fontSize = 11.sp)
+                            Text("${stringResource(R.string.action_share)} (${sizeKb} KB)", fontSize = 12.sp)
                         }
                         OutlinedButton(
                             onClick = { diagnosticSaveLauncher.launch(diagState.fileName) },
                             modifier = Modifier.heightIn(min = 44.dp),
-                            shape = RoundedCornerShape(8.dp),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = Blue)
                         ) {
                             Icon(Icons.Filled.Save, null, modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text(stringResource(R.string.action_save_as), fontSize = 11.sp)
+                            Text(stringResource(R.string.action_save_as), fontSize = 12.sp)
                         }
                         OutlinedButton(
                             onClick = { viewModel.dismissDiagnosticExport() },
                             modifier = Modifier.heightIn(min = 44.dp),
-                            shape = RoundedCornerShape(8.dp),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = TextDim)
                         ) {
                             Icon(Icons.Filled.Close, null, modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(4.dp))
-                            Text(stringResource(R.string.action_discard), fontSize = 11.sp)
+                            Text(stringResource(R.string.action_discard), fontSize = 12.sp)
                         }
                     }
                 }
@@ -672,13 +671,12 @@ fun SettingsScreen(
                     onClick = { viewModel.exportStatsCsv() },
                     enabled = !isExportingCsv,
                     modifier = Modifier.weight(1f).heightIn(min = 44.dp),
-                    shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Yellow)
                 ) {
                     if (isExportingCsv) CircularProgressIndicator(Modifier.size(14.dp), color = Yellow, strokeWidth = 1.5.dp)
                     else Icon(Icons.Filled.TableChart, null, modifier = Modifier.size(15.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text(stringResource(R.string.action_export_csv), fontSize = 11.sp)
+                    Text(stringResource(R.string.action_export_csv), fontSize = 12.sp)
                 }
             }
             csvMessage?.let { msg ->
@@ -686,8 +684,8 @@ fun SettingsScreen(
                 Text(
                     msg,
                     color = if (isError) Red else TextDim,
-                    fontSize = 11.sp,
-                    lineHeight = 15.sp,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp,
                     modifier = Modifier.padding(top = 2.dp),
                 )
             }
@@ -695,14 +693,14 @@ fun SettingsScreen(
 
         // Appearance
         SettingsSection(stringResource(R.string.section_appearance), Icons.Filled.Visibility, Mauve) {
-            Text(stringResource(R.string.label_theme_mode), color = TextDim, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
+            Text(stringResource(R.string.label_theme_mode), color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
             Spacer(Modifier.height(6.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("dark" to stringResource(R.string.theme_dark), "light" to stringResource(R.string.theme_light), "system" to stringResource(R.string.theme_system)).forEach { (key, label) ->
                     FilterChip(
                         selected = state.themeMode == key,
                         onClick = { viewModel.setThemeMode(key) },
-                        label = { Text(label, fontSize = 12.sp) }
+                        label = { Text(label, fontSize = 13.sp) }
                     )
                 }
             }
@@ -738,7 +736,7 @@ fun SettingsScreen(
             }
 
             Spacer(Modifier.height(12.dp))
-            Text(stringResource(R.string.label_accent_color), color = TextDim, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
+            Text(stringResource(R.string.label_accent_color), color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
             Spacer(Modifier.height(6.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val colors = listOf(
@@ -756,7 +754,7 @@ fun SettingsScreen(
                     val notSelectedState = stringResource(R.string.label_not_selected)
                     Surface(
                         onClick = { viewModel.setAccentColor(key) },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(14.dp),
                         color = if (isSelected) color.copy(alpha = 0.2f) else Surface2,
                         modifier = Modifier
                             .size(40.dp)
@@ -768,7 +766,7 @@ fun SettingsScreen(
                     ) {
                         Box(
                             modifier = Modifier.fillMaxSize().padding(6.dp)
-                                .clip(RoundedCornerShape(6.dp))
+                                .clip(RoundedCornerShape(10.dp))
                                 .background(color),
                             contentAlignment = Alignment.Center
                         ) {
@@ -791,16 +789,16 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(stringResource(R.string.label_version), color = TextSecondary, fontSize = 13.sp)
-                Text(BuildConfig.VERSION_NAME, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                Text(stringResource(R.string.label_version), color = TextSecondary, fontSize = 14.sp)
+                Text(BuildConfig.VERSION_NAME, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
             }
             if (state.isRootAvailable) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
-                    Text(stringResource(R.string.label_root), color = TextSecondary, fontSize = 13.sp)
-                    Text(stringResource(R.string.label_available), color = Green, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                    Text(stringResource(R.string.label_root), color = TextSecondary, fontSize = 14.sp)
+                    Text(stringResource(R.string.label_available), color = Green, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                 }
             }
 
@@ -809,7 +807,7 @@ fun SettingsScreen(
             // Check for Updates button
             Surface(
                 onClick = { viewModel.checkForUpdate() },
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(18.dp),
                 color = Surface2,
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -830,7 +828,7 @@ fun SettingsScreen(
                     Text(
                         if (state.isCheckingUpdate) stringResource(R.string.label_checking) else stringResource(R.string.label_check_for_updates),
                         color = TextPrimary,
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.Medium
                     )
                 }
@@ -842,7 +840,7 @@ fun SettingsScreen(
                 val isUpdate = state.updateAvailable
                 val isError = msg.contains("failed", ignoreCase = true)
                 Surface(
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(14.dp),
                     color = when {
                         isUpdate -> Teal.copy(alpha = 0.08f)
                         isError -> Red.copy(alpha = 0.08f)
@@ -867,7 +865,7 @@ fun SettingsScreen(
                                 modifier = Modifier.size(16.dp)
                             )
                             Spacer(Modifier.width(8.dp))
-                            Text(msg, color = TextPrimary, fontSize = 12.sp, modifier = Modifier.weight(1f))
+                            Text(msg, color = TextPrimary, fontSize = 13.sp, modifier = Modifier.weight(1f))
                             IconButton(
                                 onClick = { viewModel.dismissUpdateMessage() },
                                 modifier = Modifier.size(40.dp)
@@ -879,7 +877,7 @@ fun SettingsScreen(
                             Spacer(Modifier.height(4.dp))
                             Text(
                                 "Released ${state.updatePublishedAt}",
-                                color = TextDim, fontSize = 11.sp
+                                color = TextDim, fontSize = 12.sp
                             )
                         }
                         if (isUpdate && state.updateReleaseNotes.isNotEmpty()) {
@@ -888,8 +886,8 @@ fun SettingsScreen(
                                 state.updateReleaseNotes.take(200) +
                                     if (state.updateReleaseNotes.length > 200) "..." else "",
                                 color = TextSecondary,
-                                fontSize = 11.sp,
-                                lineHeight = 15.sp
+                                fontSize = 12.sp,
+                                lineHeight = 17.sp
                             )
                         }
                         if (isUpdate && state.updateDownloadUrl.isNotEmpty()) {
@@ -907,7 +905,7 @@ fun SettingsScreen(
                                         ).show()
                                     }
                                 },
-                                shape = RoundedCornerShape(8.dp),
+                                shape = RoundedCornerShape(14.dp),
                                 color = Teal.copy(alpha = 0.15f)
                             ) {
                                 Row(
@@ -918,7 +916,7 @@ fun SettingsScreen(
                                     Spacer(Modifier.width(6.dp))
                                     Text(
                                         "Download v${state.latestVersion}",
-                                        color = Teal, fontSize = 12.sp, fontWeight = FontWeight.SemiBold
+                                        color = Teal, fontSize = 13.sp, fontWeight = FontWeight.SemiBold
                                     )
                                 }
                             }
@@ -940,7 +938,7 @@ fun SettingsScreen(
                         ).show()
                     }
                 },
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(18.dp),
                 color = Surface2,
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -950,7 +948,7 @@ fun SettingsScreen(
                 ) {
                     Icon(Icons.Filled.Code, null, tint = TextSecondary, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(10.dp))
-                    Text(stringResource(R.string.label_view_on_github), color = TextSecondary, fontSize = 13.sp)
+                    Text(stringResource(R.string.label_view_on_github), color = TextSecondary, fontSize = 14.sp)
                 }
             }
         }
@@ -1068,7 +1066,7 @@ private fun BackupPassphraseDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (error != null) {
-                    Text(error, color = Red, fontSize = 13.sp)
+                    Text(error, color = Red, fontSize = 14.sp)
                 }
                 OutlinedTextField(
                     value = passphrase,
@@ -1152,19 +1150,15 @@ internal fun SettingsSection(
     color: Color,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    GlassCard(modifier = Modifier.fillMaxWidth().testTag(HostShieldTestTags.Settings.section(title))) {
-        Column(
-            modifier = Modifier
-                .padding(16.dp)
-                .animateContentSize()
-        ) {
-            HostShieldPanelHeader(
-                icon = icon,
-                title = title,
-                accent = color,
-            )
-            Spacer(Modifier.height(14.dp))
-            content()
+    Column(modifier = Modifier.fillMaxWidth().testTag(HostShieldTestTags.Settings.section(title))) {
+        HostShieldPanelHeader(
+            icon = icon,
+            title = title,
+            accent = color,
+            modifier = Modifier.padding(start = 4.dp, bottom = 10.dp),
+        )
+        GlassCard(modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(12.dp), content = content)
         }
     }
 }
@@ -1178,18 +1172,12 @@ internal fun SettingsToggle(
     enabled: Boolean = true,
     onCheckedChange: (Boolean) -> Unit
 ) {
-    val rowShape = RoundedCornerShape(10.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 58.dp)
-            .clip(rowShape)
-            .background(if (checked && enabled) Teal.copy(alpha = 0.055f) else Surface2.copy(alpha = 0.32f))
-            .border(
-                width = 1.dp,
-                color = if (checked && enabled) Teal.copy(alpha = 0.22f) else Surface3.copy(alpha = 0.32f),
-                shape = rowShape,
-            )
+            .heightIn(min = 72.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(if (checked && enabled) Teal.copy(alpha = 0.12f) else Surface2)
             .testTag(HostShieldTestTags.Settings.toggle(title))
             .semantics(mergeDescendants = true) {
                 role = Role.Switch
@@ -1205,44 +1193,17 @@ internal fun SettingsToggle(
                 else Modifier
             )
             .alpha(if (enabled) 1f else 0.5f)
-            .padding(horizontal = 10.dp, vertical = 8.dp),
+            .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            modifier = Modifier
-                .size(34.dp)
-                .clip(RoundedCornerShape(9.dp))
-                .background((if (checked) Teal else Surface3).copy(alpha = if (checked) 0.14f else 0.75f)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(icon, null, tint = if (checked) Teal else TextSecondary, modifier = Modifier.size(18.dp))
-        }
-        Spacer(Modifier.width(12.dp))
+        HostShieldIconBadge(icon, if (checked) Teal else TextSecondary, size = 40.dp)
+        Spacer(Modifier.width(14.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(
-                title,
-                color = TextPrimary,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Medium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                subtitle,
-                color = TextDim,
-                fontSize = 11.sp,
-                lineHeight = 15.sp,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Text(title, color = TextPrimary, style = MaterialTheme.typography.titleSmall)
+            Text(subtitle, color = TextSecondary, style = MaterialTheme.typography.bodySmall)
         }
-        Switch(
-            checked = checked, onCheckedChange = null, enabled = enabled,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = Teal, checkedTrackColor = Teal.copy(alpha = 0.25f),
-                uncheckedThumbColor = TextDim, uncheckedTrackColor = Surface3
-            )
-        )
+        Spacer(Modifier.width(8.dp))
+        HostShieldSwitch(checked = checked, onCheckedChange = null, enabled = enabled)
     }
 }
 
@@ -1253,52 +1214,28 @@ internal fun SettingsRow(
     icon: ImageVector,
     onClick: () -> Unit
 ) {
-    val rowShape = RoundedCornerShape(10.dp)
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(min = 58.dp)
-            .clip(rowShape)
-            .background(Surface2.copy(alpha = 0.32f))
-            .border(1.dp, Surface3.copy(alpha = 0.32f), rowShape)
+            .heightIn(min = 72.dp)
+            .clip(RoundedCornerShape(20.dp))
+            .background(Surface2)
             .testTag(HostShieldTestTags.Settings.row(title))
             .semantics(mergeDescendants = true) {
                 role = Role.Button
                 contentDescription = "$title. $subtitle"
             }
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = 8.dp),
+            .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            modifier = Modifier
-                .size(34.dp)
-                .clip(RoundedCornerShape(9.dp))
-                .background(Surface3.copy(alpha = 0.75f)),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(icon, null, tint = TextSecondary, modifier = Modifier.size(18.dp))
-        }
-        Spacer(Modifier.width(12.dp))
+        HostShieldIconBadge(icon, Teal, size = 40.dp)
+        Spacer(Modifier.width(14.dp))
         Column(modifier = Modifier.weight(1f)) {
-            Text(
-                title,
-                color = TextPrimary,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Medium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                subtitle,
-                color = TextDim,
-                fontSize = 11.sp,
-                lineHeight = 15.sp,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Text(title, color = TextPrimary, style = MaterialTheme.typography.titleSmall)
+            Text(subtitle, color = TextSecondary, style = MaterialTheme.typography.bodySmall)
         }
-        Icon(Icons.Filled.ChevronRight, null, tint = TextDim, modifier = Modifier.size(18.dp))
+        Icon(Icons.Filled.ChevronRight, null, tint = TextDim)
     }
 }
 
@@ -1395,12 +1332,12 @@ internal fun BlockResponseSelector(current: String, onSelect: (String) -> Unit) 
             val selected = current == key
             Surface(
                 onClick = { onSelect(key) },
-                shape = RoundedCornerShape(8.dp),
-                color = if (selected) Blue.copy(alpha = 0.12f) else Surface2,
+                shape = RoundedCornerShape(20.dp),
+                color = if (selected) Teal.copy(alpha = 0.16f) else Surface2,
                 modifier = Modifier.fillMaxWidth().accessibilityRadio("$label block response type", selected)
             ) {
                 Row(
-                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 14.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     // Non-interactive: the row is the single target, so TalkBack
@@ -1409,16 +1346,16 @@ internal fun BlockResponseSelector(current: String, onSelect: (String) -> Unit) 
                         selected = selected,
                         onClick = null,
                         colors = RadioButtonDefaults.colors(
-                            selectedColor = Blue,
+                            selectedColor = Teal,
                             unselectedColor = TextDim
                         ),
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(Modifier.width(8.dp))
                     Column {
-                        Text(label, color = if (selected) Blue else TextPrimary,
-                            fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                        Text(desc, color = TextDim, fontSize = 10.sp)
+                        Text(label, color = if (selected) Teal else TextPrimary,
+                            fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                        Text(desc, color = TextDim, fontSize = 12.sp)
                     }
                 }
             }

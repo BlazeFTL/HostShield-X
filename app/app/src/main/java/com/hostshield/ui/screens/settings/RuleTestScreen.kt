@@ -112,7 +112,7 @@ fun RuleTestScreen(
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    singleLine = true, shape = RoundedCornerShape(12.dp),
+                    singleLine = true, shape = RoundedCornerShape(24.dp),
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Uri,
                         imeAction = ImeAction.Search,
@@ -183,7 +183,7 @@ fun RuleTestScreen(
                     placeholder = { Text("ads.example.com\nmetrics.example.net", color = TextDim) },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 80.dp, max = 140.dp),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    maxLines = 10, shape = RoundedCornerShape(8.dp),
+                    maxLines = 10, shape = RoundedCornerShape(14.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Teal, unfocusedBorderColor = Surface3,
                         cursorColor = Teal, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary
@@ -194,16 +194,15 @@ fun RuleTestScreen(
                     onClick = { viewModel.testBatch() },
                     enabled = !state.isTesting && state.batchInput.isNotBlank(),
                     colors = ButtonDefaults.buttonColors(containerColor = Teal),
-                    shape = RoundedCornerShape(8.dp),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                ) { Text("Test all", fontSize = 12.sp) }
+                ) { Text("Test all", fontSize = 13.sp) }
             }
 
             // Batch results
             if (state.batchResults.isNotEmpty()) {
                 item {
                     val blocked = state.batchResults.count { it.isBlocked }
-                    Text("$blocked/${state.batchResults.size} blocked", color = TextDim, fontSize = 11.sp)
+                    Text("$blocked/${state.batchResults.size} blocked", color = TextDim, fontSize = 12.sp)
                 }
                 itemsIndexed(
                     state.batchResults,
@@ -225,7 +224,7 @@ private fun ResultRow(result: RuleTestResult) {
                 val status = if (result.isBlocked) "Blocked" else "Allowed"
                 contentDescription = "${result.domain}. $status. ${result.matchedBy}"
             },
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(18.dp),
         color = if (result.isBlocked) Red.copy(alpha = 0.06f) else Surface2
     ) {
         Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -236,7 +235,7 @@ private fun ResultRow(result: RuleTestResult) {
                 Text(
                     result.domain,
                     color = TextPrimary,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     fontFamily = FontFamily.Monospace,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -244,20 +243,20 @@ private fun ResultRow(result: RuleTestResult) {
                 Text(
                     result.matchedBy,
                     color = TextDim,
-                    fontSize = 10.sp,
+                    fontSize = 12.sp,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
             Surface(
-                shape = RoundedCornerShape(4.dp),
+                shape = RoundedCornerShape(8.dp),
                 color = (if (result.isBlocked) Red else Green).copy(alpha = 0.12f)
             ) {
                 Text(
                     if (result.isBlocked) "BLOCKED" else "ALLOWED",
                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                     color = if (result.isBlocked) Red else Green,
-                    fontSize = 9.sp, fontWeight = FontWeight.Bold
+                    fontSize = 11.sp, fontWeight = FontWeight.Bold
                 )
             }
         }

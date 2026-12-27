@@ -125,7 +125,7 @@ fun DnsLeakTestScreen(
                                 Text(
                                     if (pass) "DNS queries appear to stay inside HostShield filtering."
                                     else "Some queries may be bypassing HostShield filtering.",
-                                    color = TextSecondary, fontSize = 12.sp
+                                    color = TextSecondary, fontSize = 13.sp
                                 )
                             }
                         }
@@ -148,11 +148,11 @@ fun DnsLeakTestScreen(
                                     Text(
                                         if (state.blockedCorrectly == true) "Blocking verified"
                                         else "Blocking may not be active",
-                                        color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium
+                                        color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium
                                     )
                                     Text(
                                         "${state.blockedTestDomain} ${if (state.blockedCorrectly == true) "was blocked as expected" else "resolved normally"}",
-                                        color = TextDim, fontSize = 11.sp
+                                        color = TextDim, fontSize = 12.sp
                                     )
                                 }
                             }
@@ -165,7 +165,7 @@ fun DnsLeakTestScreen(
             items(state.results) { result ->
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(18.dp),
                     color = if (result.isLeaking) Red.copy(alpha = 0.06f) else Surface2
                 ) {
                     Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -176,18 +176,18 @@ fun DnsLeakTestScreen(
                         Spacer(Modifier.width(10.dp))
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                result.testDomain, color = TextPrimary, fontSize = 11.sp,
+                                result.testDomain, color = TextPrimary, fontSize = 12.sp,
                                 fontFamily = FontFamily.Monospace, maxLines = 1
                             )
                             if (result.resolvedTo.isNotEmpty()) {
                                 result.resolvedTo.forEach { addr ->
-                                    Text(addr, color = TextDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                                    Text(addr, color = TextDim, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
                                 }
                             } else {
-                                Text("NXDOMAIN, expected for random test domains", color = Green, fontSize = 10.sp)
+                                Text("NXDOMAIN, expected for random test domains", color = Green, fontSize = 12.sp)
                             }
                         }
-                        Text("${result.latencyMs}ms", color = TextDim, fontSize = 9.sp, fontFamily = FontFamily.Monospace)
+                        Text("${result.latencyMs}ms", color = TextDim, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
                     }
                 }
             }

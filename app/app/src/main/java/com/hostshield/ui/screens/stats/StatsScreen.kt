@@ -63,11 +63,11 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                         "Protection trends, DNS cache health, and VPN reliability.",
                         color = TextSecondary,
                         style = MaterialTheme.typography.bodySmall,
-                        lineHeight = 16.sp
+                        lineHeight = 19.sp
                     )
                 }
                 TextButton(onClick = onNavigateToLogs) {
-                    Text("View logs", color = Teal, fontSize = 13.sp)
+                    Text("View logs", color = Teal, fontSize = 14.sp)
                     Spacer(Modifier.width(2.dp))
                     Icon(Icons.Filled.ChevronRight, null, tint = Teal, modifier = Modifier.size(16.dp))
                 }
@@ -88,7 +88,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
             GlassCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Teal.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(Teal.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
                             Icon(Icons.Filled.Timeline, null, tint = Teal, modifier = Modifier.size(14.dp))
                         }
                         Spacer(Modifier.width(10.dp))
@@ -114,7 +114,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
             GlassCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Peach.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(Peach.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
                             Icon(Icons.Filled.Speed, null, tint = Peach, modifier = Modifier.size(14.dp))
                         }
                         Spacer(Modifier.width(10.dp))
@@ -125,15 +125,15 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                         LatencyBarChart(data = state.hourlyLatency, modifier = Modifier.fillMaxWidth().height(120.dp))
                         Spacer(Modifier.height(8.dp))
                         Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                            Text("Avg: ${"%.0f".format(state.avgLatencyMs)}ms", color = Peach, fontSize = 11.sp, fontWeight = FontWeight.Medium)
-                            Text("Peak: ${state.peakLatencyMs}ms", color = Red, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                            Text("Avg: ${"%.0f".format(state.avgLatencyMs)}ms", color = Peach, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                            Text("Peak: ${state.peakLatencyMs}ms", color = Red, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                         }
                         if (state.latencyP50 > 0f) {
                             Spacer(Modifier.height(4.dp))
                             Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                                Text("p50: ${"%.0f".format(state.latencyP50)}ms", color = TextDim, fontSize = 10.sp)
-                                Text("p95: ${"%.0f".format(state.latencyP95)}ms", color = Yellow, fontSize = 10.sp)
-                                Text("p99: ${"%.0f".format(state.latencyP99)}ms", color = Red.copy(alpha = 0.7f), fontSize = 10.sp)
+                                Text("p50: ${"%.0f".format(state.latencyP50)}ms", color = TextDim, fontSize = 12.sp)
+                                Text("p95: ${"%.0f".format(state.latencyP95)}ms", color = Yellow, fontSize = 12.sp)
+                                Text("p99: ${"%.0f".format(state.latencyP99)}ms", color = Red.copy(alpha = 0.7f), fontSize = 12.sp)
                             }
                         }
                     } else {
@@ -153,7 +153,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
             GlassCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Green.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(Green.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
                             Icon(Icons.Filled.Cached, null, tint = Green, modifier = Modifier.size(14.dp))
                         }
                         Spacer(Modifier.width(10.dp))
@@ -162,25 +162,25 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                     Spacer(Modifier.height(12.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Column {
-                            Text("Hit Rate", color = TextDim, fontSize = 11.sp)
+                            Text("Hit Rate", color = TextDim, fontSize = 12.sp)
                             Text("${(state.cacheHitRate * 100).toInt()}%", color = if (state.cacheHitRate > 0.5f) Green else Peach, fontWeight = FontWeight.Bold, fontSize = 20.sp)
                         }
                         Column(horizontalAlignment = Alignment.End) {
-                            Text("Entries", color = TextDim, fontSize = 11.sp)
+                            Text("Entries", color = TextDim, fontSize = 12.sp)
                             Text(nf.format(state.cacheSize), color = TextPrimary, fontWeight = FontWeight.Medium, fontSize = 14.sp)
                         }
                     }
                     Spacer(Modifier.height(8.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("Hits: ${nf.format(state.cacheHits)}", color = Green, fontSize = 11.sp)
-                        Text("Misses: ${nf.format(state.cacheMisses)}", color = TextDim, fontSize = 11.sp)
-                        Text("Evictions: ${nf.format(state.cacheEvictions)}", color = Peach, fontSize = 11.sp)
+                        Text("Hits: ${nf.format(state.cacheHits)}", color = Green, fontSize = 12.sp)
+                        Text("Misses: ${nf.format(state.cacheMisses)}", color = TextDim, fontSize = 12.sp)
+                        Text("Evictions: ${nf.format(state.cacheEvictions)}", color = Peach, fontSize = 12.sp)
                     }
                     if (state.cacheStaleHits > 0 || state.cachePrefetchTriggers > 0) {
                         Spacer(Modifier.height(4.dp))
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                            Text("Stale served: ${nf.format(state.cacheStaleHits)}", color = TextDim, fontSize = 11.sp)
-                            Text("Prefetches: ${nf.format(state.cachePrefetchTriggers)}", color = TextDim, fontSize = 11.sp)
+                            Text("Stale served: ${nf.format(state.cacheStaleHits)}", color = TextDim, fontSize = 12.sp)
+                            Text("Prefetches: ${nf.format(state.cachePrefetchTriggers)}", color = TextDim, fontSize = 12.sp)
                         }
                     }
                 }
@@ -193,7 +193,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                 GlassCard(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Mauve.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+                            Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(Mauve.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
                                 Icon(Icons.Filled.Category, null, tint = Mauve, modifier = Modifier.size(14.dp))
                             }
                             Spacer(Modifier.width(10.dp))
@@ -213,29 +213,29 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                                 modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(stat.queryType, color = color, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                                Text(stat.queryType, color = color, fontSize = 13.sp, fontWeight = FontWeight.Bold,
                                     modifier = Modifier.width(48.dp))
                                 Box(
                                     modifier = Modifier.weight(1f).height(14.dp)
-                                        .clip(RoundedCornerShape(4.dp))
+                                        .clip(RoundedCornerShape(8.dp))
                                         .background(Surface3)
                                 ) {
                                     Box(
                                         modifier = Modifier.fillMaxHeight()
                                             .fillMaxWidth(pct.coerceIn(0.01f, 1f))
-                                            .clip(RoundedCornerShape(4.dp))
+                                            .clip(RoundedCornerShape(8.dp))
                                             .background(color.copy(alpha = 0.6f))
                                     )
                                 }
                                 Spacer(Modifier.width(8.dp))
                                 Text(
                                     "${(pct * 100).toInt()}%",
-                                    color = TextDim, fontSize = 10.sp,
+                                    color = TextDim, fontSize = 12.sp,
                                     modifier = Modifier.width(32.dp)
                                 )
                                 Text(
                                     nf.format(stat.cnt),
-                                    color = TextDim, fontSize = 10.sp
+                                    color = TextDim, fontSize = 12.sp
                                 )
                             }
                         }
@@ -253,7 +253,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                             Box(
                                 modifier = Modifier
                                     .size(28.dp)
-                                    .clip(RoundedCornerShape(8.dp))
+                                    .clip(RoundedCornerShape(14.dp))
                                     .background(Red.copy(alpha = 0.1f)),
                                 contentAlignment = Alignment.Center,
                             ) {
@@ -273,7 +273,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                                 Text(
                                     stat.facet.label,
                                     color = TextSecondary,
-                                    fontSize = 11.sp,
+                                    fontSize = 12.sp,
                                     modifier = Modifier.width(126.dp),
                                     maxLines = 1,
                                 )
@@ -281,19 +281,19 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                                     modifier = Modifier
                                         .weight(1f)
                                         .height(12.dp)
-                                        .clip(RoundedCornerShape(4.dp))
+                                        .clip(RoundedCornerShape(8.dp))
                                         .background(Surface3),
                                 ) {
                                     Box(
                                         modifier = Modifier
                                             .fillMaxHeight()
                                             .fillMaxWidth((stat.count.toFloat() / maxCount).coerceIn(0.02f, 1f))
-                                            .clip(RoundedCornerShape(4.dp))
+                                            .clip(RoundedCornerShape(8.dp))
                                             .background(color),
                                     )
                                 }
                                 Spacer(Modifier.width(8.dp))
-                                Text(nf.format(stat.count), color = color, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                                Text(nf.format(stat.count), color = color, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }
@@ -313,30 +313,30 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
             GlassCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(healthColor.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(healthColor.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
                             Icon(Icons.Filled.HealthAndSafety, null, tint = healthColor, modifier = Modifier.size(14.dp))
                         }
                         Spacer(Modifier.width(10.dp))
                         Text("VPN Health (7d)", color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
                         Spacer(Modifier.weight(1f))
-                        Text(healthLabel, color = healthColor, fontWeight = FontWeight.Medium, fontSize = 12.sp)
+                        Text(healthLabel, color = healthColor, fontWeight = FontWeight.Medium, fontSize = 13.sp)
                     }
                     Spacer(Modifier.height(12.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                         Column {
-                            Text("Uptime", color = TextDim, fontSize = 11.sp)
+                            Text("Uptime", color = TextDim, fontSize = 12.sp)
                             Text("${"%.1f".format(state.vpnUptimeHours)}h", color = TextPrimary, fontWeight = FontWeight.Medium, fontSize = 14.sp)
                         }
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("Rebuilds", color = TextDim, fontSize = 11.sp)
+                            Text("Rebuilds", color = TextDim, fontSize = 12.sp)
                             Text("${state.vpnRebuilds}", color = if (state.vpnRebuilds > 5) Peach else TextPrimary, fontWeight = FontWeight.Medium, fontSize = 14.sp)
                         }
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("Errors", color = TextDim, fontSize = 11.sp)
+                            Text("Errors", color = TextDim, fontSize = 12.sp)
                             Text("${state.vpnFdErrors}", color = if (state.vpnFdErrors > 0) Red else TextPrimary, fontWeight = FontWeight.Medium, fontSize = 14.sp)
                         }
                         Column(horizontalAlignment = Alignment.End) {
-                            Text("Dropped", color = TextDim, fontSize = 11.sp)
+                            Text("Dropped", color = TextDim, fontSize = 12.sp)
                             Text("${state.vpnDroppedQueries}", color = if (state.vpnDroppedQueries > 0) Red else TextPrimary, fontWeight = FontWeight.Medium, fontSize = 14.sp)
                         }
                     }
@@ -344,7 +344,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                         Spacer(Modifier.height(6.dp))
                         val dropRate = state.vpnDroppedQueries.toFloat() / state.vpnTotalQueries * 100
                         Text("${nf.format(state.vpnTotalQueries)} total queries, ${String.format(Locale.US, "%.2f", dropRate)}% drop rate",
-                            color = TextDim, fontSize = 11.sp)
+                            color = TextDim, fontSize = 12.sp)
                     }
                 }
             }
@@ -367,7 +367,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
             GlassCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Blue.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(Blue.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
                             Icon(Icons.AutoMirrored.Filled.TrendingUp, null, tint = Blue, modifier = Modifier.size(14.dp))
                         }
                         Spacer(Modifier.width(10.dp))
@@ -393,7 +393,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
             GlassCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Red.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(Red.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
                             Icon(Icons.Filled.Block, null, tint = Red, modifier = Modifier.size(14.dp))
                         }
                         Spacer(Modifier.width(10.dp))
@@ -426,7 +426,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                 GlassCard(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Green.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+                            Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(Green.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
                                 Icon(Icons.Filled.CheckCircle, null, tint = Green, modifier = Modifier.size(14.dp))
                             }
                             Spacer(Modifier.width(10.dp))
@@ -447,7 +447,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
             GlassCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Mauve.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(Mauve.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
                             Icon(Icons.Filled.Apps, null, tint = Mauve, modifier = Modifier.size(14.dp))
                         }
                         Spacer(Modifier.width(10.dp))
@@ -464,13 +464,13 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                     } else {
                         state.topApps.forEachIndexed { idx, app ->
                             Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Text("${idx + 1}.", color = TextDim, modifier = Modifier.width(24.dp), fontSize = 11.sp)
+                                Text("${idx + 1}.", color = TextDim, modifier = Modifier.width(24.dp), fontSize = 12.sp)
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text(app.appLabel.ifEmpty { app.appPackage }, color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Medium)
-                                    if (app.appLabel.isNotEmpty()) Text(app.appPackage, color = TextDim, fontSize = 10.sp)
+                                    Text(app.appLabel.ifEmpty { app.appPackage }, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                                    if (app.appLabel.isNotEmpty()) Text(app.appPackage, color = TextDim, fontSize = 12.sp)
                                 }
-                                Surface(shape = RoundedCornerShape(4.dp), color = Mauve.copy(alpha = 0.1f)) {
-                                    Text(nf.format(app.cnt), modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp), color = Mauve, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                                Surface(shape = RoundedCornerShape(8.dp), color = Mauve.copy(alpha = 0.1f)) {
+                                    Text(nf.format(app.cnt), modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp), color = Mauve, fontSize = 12.sp, fontWeight = FontWeight.Bold)
                                 }
                             }
                         }
@@ -486,7 +486,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                 GlassCard(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Flamingo.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+                            Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(Flamingo.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
                                 Icon(Icons.Filled.Business, null, tint = Flamingo, modifier = Modifier.size(14.dp))
                             }
                             Spacer(Modifier.width(10.dp))
@@ -497,14 +497,14 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                         state.topTrackerOwners.forEachIndexed { idx, owner ->
                             val pct = owner.cnt.toFloat() / totalTrackerQueries
                             Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Text("${idx + 1}.", color = TextDim, modifier = Modifier.width(24.dp), fontSize = 11.sp)
+                                Text("${idx + 1}.", color = TextDim, modifier = Modifier.width(24.dp), fontSize = 12.sp)
                                 Column(modifier = Modifier.weight(1f)) {
-                                    Text(owner.owner, color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1)
-                                    Text(owner.category, color = TextDim, fontSize = 10.sp)
+                                    Text(owner.owner, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+                                    Text(owner.category, color = TextDim, fontSize = 12.sp)
                                 }
                                 Column(horizontalAlignment = Alignment.End) {
-                                    Text(nf.format(owner.cnt), color = Flamingo, fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                                    Text("${(pct * 100).toInt()}%", color = TextDim, fontSize = 10.sp)
+                                    Text(nf.format(owner.cnt), color = Flamingo, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                                    Text("${(pct * 100).toInt()}%", color = TextDim, fontSize = 12.sp)
                                 }
                             }
                         }
@@ -520,7 +520,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                 GlassCard(modifier = Modifier.fillMaxWidth()) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Green.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+                            Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(Green.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
                                 Icon(Icons.Filled.PhoneAndroid, null, tint = Green, modifier = Modifier.size(14.dp))
                             }
                             Spacer(Modifier.width(10.dp))
@@ -529,24 +529,24 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                         Spacer(Modifier.height(12.dp))
                         var show7d by rememberSaveable { mutableStateOf(false) }
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            FilterChip(selected = !show7d, onClick = { show7d = false }, label = { Text("24h", fontSize = 11.sp) })
-                            FilterChip(selected = show7d, onClick = { show7d = true }, label = { Text("7d", fontSize = 11.sp) })
+                            FilterChip(selected = !show7d, onClick = { show7d = false }, label = { Text("24h", fontSize = 12.sp) })
+                            FilterChip(selected = show7d, onClick = { show7d = true }, label = { Text("7d", fontSize = 12.sp) })
                         }
                         Spacer(Modifier.height(8.dp))
                         val apps = if (show7d) state.topApps7d else state.topApps24h
                         if (apps.isEmpty()) {
-                            Text("No per-app data for this period.", color = TextDim, fontSize = 11.sp)
+                            Text("No per-app data for this period.", color = TextDim, fontSize = 12.sp)
                         } else {
                             apps.forEachIndexed { idx, app ->
                                 Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    Text("${idx + 1}.", color = TextDim, modifier = Modifier.width(24.dp), fontSize = 11.sp)
+                                    Text("${idx + 1}.", color = TextDim, modifier = Modifier.width(24.dp), fontSize = 12.sp)
                                     Column(modifier = Modifier.weight(1f)) {
-                                        Text(app.appLabel.ifEmpty { app.appPackage }, color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1)
-                                        if (app.appLabel.isNotEmpty()) Text(app.appPackage, color = TextDim, fontSize = 10.sp, maxLines = 1)
+                                        Text(app.appLabel.ifEmpty { app.appPackage }, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+                                        if (app.appLabel.isNotEmpty()) Text(app.appPackage, color = TextDim, fontSize = 12.sp, maxLines = 1)
                                     }
                                     Column(horizontalAlignment = Alignment.End) {
-                                        Text("${nf.format(app.totalQueries)} queries", color = Green, fontSize = 10.sp)
-                                        Text("${nf.format(app.blockedQueries)} blocked", color = Red.copy(alpha = 0.7f), fontSize = 10.sp)
+                                        Text("${nf.format(app.totalQueries)} queries", color = Green, fontSize = 12.sp)
+                                        Text("${nf.format(app.blockedQueries)} blocked", color = Red.copy(alpha = 0.7f), fontSize = 12.sp)
                                     }
                                 }
                             }
@@ -562,13 +562,13 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
             GlassCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Yellow.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(Yellow.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
                             Icon(Icons.Filled.Radar, null, tint = Yellow, modifier = Modifier.size(14.dp))
                         }
                         Spacer(Modifier.width(10.dp))
                         Column {
                             Text("Network Insights", color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                            Text("Most aggressively queried domains (7 days)", color = TextDim, fontSize = 10.sp)
+                            Text("Most aggressively queried domains (7 days)", color = TextDim, fontSize = 12.sp)
                         }
                     }
                     Spacer(Modifier.height(12.dp))
@@ -590,7 +590,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                                 Box(
                                     modifier = Modifier
                                         .size(18.dp)
-                                        .clip(RoundedCornerShape(4.dp))
+                                        .clip(RoundedCornerShape(8.dp))
                                         .background(
                                             when {
                                                 idx < 3 -> Red.copy(alpha = 0.12f)
@@ -602,7 +602,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                                 ) {
                                     Text(
                                         "${idx + 1}",
-                                        fontSize = 9.sp,
+                                        fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
                                         color = when {
                                             idx < 3 -> Red
@@ -615,7 +615,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                                 Text(
                                     dom.hostname,
                                     color = TextSecondary,
-                                    fontSize = 11.sp,
+                                    fontSize = 12.sp,
                                     fontFamily = FontFamily.Monospace,
                                     modifier = Modifier.weight(1f),
                                     maxLines = 1
@@ -643,7 +643,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                                     )
                                 }
                                 Spacer(Modifier.width(6.dp))
-                                Text(nf.format(dom.cnt), color = TextDim, fontSize = 10.sp)
+                                Text(nf.format(dom.cnt), color = TextDim, fontSize = 12.sp)
                             }
                         }
                     }
@@ -657,7 +657,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
             GlassCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Peach.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+                        Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(Peach.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
                             Icon(Icons.Filled.CalendarMonth, null, tint = Peach, modifier = Modifier.size(14.dp))
                         }
                         Spacer(Modifier.width(10.dp))
@@ -674,10 +674,10 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                     } else {
                         state.dailyStats.forEach { day ->
                             Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                                Text(day.date, color = TextSecondary, fontSize = 12.sp)
+                                Text(day.date, color = TextSecondary, fontSize = 13.sp)
                                 Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                                    Text("${nf.format(day.blockedCount)} blocked", color = Red.copy(alpha = 0.7f), fontSize = 12.sp)
-                                    Text("${nf.format(day.totalQueries)} total", color = TextDim, fontSize = 12.sp)
+                                    Text("${nf.format(day.blockedCount)} blocked", color = Red.copy(alpha = 0.7f), fontSize = 13.sp)
+                                    Text("${nf.format(day.totalQueries)} total", color = TextDim, fontSize = 13.sp)
                                 }
                             }
                         }
@@ -725,7 +725,7 @@ private fun HourlyBarChart(data: List<HourlyStat>, modifier: Modifier) {
             )
 
             if (i % 6 == 0) {
-                drawText(textMeasurer = textMeasurer, text = "${i}h", topLeft = Offset(x - 2f, chartHeight + 4f), style = TextStyle(color = labelColor, fontSize = 9.sp))
+                drawText(textMeasurer = textMeasurer, text = "${i}h", topLeft = Offset(x - 2f, chartHeight + 4f), style = TextStyle(color = labelColor, fontSize = 11.sp))
             }
         }
     }
@@ -760,7 +760,7 @@ private fun ThreatIntelFeedHealthCard(
                 Box(
                     modifier = Modifier
                         .size(28.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(14.dp))
                         .background(statusColor.copy(alpha = 0.1f)),
                     contentAlignment = Alignment.Center
                 ) {
@@ -772,11 +772,11 @@ private fun ThreatIntelFeedHealthCard(
                     Text(
                         "${numberFormat.format(state.threatIntelDomainCount)} domains, ${numberFormat.format(state.threatIntelIpCidrCount)} IP ranges",
                         color = TextDim,
-                        fontSize = 10.sp,
-                        lineHeight = 14.sp
+                        fontSize = 12.sp,
+                        lineHeight = 17.sp
                     )
                 }
-                Text(statusText, color = statusColor, fontWeight = FontWeight.Medium, fontSize = 12.sp)
+                Text(statusText, color = statusColor, fontWeight = FontWeight.Medium, fontSize = 13.sp)
                 Spacer(Modifier.width(4.dp))
                 IconButton(
                     onClick = onRefresh,
@@ -795,12 +795,12 @@ private fun ThreatIntelFeedHealthCard(
             Text(
                 "Last complete update: ${formatThreatIntelTimestamp(state.threatIntelLastUpdated)}",
                 color = TextDim,
-                fontSize = 11.sp,
-                lineHeight = 15.sp
+                fontSize = 12.sp,
+                lineHeight = 17.sp
             )
             state.threatIntelRefreshMessage?.let { message ->
                 Spacer(Modifier.height(4.dp))
-                Text(message, color = TextSecondary, fontSize = 11.sp, lineHeight = 15.sp)
+                Text(message, color = TextSecondary, fontSize = 12.sp, lineHeight = 17.sp)
             }
 
             Spacer(Modifier.height(10.dp))
@@ -828,17 +828,17 @@ private fun ThreatIntelFeedHealthRow(feed: ThreatIntelFeedHealthUi, numberFormat
     val color = threatIntelStatusColor(feed.status)
     Column(modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(modifier = Modifier.size(7.dp).clip(RoundedCornerShape(4.dp)).background(color))
+            Box(modifier = Modifier.size(7.dp).clip(RoundedCornerShape(8.dp)).background(color))
             Spacer(Modifier.width(8.dp))
-            Text(feed.name, color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, modifier = Modifier.weight(1f))
-            Text(threatIntelStatusLabel(feed.status), color = color, fontWeight = FontWeight.Medium, fontSize = 11.sp)
+            Text(feed.name, color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, modifier = Modifier.weight(1f))
+            Text(threatIntelStatusLabel(feed.status), color = color, fontWeight = FontWeight.Medium, fontSize = 12.sp)
         }
         Spacer(Modifier.height(3.dp))
         Text(
             "Entries ${numberFormat.format(feed.entryCount)} | Last success ${formatThreatIntelTimestamp(feed.lastSuccess)} | HTTP ${if (feed.httpStatus > 0) feed.httpStatus else "-"}",
             color = TextDim,
-            fontSize = 10.sp,
-            lineHeight = 14.sp
+            fontSize = 12.sp,
+            lineHeight = 17.sp
         )
         Spacer(Modifier.height(2.dp))
         val bytes = formatThreatIntelBytes(feed.bytesDownloaded)
@@ -846,12 +846,12 @@ private fun ThreatIntelFeedHealthRow(feed: ThreatIntelFeedHealthUi, numberFormat
         Text(
             "Bytes $bytes | SHA-256 $hash | Failures ${feed.consecutiveFailures} | Malformed ${numberFormat.format(feed.malformedEntryCount)}",
             color = TextDim,
-            fontSize = 10.sp,
-            lineHeight = 14.sp
+            fontSize = 12.sp,
+            lineHeight = 17.sp
         )
         if (feed.lastError.isNotBlank()) {
             Spacer(Modifier.height(2.dp))
-            Text(feed.lastError, color = Red.copy(alpha = 0.85f), fontSize = 10.sp, lineHeight = 14.sp, maxLines = 2)
+            Text(feed.lastError, color = Red.copy(alpha = 0.85f), fontSize = 12.sp, lineHeight = 17.sp, maxLines = 2)
         }
     }
 }
@@ -867,7 +867,7 @@ private fun ThreatIntelImpactCard(state: StatsUiState, numberFormat: NumberForma
                 Box(
                     modifier = Modifier
                         .size(28.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(14.dp))
                         .background(Red.copy(alpha = 0.1f)),
                     contentAlignment = Alignment.Center
                 ) {
@@ -876,7 +876,7 @@ private fun ThreatIntelImpactCard(state: StatsUiState, numberFormat: NumberForma
                 Spacer(Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text("Threat Feed Impact", color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                    Text("Local blocks attributed by feed", color = TextDim, fontSize = 10.sp, lineHeight = 14.sp)
+                    Text("Local blocks attributed by feed", color = TextDim, fontSize = 12.sp, lineHeight = 17.sp)
                 }
             }
 
@@ -907,7 +907,7 @@ private fun ThreatIntelImpactCard(state: StatsUiState, numberFormat: NumberForma
             }
 
             Spacer(Modifier.height(12.dp))
-            Text("Feeds", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+            Text("Feeds", color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
             Spacer(Modifier.height(4.dp))
             state.threatIntelFeedImpact.take(4).forEach { feed ->
                 ThreatIntelFeedImpactRow(feed, numberFormat)
@@ -915,7 +915,7 @@ private fun ThreatIntelImpactCard(state: StatsUiState, numberFormat: NumberForma
 
             if (state.threatIntelTopDomains.isNotEmpty()) {
                 Spacer(Modifier.height(10.dp))
-                Text("Affected Domains", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Text("Affected Domains", color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 state.threatIntelTopDomains.take(4).forEach { domain ->
                     ThreatIntelDomainImpactRow(domain, numberFormat)
                 }
@@ -923,7 +923,7 @@ private fun ThreatIntelImpactCard(state: StatsUiState, numberFormat: NumberForma
 
             if (state.threatIntelTopApps.isNotEmpty()) {
                 Spacer(Modifier.height(10.dp))
-                Text("Affected Apps", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Text("Affected Apps", color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 state.threatIntelTopApps.take(4).forEach { app ->
                     ThreatIntelAppImpactRow(app, numberFormat)
                 }
@@ -931,7 +931,7 @@ private fun ThreatIntelImpactCard(state: StatsUiState, numberFormat: NumberForma
 
             if (state.threatIntelDailyImpact.isNotEmpty()) {
                 Spacer(Modifier.height(10.dp))
-                Text("7-Day Feed Trend", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Text("7-Day Feed Trend", color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 ThreatIntelDailyTrend(state.threatIntelDailyImpact, numberFormat)
             }
         }
@@ -945,9 +945,9 @@ private fun ThreatIntelImpactMetric(
     color: Color,
     modifier: Modifier = Modifier
 ) {
-    Surface(shape = RoundedCornerShape(8.dp), color = color.copy(alpha = 0.08f), modifier = modifier) {
+    Surface(shape = RoundedCornerShape(14.dp), color = color.copy(alpha = 0.08f), modifier = modifier) {
         Column(modifier = Modifier.padding(10.dp)) {
-            Text(label, color = TextDim, fontSize = 10.sp)
+            Text(label, color = TextDim, fontSize = 12.sp)
             Text(value, color = color, fontWeight = FontWeight.Bold, fontSize = 18.sp, letterSpacing = 0.sp)
         }
     }
@@ -957,18 +957,18 @@ private fun ThreatIntelImpactMetric(
 private fun ThreatIntelFeedImpactRow(feed: ThreatIntelFeedImpact, numberFormat: NumberFormat) {
     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(feed.feedName, color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+            Text(feed.feedName, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1)
             Text(
                 "Last ${formatThreatIntelTimestamp(feed.lastMatched)}",
                 color = TextDim,
-                fontSize = 10.sp,
-                lineHeight = 14.sp,
+                fontSize = 12.sp,
+                lineHeight = 17.sp,
             )
         }
         Text(
             "${numberFormat.format(feed.blocks24h)} / ${numberFormat.format(feed.blocks7d)}",
             color = Red,
-            fontSize = 12.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold,
         )
     }
@@ -978,11 +978,11 @@ private fun ThreatIntelFeedImpactRow(feed: ThreatIntelFeedImpact, numberFormat: 
 private fun ThreatIntelDomainImpactRow(domain: ThreatIntelTopDomain, numberFormat: NumberFormat) {
     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(domain.hostname, color = TextPrimary, fontSize = 11.sp, maxLines = 1, fontFamily = FontFamily.Monospace)
+            Text(domain.hostname, color = TextPrimary, fontSize = 12.sp, maxLines = 1, fontFamily = FontFamily.Monospace)
             val matchText = domain.matchedValue.ifBlank { domain.feedName }
-            Text("$matchText | ${domain.feedName}", color = TextDim, fontSize = 9.sp, maxLines = 1)
+            Text("$matchText | ${domain.feedName}", color = TextDim, fontSize = 11.sp, maxLines = 1)
         }
-        Text(numberFormat.format(domain.cnt), color = Red, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+        Text(numberFormat.format(domain.cnt), color = Red, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 
@@ -990,10 +990,10 @@ private fun ThreatIntelDomainImpactRow(domain: ThreatIntelTopDomain, numberForma
 private fun ThreatIntelAppImpactRow(app: ThreatIntelTopApp, numberFormat: NumberFormat) {
     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(modifier = Modifier.weight(1f)) {
-            Text(app.appLabel.ifBlank { app.appPackage }, color = TextPrimary, fontSize = 11.sp, maxLines = 1)
-            Text("${app.appPackage} | ${app.feedName}", color = TextDim, fontSize = 9.sp, maxLines = 1)
+            Text(app.appLabel.ifBlank { app.appPackage }, color = TextPrimary, fontSize = 12.sp, maxLines = 1)
+            Text("${app.appPackage} | ${app.feedName}", color = TextDim, fontSize = 11.sp, maxLines = 1)
         }
-        Text(numberFormat.format(app.cnt), color = Red, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+        Text(numberFormat.format(app.cnt), color = Red, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
     }
 }
 
@@ -1005,25 +1005,25 @@ private fun ThreatIntelDailyTrend(trend: List<ThreatIntelDailyImpact>, numberFor
         val total = rows.sumOf { it.cnt }
         val topFeed = rows.maxByOrNull { it.cnt }?.feedName.orEmpty()
         Row(modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(shortThreatIntelDay(day), color = TextDim, fontSize = 10.sp, modifier = Modifier.width(44.dp))
+            Text(shortThreatIntelDay(day), color = TextDim, fontSize = 12.sp, modifier = Modifier.width(44.dp))
             Box(
                 modifier = Modifier
                     .weight(1f)
                     .height(12.dp)
-                    .clip(RoundedCornerShape(4.dp))
+                    .clip(RoundedCornerShape(8.dp))
                     .background(Surface3)
             ) {
                 Box(
                     modifier = Modifier
                         .fillMaxHeight()
                         .fillMaxWidth((total.toFloat() / maxCount).coerceIn(0.04f, 1f))
-                        .clip(RoundedCornerShape(4.dp))
+                        .clip(RoundedCornerShape(8.dp))
                         .background(Red.copy(alpha = 0.65f))
                 )
             }
             Spacer(Modifier.width(8.dp))
-            Text(topFeed, color = TextDim, fontSize = 9.sp, maxLines = 1, modifier = Modifier.width(72.dp))
-            Text(numberFormat.format(total), color = Red, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+            Text(topFeed, color = TextDim, fontSize = 11.sp, maxLines = 1, modifier = Modifier.width(72.dp))
+            Text(numberFormat.format(total), color = Red, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
         }
     }
 }
@@ -1069,16 +1069,17 @@ private fun shortThreatIntelDay(day: String): String =
 
 @Composable
 private fun MiniStat(modifier: Modifier, label: String, value: String, color: Color, icon: androidx.compose.ui.graphics.vector.ImageVector) {
-    GlassCard(modifier = modifier) {
-        Column(modifier = Modifier.padding(14.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(color.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
-                Icon(icon, null, tint = color, modifier = Modifier.size(14.dp))
-            }
-            Spacer(Modifier.height(8.dp))
-            Text(value, color = color, fontWeight = FontWeight.Bold, fontSize = 20.sp, letterSpacing = 0.sp)
-            Spacer(Modifier.height(2.dp))
-            Text(label, color = TextSecondary, fontSize = 10.sp)
-        }
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(28.dp))
+            .background(color.copy(alpha = 0.13f))
+            .padding(vertical = 18.dp, horizontal = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Icon(icon, null, tint = color, modifier = Modifier.size(28.dp))
+        Spacer(Modifier.height(8.dp))
+        Text(value, color = TextPrimary, style = MaterialTheme.typography.headlineMedium, maxLines = 1)
+        Text(label, color = TextSecondary, style = MaterialTheme.typography.labelMedium, maxLines = 1)
     }
 }
 
@@ -1097,13 +1098,13 @@ private fun blockReasonColor(facet: BlockReasonFacet): Color = when (facet) {
 private fun DomainBar(rank: Int, hostname: String, count: Int, maxCount: Int, barColor: Color = Red) {
     val fraction = if (maxCount > 0) count.toFloat() / maxCount else 0f
     Row(modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp, horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text("$rank.", color = TextDim, modifier = Modifier.width(24.dp), fontSize = 11.sp)
+        Text("$rank.", color = TextDim, modifier = Modifier.width(24.dp), fontSize = 12.sp)
         Box(modifier = Modifier.weight(1f)) {
-            Box(modifier = Modifier.fillMaxWidth(fraction.coerceIn(0.04f, 1f)).height(22.dp).background(barColor.copy(alpha = 0.08f), RoundedCornerShape(4.dp)))
-            Text(hostname, modifier = Modifier.align(Alignment.CenterStart).padding(start = 8.dp), color = TextPrimary, fontSize = 11.sp, maxLines = 1, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace)
+            Box(modifier = Modifier.fillMaxWidth(fraction.coerceIn(0.04f, 1f)).height(22.dp).background(barColor.copy(alpha = 0.08f), RoundedCornerShape(8.dp)))
+            Text(hostname, modifier = Modifier.align(Alignment.CenterStart).padding(start = 8.dp), color = TextPrimary, fontSize = 12.sp, maxLines = 1, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace)
         }
         Spacer(Modifier.width(8.dp))
-        Text(NumberFormat.getNumberInstance().format(count), color = barColor, fontSize = 11.sp, fontWeight = FontWeight.Bold, modifier = Modifier.width(44.dp))
+        Text(NumberFormat.getNumberInstance().format(count), color = barColor, fontSize = 12.sp, fontWeight = FontWeight.Bold, modifier = Modifier.width(44.dp))
     }
 }
 
@@ -1161,7 +1162,7 @@ private fun LatencyBarChart(data: List<com.hostshield.data.database.HourlyLatenc
             if (i % 6 == 0) {
                 drawText(textMeasurer = textMeasurer, text = "${i}h",
                     topLeft = Offset(x - 2f, chartHeight + 4f),
-                    style = TextStyle(color = labelColor, fontSize = 9.sp))
+                    style = TextStyle(color = labelColor, fontSize = 11.sp))
             }
         }
     }
@@ -1224,15 +1225,15 @@ private fun TrendLineChart(data: List<com.hostshield.data.database.DailyBreakdow
             val label = data[idx].day.takeLast(5) // MM-DD
             drawText(textMeasurer = textMeasurer, text = label,
                 topLeft = Offset(x - 12f, chartH + 6f),
-                style = TextStyle(color = labelColor, fontSize = 8.sp))
+                style = TextStyle(color = labelColor, fontSize = 11.sp))
         }
 
         // Legend
         drawCircle(blockedPointColor, 4f, Offset(size.width - 90f, 8f))
         drawText(textMeasurer, "Blocked", Offset(size.width - 82f, 0f),
-            TextStyle(color = blockedPointColor, fontSize = 9.sp))
+            TextStyle(color = blockedPointColor, fontSize = 11.sp))
         drawCircle(totalLineColor, 4f, Offset(size.width - 35f, 8f))
         drawText(textMeasurer, "Total", Offset(size.width - 27f, 0f),
-            TextStyle(color = totalLabelColor, fontSize = 9.sp))
+            TextStyle(color = totalLabelColor, fontSize = 11.sp))
     }
 }

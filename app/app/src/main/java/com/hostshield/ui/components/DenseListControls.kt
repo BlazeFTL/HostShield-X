@@ -43,6 +43,7 @@ import com.hostshield.ui.theme.Surface3
 import com.hostshield.ui.theme.Teal
 import com.hostshield.ui.theme.TextDim
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.layout.fillMaxWidth
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -108,27 +109,23 @@ fun HostShieldDenseListJumpBar(
     val lastIndex = (totalItems - 1).coerceAtLeast(0)
     val middleIndex = (totalItems / 2).coerceIn(0, lastIndex)
 
-    FlowRow(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(4.dp, Alignment.End),
     ) {
         DenseJumpAction(
-            label = "Top",
             contentDescription = "Jump to top of $label",
             icon = Icons.Filled.KeyboardArrowUp,
             testTag = HostShieldTestTags.DenseList.jump(screen, "top"),
             onClick = { scope.launch { listState.animateScrollToItem(0) } },
         )
         DenseJumpAction(
-            label = "Middle",
             contentDescription = "Jump to middle of $label",
             icon = Icons.Filled.UnfoldMore,
             testTag = HostShieldTestTags.DenseList.jump(screen, "middle"),
             onClick = { scope.launch { listState.animateScrollToItem(middleIndex) } },
         )
         DenseJumpAction(
-            label = "End",
             contentDescription = "Jump to end of $label",
             icon = Icons.Filled.KeyboardArrowDown,
             testTag = HostShieldTestTags.DenseList.jump(screen, "end"),
@@ -139,40 +136,15 @@ fun HostShieldDenseListJumpBar(
 
 @Composable
 private fun DenseJumpAction(
-    label: String,
     contentDescription: String,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
     testTag: String,
     onClick: () -> Unit,
 ) {
-    Surface(
+    HostShieldActionIconButton(
+        icon = icon,
+        contentDescription = contentDescription,
         onClick = onClick,
-        shape = RoundedCornerShape(8.dp),
-        color = Surface2.copy(alpha = 0.72f),
-        border = BorderStroke(1.dp, Surface3.copy(alpha = 0.42f)),
-        modifier = Modifier
-            .heightIn(min = 48.dp)
-            .testTag(testTag)
-            .semantics {
-                role = Role.Button
-                this.contentDescription = contentDescription
-            },
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.Center,
-        ) {
-            Icon(icon, contentDescription = null, tint = Teal, modifier = Modifier.size(14.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(
-                label,
-                color = Teal,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-    }
+        modifier = Modifier.testTag(testTag),
+    )
 }

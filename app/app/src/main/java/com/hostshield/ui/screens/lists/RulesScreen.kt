@@ -1,5 +1,6 @@
 package com.hostshield.ui.screens.lists
 
+import com.hostshield.ui.components.HostShieldSwitch
 import com.hostshield.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.*
@@ -179,7 +180,7 @@ fun RulesScreen(viewModel: RulesViewModel = hiltViewModel()) {
                     Text(
                         "Rules created by the app diagnosis flow. Disable or delete one to revoke it.",
                         color = TextDim,
-                        fontSize = 11.sp,
+                        fontSize = 12.sp,
                     )
                 }
             }
@@ -204,10 +205,10 @@ fun RulesScreen(viewModel: RulesViewModel = hiltViewModel()) {
                     .align(Alignment.BottomCenter)
                     .padding(bottom = 90.dp, start = 20.dp, end = 20.dp)
                     .accessibilityLiveRegion(msg),
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(18.dp),
                 color = Surface2
             ) {
-                Text(msg, modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp), color = Teal, fontSize = 12.sp)
+                Text(msg, modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp), color = Teal, fontSize = 13.sp)
             }
         }
     }
@@ -251,7 +252,7 @@ private fun RuleItem(rule: UserRule, onToggle: (Boolean) -> Unit, onDelete: () -
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Row(modifier = Modifier.padding(14.dp).heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
-                modifier = Modifier.size(32.dp).clip(RoundedCornerShape(8.dp)).background(color.copy(alpha = 0.1f)),
+                modifier = Modifier.size(32.dp).clip(RoundedCornerShape(14.dp)).background(color.copy(alpha = 0.1f)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(when (rule.type) {
@@ -266,7 +267,7 @@ private fun RuleItem(rule: UserRule, onToggle: (Boolean) -> Unit, onDelete: () -
                     Text(
                         rule.hostname,
                         color = TextPrimary,
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
                         fontFamily = FontFamily.Monospace,
                         maxLines = 1,
@@ -276,28 +277,28 @@ private fun RuleItem(rule: UserRule, onToggle: (Boolean) -> Unit, onDelete: () -
                     if (rule.isWildcard) {
                         Spacer(Modifier.width(6.dp))
                         Surface(shape = RoundedCornerShape(3.dp), color = Mauve.copy(alpha = 0.1f)) {
-                            Text("WILDCARD", Modifier.padding(horizontal = 4.dp, vertical = 1.dp), color = Mauve, fontSize = 8.sp, fontWeight = FontWeight.Bold)
+                            Text("WILDCARD", Modifier.padding(horizontal = 4.dp, vertical = 1.dp), color = Mauve, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                     if (rule.isRegex) {
                         Spacer(Modifier.width(6.dp))
                         Surface(shape = RoundedCornerShape(3.dp), color = Blue.copy(alpha = 0.1f)) {
-                            Text("REGEX", Modifier.padding(horizontal = 4.dp, vertical = 1.dp), color = Blue, fontSize = 8.sp, fontWeight = FontWeight.Bold)
+                            Text("REGEX", Modifier.padding(horizontal = 4.dp, vertical = 1.dp), color = Blue, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                 }
                 if (rule.type == RuleType.REDIRECT && rule.redirectIp.isNotEmpty()) {
-                    Text("-> ${rule.redirectIp}", color = Peach, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text("-> ${rule.redirectIp}", color = Peach, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (rule.comment.isNotEmpty()) {
-                    Text(rule.comment, color = TextDim, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(rule.comment, color = TextDim, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 if (rule.expiresAt > 0L) {
                     val expired = rule.expiresAt <= System.currentTimeMillis()
                     Text(
                         if (expired) "Expired" else "Expires ${formatRuleExpiry(rule.expiresAt)}",
                         color = if (expired) Red else Yellow,
-                        fontSize = 10.sp,
+                        fontSize = 12.sp,
                         maxLines = 1,
                     )
                 }
@@ -306,10 +307,9 @@ private fun RuleItem(rule: UserRule, onToggle: (Boolean) -> Unit, onDelete: () -
                 Icon(Icons.Filled.Delete, "Delete ${rule.hostname}", tint = Red.copy(alpha = 0.5f), modifier = Modifier.size(15.dp))
             }
             Spacer(Modifier.width(4.dp))
-            Switch(
+            HostShieldSwitch(
                 checked = rule.enabled, onCheckedChange = onToggle,
                 modifier = Modifier.accessibilityToggle("Enable ${rule.hostname} rule", rule.enabled),
-                colors = SwitchDefaults.colors(checkedThumbColor = color, checkedTrackColor = color.copy(alpha = 0.25f), uncheckedThumbColor = TextDim, uncheckedTrackColor = Surface3)
             )
         }
     }
@@ -329,7 +329,7 @@ private fun AppRuleItem(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                modifier = Modifier.size(32.dp).clip(RoundedCornerShape(8.dp))
+                modifier = Modifier.size(32.dp).clip(RoundedCornerShape(14.dp))
                     .background(color.copy(alpha = 0.1f)),
                 contentAlignment = Alignment.Center,
             ) {
@@ -346,7 +346,7 @@ private fun AppRuleItem(
                     Text(
                         rule.domain,
                         color = TextPrimary,
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
                         fontFamily = FontFamily.Monospace,
                         maxLines = 1,
@@ -359,7 +359,7 @@ private fun AppRuleItem(
                             if (isAllow) "APP ALLOW" else "APP BLOCK",
                             Modifier.padding(horizontal = 4.dp, vertical = 1.dp),
                             color = color,
-                            fontSize = 8.sp,
+                            fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                         )
                     }
@@ -367,7 +367,7 @@ private fun AppRuleItem(
                 Text(
                     rule.packageName,
                     color = TextDim,
-                    fontSize = 11.sp,
+                    fontSize = 12.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -380,18 +380,12 @@ private fun AppRuleItem(
                     modifier = Modifier.size(15.dp),
                 )
             }
-            Switch(
+            HostShieldSwitch(
                 checked = rule.enabled,
                 onCheckedChange = onToggle,
                 modifier = Modifier.accessibilityToggle(
                     "Enable ${rule.domain} for ${rule.packageName}",
                     rule.enabled,
-                ),
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = color,
-                    checkedTrackColor = color.copy(alpha = 0.25f),
-                    uncheckedThumbColor = TextDim,
-                    uncheckedTrackColor = Surface3,
                 ),
             )
         }
@@ -422,7 +416,7 @@ private fun AddRuleDialog(
     val canSubmit = hostname.isNotBlank() && regexError == null && redirectError == null
 
     AlertDialog(
-        onDismissRequest = onDismiss, containerColor = Surface1, shape = RoundedCornerShape(12.dp),
+        onDismissRequest = onDismiss, containerColor = Surface1, shape = RoundedCornerShape(24.dp),
         title = { Text("Add rule", color = TextPrimary) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -455,13 +449,13 @@ private fun AddRuleDialog(
                     isError = regexError != null
                 )
                 if (regexError != null) {
-                    Text(regexError!!, color = Red, fontSize = 10.sp)
+                    Text(regexError!!, color = Red, fontSize = 12.sp)
                 }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(min = 48.dp)
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(14.dp))
                         .clickable(role = Role.Checkbox) {
                             isRegex = !isRegex
                             regexError = if (isRegex && hostname.isNotBlank()) {
@@ -478,7 +472,7 @@ private fun AddRuleDialog(
                         modifier = Modifier.size(24.dp)
                     )
                     Spacer(Modifier.width(8.dp))
-                    Text("Regex pattern", color = if (isRegex) Mauve else TextDim, fontSize = 12.sp)
+                    Text("Regex pattern", color = if (isRegex) Mauve else TextDim, fontSize = 13.sp)
                 }
                 if (type == RuleType.REDIRECT) {
                     OutlinedTextField(
@@ -488,7 +482,7 @@ private fun AddRuleDialog(
                         singleLine = true,
                         isError = redirectError != null,
                         supportingText = redirectError?.let { message ->
-                            { Text(message, color = Red, fontSize = 11.sp) }
+                            { Text(message, color = Red, fontSize = 12.sp) }
                         },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri, imeAction = ImeAction.Next),
                         modifier = Modifier.fillMaxWidth(),
@@ -504,7 +498,7 @@ private fun AddRuleDialog(
                     modifier = Modifier.fillMaxWidth(),
                     colors = fieldColors()
                 )
-                Text("Expiry", color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                Text("Expiry", color = TextSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),

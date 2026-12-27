@@ -240,7 +240,6 @@ private fun WelcomePage(onNext: () -> Unit) {
         Button(
             onClick = onNext,
             colors = ButtonDefaults.buttonColors(containerColor = Teal, contentColor = if (Teal.luminance() > 0.5f) Color.Black else Color.White),
-            shape = RoundedCornerShape(8.dp),
             modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)
         ) {
             Text("Get started", fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
@@ -291,7 +290,6 @@ private fun MethodPage(
         Button(
             onClick = onNext,
             colors = ButtonDefaults.buttonColors(containerColor = Teal, contentColor = if (Teal.luminance() > 0.5f) Color.Black else Color.White),
-            shape = RoundedCornerShape(8.dp),
             modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)
         ) {
             Text("Continue", fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
@@ -316,7 +314,7 @@ private fun MethodOption(
     val borderColor by animateColorAsState(
         targetValue = when {
             selected -> Teal.copy(alpha = 0.5f)
-            else -> Surface3.copy(alpha = 0.6f)
+            else -> Color.Transparent
         },
         animationSpec = tween(200), label = "border"
     )
@@ -324,9 +322,9 @@ private fun MethodOption(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(24.dp))
             .background(bgColor)
-            .border(1.dp, borderColor, RoundedCornerShape(12.dp))
+            .border(2.dp, borderColor, RoundedCornerShape(24.dp))
             .semantics(mergeDescendants = true) {
                 role = Role.RadioButton
                 contentDescription = "$title. $description"
@@ -353,7 +351,7 @@ private fun MethodOption(
                         Spacer(Modifier.width(8.dp))
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(4.dp))
+                                .clip(RoundedCornerShape(8.dp))
                                 .background(Yellow.copy(alpha = 0.12f))
                                 .padding(horizontal = 6.dp, vertical = 2.dp)
                         ) {
@@ -428,7 +426,7 @@ private fun PrivateDnsWarningPage(
         // Instructions
         Surface(
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(8.dp),
+            shape = RoundedCornerShape(14.dp),
             color = Surface1
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -439,12 +437,12 @@ private fun PrivateDnsWarningPage(
                     "2. Tap Private DNS",
                     "3. Select \"Off\""
                 ).forEach { step ->
-                    Text(step, color = TextSecondary, fontSize = 13.sp, modifier = Modifier.padding(vertical = 2.dp))
+                    Text(step, color = TextSecondary, fontSize = 14.sp, modifier = Modifier.padding(vertical = 2.dp))
                 }
                 Spacer(Modifier.height(8.dp))
                 Text(
                     "HostShield's DoH feature provides encrypted DNS without needing Private DNS.",
-                    color = TextDim, fontSize = 11.sp, lineHeight = 16.sp
+                    color = TextDim, fontSize = 12.sp, lineHeight = 19.sp
                 )
             }
         }
@@ -454,7 +452,6 @@ private fun PrivateDnsWarningPage(
         Button(
             onClick = onNext,
             colors = ButtonDefaults.buttonColors(containerColor = Yellow, contentColor = if (Yellow.luminance() > 0.5f) Color.Black else Color.White),
-            shape = RoundedCornerShape(8.dp),
             modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)
         ) {
             Text("I understand, continue", fontWeight = FontWeight.SemiBold, fontSize = 16.sp)
@@ -529,7 +526,7 @@ private fun FeaturesOverviewPage(onNext: () -> Unit) {
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .heightIn(min = 128.dp)
-                                    .clip(RoundedCornerShape(10.dp))
+                                    .clip(RoundedCornerShape(18.dp))
                                     .background(Surface3.copy(alpha = 0.3f))
                                     .padding(12.dp)
                             ) {
@@ -543,16 +540,16 @@ private fun FeaturesOverviewPage(onNext: () -> Unit) {
                                 Text(
                                     title,
                                     color = TextPrimary,
-                                    fontSize = 12.sp,
-                                    lineHeight = 15.sp,
+                                    fontSize = 13.sp,
+                                    lineHeight = 17.sp,
                                     fontWeight = FontWeight.SemiBold
                                 )
                                 Spacer(Modifier.height(4.dp))
                                 Text(
                                     desc,
                                     color = TextSecondary,
-                                    fontSize = 10.sp,
-                                    lineHeight = 13.sp
+                                    fontSize = 12.sp,
+                                    lineHeight = 16.sp
                                 )
                             }
                         }
@@ -570,7 +567,6 @@ private fun FeaturesOverviewPage(onNext: () -> Unit) {
             onClick = onNext,
             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Teal),
-            shape = RoundedCornerShape(8.dp)
         ) {
             Text("Continue", color = if (Teal.luminance() > 0.5f) Color.Black else Color.White, fontWeight = FontWeight.Bold)
         }
@@ -626,7 +622,7 @@ private fun DnsConfigPage(
         Text(
             "DNS resolves domain names to IP addresses.\nYou can change this anytime in settings.",
             color = TextSecondary,
-            fontSize = 13.sp,
+            fontSize = 14.sp,
             textAlign = TextAlign.Center,
             lineHeight = 18.sp
         )
@@ -641,17 +637,12 @@ private fun DnsConfigPage(
         ) {
             dnsOptions.forEach { option ->
                 val isSelected = option.id == selectedDns
-                val borderColor by animateColorAsState(
-                    targetValue = if (isSelected) Teal else Surface3,
-                    label = "dnsBorder"
-                )
 
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .border(1.dp, borderColor, RoundedCornerShape(12.dp))
-                        .background(if (isSelected) Teal.copy(alpha = 0.08f) else Color.Transparent)
+                        .clip(RoundedCornerShape(24.dp))
+                        .background(if (isSelected) Teal.copy(alpha = 0.14f) else Surface1)
                         .semantics(mergeDescendants = true) {
                             role = Role.RadioButton
                             contentDescription = "${option.name}. ${option.desc}"
@@ -683,15 +674,15 @@ private fun DnsConfigPage(
                         Text(
                             option.name,
                             color = if (isSelected) TextPrimary else TextSecondary,
-                            fontSize = 13.sp,
-                            lineHeight = 16.sp,
+                            fontSize = 14.sp,
+                            lineHeight = 19.sp,
                             fontWeight = if (isSelected) FontWeight.SemiBold else FontWeight.Normal
                         )
                         Text(
                             option.desc,
                             color = TextDim,
-                            fontSize = 10.sp,
-                            lineHeight = 13.sp
+                            fontSize = 12.sp,
+                            lineHeight = 16.sp
                         )
                     }
                 }
@@ -704,7 +695,6 @@ private fun DnsConfigPage(
             onClick = onNext,
             modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Teal),
-            shape = RoundedCornerShape(8.dp)
         ) {
             Text("Continue", color = if (Teal.luminance() > 0.5f) Color.Black else Color.White, fontWeight = FontWeight.Bold)
         }
@@ -776,9 +766,8 @@ private fun ReadyPage(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 4.dp)
-                    .clip(RoundedCornerShape(10.dp))
+                    .clip(RoundedCornerShape(18.dp))
                     .background(Surface1)
-                    .border(1.dp, Surface3, RoundedCornerShape(10.dp))
                     .padding(horizontal = 14.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -791,16 +780,16 @@ private fun ReadyPage(
                             .background(Teal)
                     )
                     Spacer(Modifier.width(10.dp))
-                    Text(name, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                    Text(name, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                 }
-                Text(count, color = TextDim, fontSize = 11.sp)
+                Text(count, color = TextDim, fontSize = 12.sp)
             }
         }
 
         if (vpnDenied) {
             Spacer(Modifier.height(12.dp))
             Surface(
-                shape = RoundedCornerShape(8.dp),
+                shape = RoundedCornerShape(14.dp),
                 color = Red.copy(alpha = 0.08f),
                 modifier = Modifier.fillMaxWidth()
             ) {
@@ -808,8 +797,8 @@ private fun ReadyPage(
                     "VPN permission is required for no-root protection. Try again when you are ready.",
                     color = Red,
                     textAlign = TextAlign.Center,
-                    fontSize = 12.sp,
-                    lineHeight = 16.sp,
+                    fontSize = 13.sp,
+                    lineHeight = 19.sp,
                     modifier = Modifier.padding(12.dp)
                 )
             }
@@ -839,7 +828,6 @@ private fun ReadyPage(
                 containerColor = Teal,
                 contentColor = if (Teal.luminance() > 0.5f) Color.Black else Color.White,
             ),
-            shape = RoundedCornerShape(8.dp),
             modifier = Modifier.fillMaxWidth().heightIn(min = 54.dp)
         ) {
             if (isActivating) {
@@ -859,7 +847,7 @@ private fun ReadyPage(
         Spacer(Modifier.height(12.dp))
 
         TextButton(onClick = onSkip) {
-            Text("Set up later", color = TextDim, fontSize = 13.sp)
+            Text("Set up later", color = TextDim, fontSize = 14.sp)
         }
     }
 }

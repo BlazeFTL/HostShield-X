@@ -113,11 +113,11 @@ fun DnsSettingsSection(
             OutlinedTextField(
                 value = wgEndpoint,
                 onValueChange = { wgEndpoint = it },
-                placeholder = { Text(stringResource(R.string.dns_endpoint_hint), color = TextDim, fontSize = 12.sp) },
+                placeholder = { Text(stringResource(R.string.dns_endpoint_hint), color = TextDim, fontSize = 13.sp) },
                 modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp),
                 singleLine = true,
-                textStyle = LocalTextStyle.current.copy(fontSize = 13.sp),
-                shape = RoundedCornerShape(10.dp),
+                textStyle = LocalTextStyle.current.copy(fontSize = 14.sp),
+                shape = RoundedCornerShape(18.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = Blue, unfocusedBorderColor = Surface3,
                     cursorColor = Blue, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary
@@ -136,11 +136,11 @@ fun DnsSettingsSection(
             OutlinedTextField(
                 value = wgDnsIp,
                 onValueChange = { wgDnsIp = it },
-                placeholder = { Text(stringResource(R.string.dns_tunnel_ip_hint), color = TextDim, fontSize = 12.sp) },
+                placeholder = { Text(stringResource(R.string.dns_tunnel_ip_hint), color = TextDim, fontSize = 13.sp) },
                 modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 48.dp),
                 singleLine = true,
-                textStyle = LocalTextStyle.current.copy(fontSize = 13.sp),
-                shape = RoundedCornerShape(10.dp),
+                textStyle = LocalTextStyle.current.copy(fontSize = 14.sp),
+                shape = RoundedCornerShape(18.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = Blue, unfocusedBorderColor = Surface3,
                     cursorColor = Blue, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary
@@ -154,8 +154,8 @@ fun DnsSettingsSection(
                 }
             )
             Spacer(Modifier.height(4.dp))
-            Text(stringResource(R.string.dns_wireguard_keys_title), color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-            Text(stringResource(R.string.dns_wireguard_keys_hint), color = TextDim, fontSize = 10.sp)
+            Text(stringResource(R.string.dns_wireguard_keys_title), color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.dns_wireguard_keys_hint), color = TextDim, fontSize = 12.sp)
             Spacer(Modifier.height(4.dp))
             WireGuardKeyField(
                 value = wireGuardPrivateKey,
@@ -186,8 +186,8 @@ fun DnsSettingsSection(
         }
         } // end BuildConfig.DEBUG gate for DoQ/WireGuard
         Spacer(Modifier.height(8.dp))
-        Text(stringResource(R.string.dns_redirect_targets), color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-        Text(stringResource(R.string.dns_redirect_targets_sub), color = TextDim, fontSize = 10.sp)
+        Text(stringResource(R.string.dns_redirect_targets), color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.dns_redirect_targets_sub), color = TextDim, fontSize = 12.sp)
         Spacer(Modifier.height(4.dp))
         var ipv4Target by rememberSaveable { mutableStateOf(ipv4Redirect) }
         LaunchedEffect(ipv4Redirect) { ipv4Target = ipv4Redirect }
@@ -246,21 +246,21 @@ fun DnsSettingsSection(
         }
         val dnsIsBlank = customDns.isBlank()
         val dnsIsValid = dnsIsBlank || parsedServers.isNotEmpty()
-        Text(stringResource(R.string.dns_custom_upstream), color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-        Text(stringResource(R.string.dns_custom_upstream_hint), color = TextDim, fontSize = 10.sp)
+        Text(stringResource(R.string.dns_custom_upstream), color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.dns_custom_upstream_hint), color = TextDim, fontSize = 12.sp)
         Spacer(Modifier.height(4.dp))
         OutlinedTextField(
             value = customDns,
             onValueChange = { customDns = it },
-            placeholder = { Text(stringResource(R.string.dns_custom_upstream_example), color = TextDim, fontSize = 12.sp) },
+            placeholder = { Text(stringResource(R.string.dns_custom_upstream_example), color = TextDim, fontSize = 13.sp) },
             modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 52.dp),
             singleLine = true,
             isError = !dnsIsValid,
             supportingText = if (!dnsIsValid) {
-                { Text(stringResource(R.string.dns_custom_upstream_invalid), color = Red, fontSize = 11.sp) }
+                { Text(stringResource(R.string.dns_custom_upstream_invalid), color = Red, fontSize = 12.sp) }
             } else null,
-            textStyle = LocalTextStyle.current.copy(fontSize = 13.sp),
-            shape = RoundedCornerShape(10.dp),
+            textStyle = LocalTextStyle.current.copy(fontSize = 14.sp),
+            shape = RoundedCornerShape(18.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = Blue, unfocusedBorderColor = Surface3,
                 errorBorderColor = Red, errorCursorColor = Red,
@@ -286,10 +286,10 @@ fun DnsSettingsSection(
         SettingsRow(stringResource(R.string.dns_leak_test), stringResource(R.string.dns_leak_test_sub), Icons.Filled.VerifiedUser, onClick = onNavigateToDnsLeakTest)
         Spacer(Modifier.height(8.dp))
         // Block response type selector
-        Text(stringResource(R.string.dns_block_response), color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.dns_block_response), color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
         Text(
             stringResource(R.string.dns_block_response_sub),
-            color = TextDim, fontSize = 11.sp
+            color = TextDim, fontSize = 12.sp
         )
         Spacer(Modifier.height(6.dp))
         BlockResponseSelector(blockResponseType) { onBlockResponseTypeChange(it) }
@@ -303,7 +303,7 @@ fun DnsSettingsSection(
 
         // DNS Cache management
         Spacer(Modifier.height(12.dp))
-        Text(stringResource(R.string.dns_cache_title), color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+        Text(stringResource(R.string.dns_cache_title), color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
         Spacer(Modifier.height(4.dp))
         // Poll into snapshot state: reading the @Volatile service field directly is
         // not observable by Compose, so the row froze at whatever value existed on
@@ -323,15 +323,15 @@ fun DnsSettingsSection(
             ) {
                 val cacheEntryCount = stats.size + stats.negativeSize + stats.failureSize
                 val staleCount = stats.staleHits.toInt()
-                Text(pluralStringResource(R.plurals.dns_cache_entries, cacheEntryCount, cacheEntryCount), color = TextDim, fontSize = 11.sp)
-                Text(stringResource(R.string.dns_cache_hit_rate, (stats.hitRate * 100).toInt()), color = Green, fontSize = 11.sp)
-                Text(pluralStringResource(R.plurals.dns_cache_stale, staleCount, staleCount), color = TextDim, fontSize = 11.sp)
+                Text(pluralStringResource(R.plurals.dns_cache_entries, cacheEntryCount, cacheEntryCount), color = TextDim, fontSize = 12.sp)
+                Text(stringResource(R.string.dns_cache_hit_rate, (stats.hitRate * 100).toInt()), color = Green, fontSize = 12.sp)
+                Text(pluralStringResource(R.plurals.dns_cache_stale, staleCount, staleCount), color = TextDim, fontSize = 12.sp)
             }
             Spacer(Modifier.height(6.dp))
         }
         Surface(
             onClick = onClearDnsCache,
-            shape = RoundedCornerShape(8.dp),
+            shape = RoundedCornerShape(14.dp),
             color = Surface2,
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -341,7 +341,7 @@ fun DnsSettingsSection(
             ) {
                 Icon(Icons.Filled.Cached, null, tint = Blue, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(10.dp))
-                Text(stringResource(R.string.dns_cache_clear), color = TextPrimary, fontSize = 13.sp)
+                Text(stringResource(R.string.dns_cache_clear), color = TextPrimary, fontSize = 14.sp)
             }
         }
     }
@@ -371,20 +371,20 @@ private fun WireGuardKeyField(
     OutlinedTextField(
         value = draft,
         onValueChange = { draft = it },
-        label = { Text(label, fontSize = 12.sp) },
+        label = { Text(label, fontSize = 13.sp) },
         modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 52.dp),
         singleLine = true,
         isError = error != null,
         supportingText = error?.let { message ->
-            { Text(message, color = Red, fontSize = 11.sp) }
+            { Text(message, color = Red, fontSize = 12.sp) }
         },
         visualTransformation = if (obscured && !revealed) {
             PasswordVisualTransformation()
         } else {
             VisualTransformation.None
         },
-        textStyle = LocalTextStyle.current.copy(fontSize = 13.sp),
-        shape = RoundedCornerShape(10.dp),
+        textStyle = LocalTextStyle.current.copy(fontSize = 14.sp),
+        shape = RoundedCornerShape(18.dp),
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = Blue,
             unfocusedBorderColor = Surface3,
@@ -434,16 +434,16 @@ private fun RedirectTargetField(
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
-        label = { Text(label, fontSize = 12.sp) },
-        placeholder = { Text(placeholder, color = TextDim, fontSize = 12.sp) },
+        label = { Text(label, fontSize = 13.sp) },
+        placeholder = { Text(placeholder, color = TextDim, fontSize = 13.sp) },
         modifier = Modifier.fillMaxWidth().defaultMinSize(minHeight = 52.dp),
         singleLine = true,
         isError = error != null,
         supportingText = error?.let { message ->
-            { Text(message, color = Red, fontSize = 11.sp) }
+            { Text(message, color = Red, fontSize = 12.sp) }
         },
-        textStyle = LocalTextStyle.current.copy(fontSize = 13.sp),
-        shape = RoundedCornerShape(10.dp),
+        textStyle = LocalTextStyle.current.copy(fontSize = 14.sp),
+        shape = RoundedCornerShape(18.dp),
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = Blue,
             unfocusedBorderColor = Surface3,
@@ -474,8 +474,8 @@ private fun ExperimentalEngineNote(text: String) {
         Text(
             text,
             color = Yellow,
-            fontSize = 11.sp,
-            lineHeight = 15.sp
+            fontSize = 12.sp,
+            lineHeight = 17.sp
         )
     }
 }

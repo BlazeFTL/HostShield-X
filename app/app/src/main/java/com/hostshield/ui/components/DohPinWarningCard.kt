@@ -42,7 +42,7 @@ fun DohPinWarningCard(
     )
 
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(24.dp),
         color = accent.copy(alpha = 0.09f),
         modifier = modifier
             .fillMaxWidth()
@@ -64,15 +64,15 @@ fun DohPinWarningCard(
                     title,
                     color = accent,
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 12.sp,
-                    lineHeight = 16.sp
+                    fontSize = 13.sp,
+                    lineHeight = 19.sp
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
                     message,
                     color = TextDim,
-                    fontSize = 11.sp,
-                    lineHeight = 16.sp
+                    fontSize = 12.sp,
+                    lineHeight = 19.sp
                 )
             }
         }

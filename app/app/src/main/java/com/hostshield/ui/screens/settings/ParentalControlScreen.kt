@@ -1,5 +1,6 @@
 package com.hostshield.ui.screens.settings
 
+import com.hostshield.ui.components.HostShieldSwitch
 import com.hostshield.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -72,7 +73,7 @@ fun ParentalControlScreen(
             ) {
                 Box(
                     modifier = Modifier.size(40.dp)
-                        .background(Peach.copy(alpha = 0.1f), RoundedCornerShape(10.dp)),
+                        .background(Peach.copy(alpha = 0.1f), RoundedCornerShape(18.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(Icons.Filled.AdminPanelSettings, null, tint = Peach, modifier = Modifier.size(20.dp))
@@ -82,18 +83,14 @@ fun ParentalControlScreen(
                     Text("Protection status", color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     Text(
                         if (enabled) "Active — ${currentProfile.label}" else "Disabled",
-                        color = if (enabled) Green else TextDim, fontSize = 12.sp,
+                        color = if (enabled) Green else TextDim, fontSize = 13.sp,
                     )
                 }
-                Switch(
+                HostShieldSwitch(
                     checked = enabled, onCheckedChange = { viewModel.setEnabled(it) },
                     modifier = Modifier
                         .testTag(HostShieldTestTags.Parental.EnableToggle)
                         .accessibilityToggle("Parental controls", enabled),
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = Peach, checkedTrackColor = Peach.copy(alpha = 0.25f),
-                        uncheckedThumbColor = TextDim, uncheckedTrackColor = Surface3,
-                    ),
                 )
             }
         }
@@ -114,7 +111,7 @@ fun ParentalControlScreen(
                         val restrictions = viewModel.getRestrictionsForProfile(profile)
                         Surface(
                             onClick = { viewModel.setProfile(profile.name) },
-                            shape = RoundedCornerShape(10.dp),
+                            shape = RoundedCornerShape(18.dp),
                             color = if (selected) Peach.copy(alpha = 0.08f) else Color.Transparent,
                             modifier = Modifier.fillMaxWidth().accessibilitySelection("${profile.label} age profile", selected),
                         ) {
@@ -134,10 +131,10 @@ fun ParentalControlScreen(
                                     if (restrictions.isNotEmpty()) {
                                         Text(
                                             "Blocks: ${restrictions.joinToString(", ") { it.displayName }}",
-                                            color = TextDim, fontSize = 10.sp, lineHeight = 14.sp,
+                                            color = TextDim, fontSize = 12.sp, lineHeight = 17.sp,
                                         )
                                     } else {
-                                        Text("No restrictions", color = TextDim, fontSize = 10.sp)
+                                        Text("No restrictions", color = TextDim, fontSize = 12.sp)
                                     }
                                 }
                             }
@@ -159,15 +156,15 @@ fun ParentalControlScreen(
                     Text(
                         if (viewModel.pinRequired) "PIN is set — required to change settings"
                         else "No PIN set — anyone can modify parental controls",
-                        color = TextDim, fontSize = 11.sp,
+                        color = TextDim, fontSize = 12.sp,
                     )
                     if (viewModel.pinUpgradeRequired) {
                         Spacer(Modifier.height(6.dp))
                         Text(
                             "PIN security upgrade required. Enter the current PIN to keep parental controls locked with current protection.",
                             color = Yellow,
-                            fontSize = 11.sp,
-                            lineHeight = 15.sp,
+                            fontSize = 12.sp,
+                            lineHeight = 17.sp,
                         )
                     }
                     Spacer(Modifier.height(10.dp))
@@ -176,14 +173,14 @@ fun ParentalControlScreen(
                     OutlinedTextField(
                         value = pinInput,
                         onValueChange = { if (it.length <= 4 && it.all { c -> c.isDigit() }) pinInput = it },
-                        placeholder = { Text("4-digit PIN", color = TextDim, fontSize = 13.sp) },
+                        placeholder = { Text("4-digit PIN", color = TextDim, fontSize = 14.sp) },
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                         singleLine = true,
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag(HostShieldTestTags.Parental.PinField),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(18.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = Yellow, unfocusedBorderColor = Surface3,
                             cursorColor = Yellow, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary,
@@ -197,19 +194,17 @@ fun ParentalControlScreen(
                                 pinInput = ""
                             },
                             enabled = pinInput.length == 4,
-                            shape = RoundedCornerShape(8.dp),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = Yellow),
                             modifier = Modifier.testTag(HostShieldTestTags.Parental.SetPinButton),
                         ) {
-                            Text("Set PIN", fontSize = 12.sp)
+                            Text("Set PIN", fontSize = 13.sp)
                         }
                         if (viewModel.pinRequired) {
                             OutlinedButton(
                                 onClick = { viewModel.clearPin() },
-                                shape = RoundedCornerShape(8.dp),
                                 colors = ButtonDefaults.outlinedButtonColors(contentColor = Red),
                             ) {
-                                Text("Remove PIN", fontSize = 12.sp)
+                                Text("Remove PIN", fontSize = 13.sp)
                             }
                         }
                     }
@@ -235,9 +230,9 @@ fun ParentalControlScreen(
                             ) {
                                 Icon(Icons.Filled.Block, null, tint = Red, modifier = Modifier.size(14.dp))
                                 Spacer(Modifier.width(8.dp))
-                                Text(cat.displayName, color = TextPrimary, fontSize = 13.sp)
+                                Text(cat.displayName, color = TextPrimary, fontSize = 14.sp)
                                 Spacer(Modifier.width(6.dp))
-                                Text("— ${cat.description}", color = TextDim, fontSize = 11.sp)
+                                Text("— ${cat.description}", color = TextDim, fontSize = 12.sp)
                             }
                         }
                     }
@@ -289,7 +284,7 @@ fun ParentalControlScreen(
             title = { Text("Enter PIN", color = TextPrimary) },
             text = {
                 Column {
-                    Text(viewModel.pinDialogMessage(), color = TextDim, fontSize = 13.sp)
+                    Text(viewModel.pinDialogMessage(), color = TextDim, fontSize = 14.sp)
                     Spacer(Modifier.height(12.dp))
                     OutlinedTextField(
                         value = dialogPin,
@@ -299,7 +294,7 @@ fun ParentalControlScreen(
                             }
                         },
                         enabled = !locked,
-                        placeholder = { Text("PIN", color = TextDim, fontSize = 13.sp) },
+                        placeholder = { Text("PIN", color = TextDim, fontSize = 14.sp) },
                         visualTransformation = PasswordVisualTransformation(),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                         singleLine = true,
@@ -308,16 +303,16 @@ fun ParentalControlScreen(
                             when {
                                 locked -> Text(
                                     "Locked out — retry in ${(lockoutCountdown / 1000) + 1}s",
-                                    color = Red, fontSize = 11.sp,
+                                    color = Red, fontSize = 12.sp,
                                 )
-                                errorMessage != null -> Text(errorMessage, color = Red, fontSize = 11.sp)
+                                errorMessage != null -> Text(errorMessage, color = Red, fontSize = 12.sp)
                                 else -> {}
                             }
                         },
                         modifier = Modifier
                             .fillMaxWidth()
                             .testTag(HostShieldTestTags.Parental.DialogPinField),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(18.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = Yellow, unfocusedBorderColor = Surface3,
                             cursorColor = Yellow, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary,
@@ -347,7 +342,7 @@ fun ParentalControlScreen(
                 }
             },
             containerColor = Surface2,
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(24.dp),
         )
     }
 }

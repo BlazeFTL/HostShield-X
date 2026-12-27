@@ -1,8 +1,11 @@
+@file:OptIn(
+    androidx.compose.material3.ExperimentalMaterial3Api::class,
+    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+)
+
 package com.hostshield.ui.components
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,7 +18,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -23,13 +25,28 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.ButtonGroupDefaults
+import androidx.compose.material3.ContainedLoadingIndicator
+import androidx.compose.material3.FilledTonalIconButton
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialShapes
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.material3.ToggleButton
+import androidx.compose.material3.toShape
+import com.hostshield.ui.theme.Surface0
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -66,6 +83,54 @@ data class HostShieldSegmentOption<T>(
     val icon: ImageVector? = null,
 )
 
+/** Corner shape for an item of a connected group: round outside, tight inside. */
+fun hostShieldGroupShape(index: Int, count: Int, outer: Dp = 24.dp, inner: Dp = 6.dp) = RoundedCornerShape(
+    topStart = if (index == 0) outer else inner,
+    topEnd = if (index == 0) outer else inner,
+    bottomStart = if (index == count - 1) outer else inner,
+    bottomEnd = if (index == count - 1) outer else inner,
+)
+
+/** Cookie-shaped icon badge, the app's expressive accent mark. */
+@Composable
+fun HostShieldIconBadge(
+    icon: ImageVector,
+    accent: Color,
+    modifier: Modifier = Modifier,
+    size: Dp = 44.dp,
+) {
+    Box(
+        modifier = modifier
+            .size(size)
+            .background(accent.copy(alpha = 0.16f), MaterialShapes.Cookie9Sided.toShape()),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(size * 0.5f))
+    }
+}
+
+@Composable
+fun HostShieldSwitch(
+    checked: Boolean,
+    onCheckedChange: ((Boolean) -> Unit)?,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+) {
+    Switch(
+        checked = checked,
+        onCheckedChange = onCheckedChange,
+        modifier = modifier,
+        enabled = enabled,
+        thumbContent = {
+            Icon(
+                if (checked) Icons.Filled.Check else Icons.Filled.Close,
+                contentDescription = null,
+                modifier = Modifier.size(SwitchDefaults.IconSize),
+            )
+        },
+    )
+}
+
 @Composable
 fun HostShieldBackHeader(
     title: String,
@@ -84,8 +149,9 @@ fun HostShieldBackHeader(
             .padding(horizontal = horizontalPadding, vertical = verticalPadding),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        IconButton(
+        FilledTonalIconButton(
             onClick = onBack,
+            shapes = IconButtonDefaults.shapes(),
             modifier = Modifier
                 .size(48.dp)
                 .semantics {
@@ -93,18 +159,15 @@ fun HostShieldBackHeader(
                     contentDescription = backLabel
                 },
         ) {
-            Icon(
-                Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = null,
-                tint = TextPrimary,
-                modifier = Modifier.size(22.dp),
-            )
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
         }
+        Spacer(Modifier.width(12.dp))
         HostShieldScreenHeader(
             title = title,
             subtitle = subtitle,
             modifier = Modifier.weight(1f),
             actions = actions,
+            compact = true,
         )
     }
 }
@@ -115,6 +178,7 @@ fun HostShieldScreenHeader(
     modifier: Modifier = Modifier,
     subtitle: String? = null,
     leadingContent: (@Composable () -> Unit)? = null,
+    compact: Boolean = false,
     actions: (@Composable RowScope.() -> Unit)? = null,
 ) {
     Row(
@@ -126,18 +190,15 @@ fun HostShieldScreenHeader(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            modifier = Modifier.weight(1f),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        Row(modifier = Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
             if (leadingContent != null) {
                 leadingContent()
-                Spacer(Modifier.width(6.dp))
+                Spacer(Modifier.width(8.dp))
             }
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     title,
-                    style = MaterialTheme.typography.headlineMedium,
+                    style = if (compact) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.headlineLarge,
                     color = TextPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -147,8 +208,7 @@ fun HostShieldScreenHeader(
                     Text(
                         subtitle,
                         color = TextSecondary,
-                        style = MaterialTheme.typography.bodySmall,
-                        lineHeight = 16.sp,
+                        style = MaterialTheme.typography.bodyMedium,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -176,24 +236,14 @@ fun HostShieldActionIconButton(
     enabled: Boolean = true,
     selected: Boolean = false,
 ) {
-    val containerColor = when {
-        !enabled -> Surface2.copy(alpha = 0.30f)
-        selected -> accent.copy(alpha = 0.16f)
-        else -> Surface2.copy(alpha = 0.82f)
-    }
-    val borderColor = when {
-        !enabled -> Surface3.copy(alpha = 0.26f)
-        selected -> accent.copy(alpha = 0.30f)
-        else -> Surface3.copy(alpha = 0.48f)
-    }
-
-    Surface(
+    FilledTonalIconButton(
         onClick = onClick,
         enabled = enabled,
-        shape = RoundedCornerShape(8.dp),
-        color = containerColor,
-        border = BorderStroke(1.dp, borderColor),
-        contentColor = if (enabled) accent else TextDim.copy(alpha = 0.55f),
+        shapes = IconButtonDefaults.shapes(),
+        colors = IconButtonDefaults.filledTonalIconButtonColors(
+            containerColor = if (selected) accent else accent.copy(alpha = 0.16f),
+            contentColor = if (selected) Surface0 else accent,
+        ),
         modifier = modifier
             .size(48.dp)
             .semantics {
@@ -203,9 +253,7 @@ fun HostShieldActionIconButton(
                 if (!enabled) disabled()
             },
     ) {
-        Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
-        }
+        Icon(icon, contentDescription = null, modifier = Modifier.size(22.dp))
     }
 }
 
@@ -220,24 +268,26 @@ fun HostShieldFilterChip(
     enabled: Boolean = true,
     semanticsLabel: String = label,
 ) {
-    val bgColor = if (selected) accent.copy(alpha = 0.14f) else Surface2.copy(alpha = 0.72f)
-    val borderColor = if (selected) accent.copy(alpha = 0.28f) else Surface3.copy(alpha = 0.42f)
-    val animatedBg = animateColorAsState(bgColor, tween(160), label = "filterBg").value
-    val animatedBorder = animateColorAsState(borderColor, tween(160), label = "filterBorder").value
+    // Shape morph: pill when idle, squircle when selected.
+    val corner by animateDpAsState(
+        if (selected) 12.dp else 20.dp,
+        spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+        label = "chipCorner",
+    )
     val contentColor = when {
         !enabled -> TextDim.copy(alpha = 0.55f)
-        selected -> accent
+        selected -> Surface0
         else -> TextSecondary
     }
+    val icon = leadingIcon ?: if (selected) Icons.Filled.Check else null
 
     Surface(
         onClick = onClick,
         enabled = enabled,
-        shape = RoundedCornerShape(8.dp),
-        color = animatedBg,
-        border = BorderStroke(1.dp, animatedBorder),
+        shape = RoundedCornerShape(corner.coerceAtLeast(0.dp)),
+        color = if (selected) accent else Surface2,
         modifier = modifier
-            .heightIn(min = 48.dp)
+            .heightIn(min = 40.dp)
             .semantics {
                 role = Role.Tab
                 contentDescription = semanticsLabel
@@ -250,19 +300,18 @@ fun HostShieldFilterChip(
             },
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
         ) {
-            leadingIcon?.let { icon ->
-                Icon(icon, contentDescription = null, tint = contentColor, modifier = Modifier.size(14.dp))
+            icon?.let {
+                Icon(it, contentDescription = null, tint = contentColor, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
             }
             Text(
                 label,
                 color = contentColor,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
+                style = MaterialTheme.typography.labelLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -280,14 +329,14 @@ fun HostShieldInlineAction(
     enabled: Boolean = true,
     trailingChevron: Boolean = false,
 ) {
+    val content = if (enabled) accent else TextDim
     Surface(
         onClick = onClick,
         enabled = enabled,
-        shape = RoundedCornerShape(8.dp),
-        color = if (enabled) accent.copy(alpha = 0.11f) else Surface2.copy(alpha = 0.34f),
-        border = BorderStroke(1.dp, if (enabled) accent.copy(alpha = 0.16f) else Surface3.copy(alpha = 0.30f)),
+        shape = CircleShape,
+        color = if (enabled) accent.copy(alpha = 0.14f) else Surface2,
         modifier = modifier
-            .heightIn(min = 48.dp)
+            .heightIn(min = 40.dp)
             .semantics {
                 role = Role.Button
                 contentDescription = label
@@ -295,25 +344,18 @@ fun HostShieldInlineAction(
             },
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.Center,
         ) {
             icon?.let {
-                Icon(it, contentDescription = null, tint = if (enabled) accent else TextDim, modifier = Modifier.size(14.dp))
+                Icon(it, contentDescription = null, tint = content, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(6.dp))
             }
-            Text(
-                label,
-                color = if (enabled) accent else TextDim,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Text(label, color = content, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (trailingChevron) {
                 Spacer(Modifier.width(4.dp))
-                Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = if (enabled) accent else TextDim, modifier = Modifier.size(14.dp))
+                Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = content, modifier = Modifier.size(18.dp))
             }
         }
     }
@@ -329,61 +371,35 @@ fun <T> HostShieldSegmentedTabs(
 ) {
     if (options.isEmpty()) return
 
-    Surface(
+    Row(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(10.dp),
-        color = Surface1.copy(alpha = 0.86f),
-        border = BorderStroke(1.dp, Surface3.copy(alpha = 0.58f)),
+        horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
     ) {
-        Row(
-            modifier = Modifier.padding(4.dp),
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            options.forEach { option ->
-                val isSelected = option.value == selected
-                Surface(
-                    onClick = { onSelected(option.value) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 48.dp)
-                        .semantics {
-                            role = Role.Button
-                            contentDescription = "$semanticsLabel: ${option.label}${if (isSelected) ", selected" else ""}"
-                            stateDescription = if (isSelected) "Selected" else "Not selected"
-                        },
-                    shape = RoundedCornerShape(8.dp),
-                    color = if (isSelected) option.accent.copy(alpha = 0.16f) else Color.Transparent,
-                    border = if (isSelected) {
-                        BorderStroke(1.dp, option.accent.copy(alpha = 0.24f))
-                    } else {
-                        BorderStroke(1.dp, Color.Transparent)
+        options.forEachIndexed { index, option ->
+            val isSelected = option.value == selected
+            ToggleButton(
+                checked = isSelected,
+                onCheckedChange = { onSelected(option.value) },
+                shapes = when {
+                    index == 0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
+                    index == options.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
+                    else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
+                },
+                contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp),
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .semantics {
+                        role = Role.Button
+                        contentDescription = "$semanticsLabel: ${option.label}${if (isSelected) ", selected" else ""}"
+                        stateDescription = if (isSelected) "Selected" else "Not selected"
                     },
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.Center,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        option.icon?.let { icon ->
-                            Icon(
-                                icon,
-                                contentDescription = null,
-                                tint = if (isSelected) option.accent else TextSecondary,
-                                modifier = Modifier.size(15.dp),
-                            )
-                            Spacer(Modifier.width(5.dp))
-                        }
-                        Text(
-                            option.label,
-                            color = if (isSelected) option.accent else TextSecondary,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
+            ) {
+                option.icon?.let { icon ->
+                    Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
                 }
+                Text(option.label, style = MaterialTheme.typography.labelLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -406,32 +422,22 @@ fun HostShieldPanelHeader(
             },
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Surface(
-            shape = RoundedCornerShape(8.dp),
-            color = accent.copy(alpha = 0.12f),
-            border = BorderStroke(1.dp, accent.copy(alpha = 0.12f)),
-        ) {
-            Box(Modifier.size(32.dp), contentAlignment = Alignment.Center) {
-                Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(17.dp))
-            }
-        }
-        Spacer(Modifier.width(10.dp))
+        HostShieldIconBadge(icon, accent)
+        Spacer(Modifier.width(12.dp))
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(
                 title,
                 color = TextPrimary,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 14.sp,
-                lineHeight = 18.sp,
-                maxLines = 1,
+                style = MaterialTheme.typography.titleMedium,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.semantics { heading() },
             )
             if (!subtitle.isNullOrBlank()) {
                 Text(
                     subtitle,
-                    color = TextDim,
-                    style = MaterialTheme.typography.labelSmall,
+                    color = TextSecondary,
+                    style = MaterialTheme.typography.bodySmall,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -463,66 +469,24 @@ fun HostShieldStatusBanner(
                 contentDescription = if (message.isBlank()) title else "$title. $message"
                 if (announce) liveRegion = LiveRegionMode.Polite
             },
-        shape = RoundedCornerShape(12.dp),
-        color = accent.copy(alpha = 0.08f),
-        border = BorderStroke(1.dp, accent.copy(alpha = 0.18f)),
+        shape = RoundedCornerShape(24.dp),
+        color = accent.copy(alpha = 0.13f),
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 11.dp),
-            verticalAlignment = Alignment.Top,
-        ) {
-            Surface(
-                shape = RoundedCornerShape(8.dp),
-                color = accent.copy(alpha = 0.12f),
-            ) {
-                Box(Modifier.size(30.dp), contentAlignment = Alignment.Center) {
-                    Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(16.dp))
-                }
-            }
-            Spacer(Modifier.width(10.dp))
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    title,
-                    color = TextPrimary,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 13.sp,
-                    lineHeight = 17.sp,
-                )
+        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.Top) {
+            HostShieldIconBadge(icon, accent, size = 40.dp)
+            Spacer(Modifier.width(12.dp))
+            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Text(title, color = TextPrimary, style = MaterialTheme.typography.titleSmall)
                 if (message.isNotBlank()) {
-                    Text(
-                        message,
-                        color = TextSecondary,
-                        style = MaterialTheme.typography.bodySmall,
-                        lineHeight = 17.sp,
-                    )
+                    Text(message, color = TextSecondary, style = MaterialTheme.typography.bodySmall)
                 }
                 if (actionLabel != null && onAction != null) {
-                    Spacer(Modifier.height(6.dp))
-                    Surface(
-                        onClick = onAction,
-                        shape = RoundedCornerShape(8.dp),
-                        color = accent.copy(alpha = 0.14f),
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .semantics {
-                                role = Role.Button
-                                contentDescription = actionLabel
-                            },
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 11.dp, vertical = 8.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(actionLabel, color = accent, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                            Spacer(Modifier.width(4.dp))
-                            Icon(Icons.Filled.ChevronRight, contentDescription = null, tint = accent, modifier = Modifier.size(14.dp))
-                        }
-                    }
+                    HostShieldInlineAction(actionLabel, onAction, accent = accent, trailingChevron = true)
                 }
             }
             if (onDismiss != null) {
-                Spacer(Modifier.width(8.dp))
-                IconButton(
+                Spacer(Modifier.width(4.dp))
+                androidx.compose.material3.IconButton(
                     onClick = onDismiss,
                     modifier = Modifier
                         .size(48.dp)
@@ -531,7 +495,7 @@ fun HostShieldStatusBanner(
                             contentDescription = "Dismiss $title"
                         },
                 ) {
-                    Icon(Icons.Filled.Close, contentDescription = null, tint = TextDim, modifier = Modifier.size(16.dp))
+                    Icon(Icons.Filled.Close, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(20.dp))
                 }
             }
         }
@@ -549,26 +513,16 @@ fun HostShieldCompactState(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .semantics(mergeDescendants = true) {
-                contentDescription = "$title. $message"
-            },
-        shape = RoundedCornerShape(10.dp),
-        color = Surface2.copy(alpha = 0.42f),
-        border = BorderStroke(1.dp, Surface3.copy(alpha = 0.55f)),
+            .semantics(mergeDescendants = true) { contentDescription = "$title. $message" },
+        shape = RoundedCornerShape(20.dp),
+        color = Surface2,
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 12.dp, vertical = 11.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Surface(shape = RoundedCornerShape(8.dp), color = accent.copy(alpha = 0.10f)) {
-                Box(Modifier.size(32.dp), contentAlignment = Alignment.Center) {
-                    Icon(icon, contentDescription = null, tint = accent.copy(alpha = 0.78f), modifier = Modifier.size(17.dp))
-                }
-            }
-            Spacer(Modifier.width(10.dp))
+        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            HostShieldIconBadge(icon, accent)
+            Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(title, color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, lineHeight = 16.sp)
-                Text(message, color = TextDim, style = MaterialTheme.typography.labelSmall)
+                Text(title, color = TextPrimary, style = MaterialTheme.typography.titleSmall)
+                Text(message, color = TextSecondary, style = MaterialTheme.typography.bodySmall)
             }
         }
     }
@@ -581,28 +535,24 @@ fun HostShieldLoadingState(
     modifier: Modifier = Modifier,
     accent: Color = Teal,
 ) {
-    Surface(
+    Column(
         modifier = modifier
             .fillMaxWidth()
+            .padding(24.dp)
             .semantics(mergeDescendants = true) {
                 contentDescription = "$title. $message"
                 liveRegion = LiveRegionMode.Polite
             },
-        shape = RoundedCornerShape(10.dp),
-        color = Surface2.copy(alpha = 0.36f),
-        border = BorderStroke(1.dp, Surface3.copy(alpha = 0.55f)),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 13.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            CircularProgressIndicator(modifier = Modifier.size(18.dp), color = accent, strokeWidth = 2.dp)
-            Spacer(Modifier.width(12.dp))
-            Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
-                Text(title, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
-                Text(message, color = TextDim, style = MaterialTheme.typography.labelSmall)
-            }
-        }
+        ContainedLoadingIndicator(
+            modifier = Modifier.size(72.dp),
+            containerColor = accent.copy(alpha = 0.16f),
+            indicatorColor = accent,
+        )
+        Spacer(Modifier.height(16.dp))
+        Text(title, color = TextPrimary, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+        Text(message, color = TextSecondary, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center)
     }
 }
 
@@ -622,87 +572,35 @@ fun HostShieldEmptyState(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .semantics(mergeDescendants = true) {
-                contentDescription = "$title. $message"
-            },
-        shape = RoundedCornerShape(12.dp),
-        color = Surface1.copy(alpha = 0.92f),
-        border = BorderStroke(1.dp, Surface3.copy(alpha = 0.75f)),
+            .semantics(mergeDescendants = true) { contentDescription = "$title. $message" },
+        shape = RoundedCornerShape(32.dp),
+        color = Surface0,
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 24.dp, vertical = 28.dp),
+            modifier = Modifier.padding(horizontal = 24.dp, vertical = 32.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Surface(shape = RoundedCornerShape(12.dp), color = accent.copy(alpha = 0.10f)) {
-                Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
-                    Icon(icon, contentDescription = null, tint = accent.copy(alpha = 0.88f), modifier = Modifier.size(26.dp))
-                }
-            }
-            Spacer(Modifier.height(14.dp))
+            HostShieldIconBadge(icon, accent, size = 88.dp)
+            Spacer(Modifier.height(16.dp))
             Text(
                 title,
                 color = TextPrimary,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 15.sp,
+                style = MaterialTheme.typography.titleLarge,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.semantics { heading() },
             )
-            Spacer(Modifier.height(5.dp))
-            Text(
-                message,
-                color = TextSecondary,
-                style = MaterialTheme.typography.bodySmall,
-                lineHeight = 18.sp,
-                textAlign = TextAlign.Center,
-            )
+            Spacer(Modifier.height(6.dp))
+            Text(message, color = TextSecondary, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
             if (primaryActionLabel != null && onPrimaryAction != null) {
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(20.dp))
                 FlowRow(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Surface(
-                        onClick = onPrimaryAction,
-                        shape = RoundedCornerShape(8.dp),
-                        color = accent.copy(alpha = 0.16f),
-                        border = BorderStroke(1.dp, accent.copy(alpha = 0.22f)),
-                        modifier = Modifier
-                            .heightIn(min = 48.dp)
-                            .semantics {
-                                role = Role.Button
-                                contentDescription = primaryActionLabel
-                            },
-                    ) {
-                        Text(
-                            primaryActionLabel,
-                            modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                            color = accent,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
+                    androidx.compose.material3.Button(onClick = onPrimaryAction) { Text(primaryActionLabel) }
                     if (secondaryActionLabel != null && onSecondaryAction != null) {
-                        Surface(
-                            onClick = onSecondaryAction,
-                            shape = RoundedCornerShape(8.dp),
-                            color = Surface2.copy(alpha = 0.86f),
-                            border = BorderStroke(1.dp, Surface3.copy(alpha = 0.48f)),
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .semantics {
-                                    role = Role.Button
-                                    contentDescription = secondaryActionLabel
-                                },
-                        ) {
-                            Text(
-                                secondaryActionLabel,
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
-                                color = TextSecondary,
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                        }
+                        androidx.compose.material3.FilledTonalButton(onClick = onSecondaryAction) { Text(secondaryActionLabel) }
                     }
                 }
             }
@@ -719,23 +617,13 @@ fun HostShieldTrustStrip(
 ) {
     Surface(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(8.dp),
-        color = accent.copy(alpha = 0.08f),
-        border = BorderStroke(1.dp, accent.copy(alpha = 0.14f)),
+        shape = RoundedCornerShape(16.dp),
+        color = accent.copy(alpha = 0.12f),
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                leading,
-                color = accent,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.widthIn(min = 54.dp),
-            )
-            Spacer(Modifier.width(8.dp))
-            Text(message, color = TextSecondary, style = MaterialTheme.typography.labelSmall, modifier = Modifier.weight(1f))
+        Row(modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(leading, color = accent, style = MaterialTheme.typography.labelLarge)
+            Spacer(Modifier.width(10.dp))
+            Text(message, color = TextSecondary, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
         }
     }
 }
@@ -747,19 +635,13 @@ fun HostShieldMetricTile(
     accent: Color,
     modifier: Modifier = Modifier,
 ) {
-    Surface(
-        shape = RoundedCornerShape(10.dp),
-        color = Surface2.copy(alpha = 0.84f),
-        border = BorderStroke(1.dp, Surface3.copy(alpha = 0.55f)),
-        modifier = modifier,
-    ) {
+    Surface(shape = RoundedCornerShape(20.dp), color = accent.copy(alpha = 0.13f), modifier = modifier) {
         Column(
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
+            modifier = Modifier.padding(horizontal = 10.dp, vertical = 14.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(value, color = accent, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1)
-            Spacer(Modifier.height(2.dp))
-            Text(label, color = TextDim, fontSize = 9.sp, lineHeight = 12.sp, maxLines = 1)
+            Text(value, color = accent, style = MaterialTheme.typography.titleLarge, maxLines = 1)
+            Text(label, color = TextSecondary, style = MaterialTheme.typography.labelMedium, maxLines = 1)
         }
     }
 }

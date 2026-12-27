@@ -105,11 +105,11 @@ fun AppLogsScreen(
                             Spacer(Modifier.width(10.dp))
                             Text(
                                 stat.hostname,
-                                color = TextPrimary, fontSize = 12.sp, fontFamily = FontFamily.Monospace,
+                                color = TextPrimary, fontSize = 13.sp, fontFamily = FontFamily.Monospace,
                                 maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f)
                             )
-                            Text("${stat.cnt}x", color = TextDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                            Text("${stat.cnt}x", color = TextDim, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
                         }
                         HorizontalDivider(color = Surface2.copy(alpha = 0.3f))
                     }
@@ -139,17 +139,17 @@ fun AppLogsScreen(
                             Spacer(Modifier.width(10.dp))
                             Text(
                                 entry.hostname,
-                                color = TextPrimary, fontSize = 11.sp, fontFamily = FontFamily.Monospace,
+                                color = TextPrimary, fontSize = 12.sp, fontFamily = FontFamily.Monospace,
                                 maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f)
                             )
                             if (entry.responseTimeMs > 0) {
-                                Text("${entry.responseTimeMs}ms", color = TextDim.copy(alpha = 0.5f), fontSize = 9.sp)
+                                Text("${entry.responseTimeMs}ms", color = TextDim.copy(alpha = 0.5f), fontSize = 11.sp)
                                 Spacer(Modifier.width(6.dp))
                             }
                             Text(
                                 timeFmt.format(Date(entry.timestamp)),
-                                color = TextDim.copy(alpha = 0.6f), fontSize = 9.sp, fontFamily = FontFamily.Monospace
+                                color = TextDim.copy(alpha = 0.6f), fontSize = 11.sp, fontFamily = FontFamily.Monospace
                             )
                         }
                     }

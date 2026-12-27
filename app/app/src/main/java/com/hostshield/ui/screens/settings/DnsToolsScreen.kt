@@ -1,5 +1,6 @@
 package com.hostshield.ui.screens.settings
 
+import com.hostshield.ui.components.HostShieldSwitch
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -105,7 +106,7 @@ private fun LookupTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                 }
             },
             modifier = Modifier.fillMaxWidth(),
-            singleLine = true, shape = RoundedCornerShape(12.dp),
+            singleLine = true, shape = RoundedCornerShape(24.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = Teal, unfocusedBorderColor = Surface3,
                 cursorColor = Teal, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary
@@ -119,7 +120,7 @@ private fun LookupTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
             items(state.lookupResults) { result ->
                 Surface(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 3.dp),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(18.dp),
                     color = if (result.isBlocked) Red.copy(alpha = 0.06f) else Surface2
                 ) {
                     Column(modifier = Modifier.padding(12.dp)) {
@@ -130,24 +131,24 @@ private fun LookupTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                             Text(
                                 result.domain,
                                 color = TextPrimary, fontWeight = FontWeight.Medium,
-                                fontFamily = FontFamily.Monospace, fontSize = 13.sp
+                                fontFamily = FontFamily.Monospace, fontSize = 14.sp
                             )
                             Spacer(Modifier.weight(1f))
                             if (result.isBlocked) {
-                                Surface(shape = RoundedCornerShape(4.dp), color = Red.copy(alpha = 0.15f)) {
+                                Surface(shape = RoundedCornerShape(8.dp), color = Red.copy(alpha = 0.15f)) {
                                     Text("BLOCKED", modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
-                                        color = Red, fontSize = 8.sp, fontWeight = FontWeight.Bold)
+                                        color = Red, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                                 }
                             }
                             Spacer(Modifier.width(8.dp))
-                            Text("${result.latencyMs}ms", color = TextDim, fontSize = 10.sp,
+                            Text("${result.latencyMs}ms", color = TextDim, fontSize = 12.sp,
                                 fontFamily = FontFamily.Monospace)
                         }
                         if (result.error.isNotEmpty()) {
-                            Text(result.error, color = Red, fontSize = 11.sp)
+                            Text(result.error, color = Red, fontSize = 12.sp)
                         }
                         for (addr in result.addresses) {
-                            Text(addr, color = Teal, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+                            Text(addr, color = Teal, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
                         }
                     }
                 }
@@ -166,13 +167,13 @@ private fun StatusTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
         item {
             GlassInfoCard("Active DNS Servers") {
                 if (state.currentDns.isEmpty()) {
-                    Text("No DNS servers detected", color = TextDim, fontSize = 12.sp)
+                    Text("No DNS servers detected", color = TextDim, fontSize = 13.sp)
                 } else {
                     for (dns in state.currentDns) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Box(modifier = Modifier.size(6.dp).clip(CircleShape).background(Green))
                             Spacer(Modifier.width(8.dp))
-                            Text(dns, color = Teal, fontFamily = FontFamily.Monospace, fontSize = 13.sp)
+                            Text(dns, color = Teal, fontFamily = FontFamily.Monospace, fontSize = 14.sp)
                         }
                         Spacer(Modifier.height(4.dp))
                     }
@@ -184,9 +185,9 @@ private fun StatusTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
         item {
             GlassInfoCard("Private DNS") {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Mode: ", color = TextDim, fontSize = 12.sp)
+                    Text("Mode: ", color = TextDim, fontSize = 13.sp)
                     Surface(
-                        shape = RoundedCornerShape(4.dp),
+                        shape = RoundedCornerShape(8.dp),
                         color = when (state.privateDnsMode) {
                             "off" -> Green.copy(alpha = 0.12f)
                             "opportunistic" -> Yellow.copy(alpha = 0.12f)
@@ -201,13 +202,13 @@ private fun StatusTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                                 "off" -> Green; "opportunistic" -> Yellow
                                 "hostname" -> Blue; else -> TextDim
                             },
-                            fontSize = 11.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace
+                            fontSize = 12.sp, fontWeight = FontWeight.SemiBold, fontFamily = FontFamily.Monospace
                         )
                     }
                 }
                 if (state.privateDnsProvider.isNotBlank() && state.privateDnsProvider != "null") {
                     Spacer(Modifier.height(4.dp))
-                    Text("Provider: ${state.privateDnsProvider}", color = TextSecondary, fontSize = 11.sp)
+                    Text("Provider: ${state.privateDnsProvider}", color = TextSecondary, fontSize = 12.sp)
                 }
             }
         }
@@ -235,7 +236,7 @@ private fun StatusTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
         // Blocklist stats
         item {
             GlassInfoCard("Blocklist") {
-                Text("${state.blocklistSize} domains loaded", color = Teal, fontSize = 13.sp,
+                Text("${state.blocklistSize} domains loaded", color = Teal, fontSize = 14.sp,
                     fontWeight = FontWeight.Medium)
             }
         }
@@ -249,14 +250,14 @@ private fun StatusTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                         if (state.isFlushing) {
                             CircularProgressIndicator(Modifier.size(14.dp), color = Red, strokeWidth = 2.dp)
                         } else {
-                            Text("Flush Cache", color = Red, fontSize = 11.sp)
+                            Text("Flush Cache", color = Red, fontSize = 12.sp)
                         }
                     }
                 }
                 for (entry in state.cacheEntries.take(20)) {
-                    Text(entry.hostname, color = TextPrimary, fontSize = 11.sp, fontFamily = FontFamily.Monospace,
+                    Text(entry.hostname, color = TextPrimary, fontSize = 12.sp, fontFamily = FontFamily.Monospace,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text(entry.addresses, color = TextDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                    Text(entry.addresses, color = TextDim, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
                     Spacer(Modifier.height(4.dp))
                 }
                 if (state.cacheEntries.isEmpty()) {
@@ -292,7 +293,7 @@ private fun ResolverHealthRow(resolver: ResolverHealthUi) {
             Text(
                 resolver.provider.lowercase().replaceFirstChar { it.uppercase() },
                 color = TextPrimary,
-                fontSize = 13.sp,
+                fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.weight(1f)
             )
@@ -300,19 +301,19 @@ private fun ResolverHealthRow(resolver: ResolverHealthUi) {
                 Icon(Icons.Filled.CheckCircle, "Selected resolver", tint = Teal, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(4.dp))
             }
-            Text(latencyText, color = statusColor, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+            Text(latencyText, color = statusColor, fontSize = 13.sp, fontFamily = FontFamily.Monospace)
         }
         Spacer(Modifier.height(3.dp))
         Text(
             "Transport ${resolver.activeTransport} | Success $successText | EDE ${resolver.edeCount}",
             color = TextDim,
-            fontSize = 10.sp
+            fontSize = 12.sp
         )
         Spacer(Modifier.height(2.dp))
         Text(
             "Fallbacks ${resolver.failovers} | Pin failures ${resolver.pinFailures} | Failures ${resolver.failures}",
             color = TextDim,
-            fontSize = 10.sp
+            fontSize = 12.sp
         )
     }
 }
@@ -329,16 +330,12 @@ private fun ConfigTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text("Encrypted DNS", color = TextPrimary, fontWeight = FontWeight.Medium)
-                        Text("Route DNS queries over HTTPS for privacy", color = TextDim, fontSize = 11.sp)
+                        Text("Route DNS queries over HTTPS for privacy", color = TextDim, fontSize = 12.sp)
                     }
-                    Switch(
+                    HostShieldSwitch(
                         checked = state.dohEnabled,
                         onCheckedChange = { viewModel.toggleDoh(it) },
                         modifier = Modifier.accessibilityToggle("Encrypted DNS", state.dohEnabled),
-                        colors = SwitchDefaults.colors(
-                            checkedThumbColor = Teal, checkedTrackColor = Teal.copy(alpha = 0.25f),
-                            uncheckedThumbColor = TextDim, uncheckedTrackColor = Surface3
-                        )
                     )
                 }
             }
@@ -347,14 +344,14 @@ private fun ConfigTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
         // Custom upstream DNS servers
         item {
             GlassInfoCard("Upstream DNS Servers") {
-                Text("Comma-separated list with fallback order:", color = TextDim, fontSize = 11.sp)
+                Text("Comma-separated list with fallback order:", color = TextDim, fontSize = 12.sp)
                 Spacer(Modifier.height(6.dp))
                 OutlinedTextField(
                     value = state.customUpstreamDns,
                     onValueChange = { viewModel.setCustomUpstreamDns(it) },
                     placeholder = { Text("1.1.1.1, 8.8.8.8, 9.9.9.9", color = TextDim) },
                     modifier = Modifier.fillMaxWidth(),
-                    singleLine = true, shape = RoundedCornerShape(8.dp),
+                    singleLine = true, shape = RoundedCornerShape(14.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Teal, unfocusedBorderColor = Surface3,
                         cursorColor = Teal, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary
@@ -363,7 +360,7 @@ private fun ConfigTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                 val count = state.customUpstreamDns.split(",").filter { it.trim().isNotBlank() }.size
                 if (state.customUpstreamDns.isNotBlank()) {
                     Spacer(Modifier.height(4.dp))
-                    Text("$count server(s) configured. First available is used; others are fallbacks.", color = TextDim, fontSize = 10.sp)
+                    Text("$count server(s) configured. First available is used; others are fallbacks.", color = TextDim, fontSize = 12.sp)
                 }
             }
         }
@@ -371,14 +368,14 @@ private fun ConfigTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
         // Remote rule sync
         item {
             GlassInfoCard("Remote Rule Sync") {
-                Text("Subscribe to remote block/allow lists (one URL per line):", color = TextDim, fontSize = 11.sp)
+                Text("Subscribe to remote block/allow lists (one URL per line):", color = TextDim, fontSize = 12.sp)
                 Spacer(Modifier.height(6.dp))
                 OutlinedTextField(
                     value = state.ruleSyncUrls.replace(",", "\n"),
                     onValueChange = { viewModel.setRuleSyncUrls(it.lines().joinToString(",") { l -> l.trim() }) },
                     placeholder = { Text("https://example.com/blocklist.txt", color = TextDim) },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp, max = 100.dp),
-                    maxLines = 5, shape = RoundedCornerShape(8.dp),
+                    maxLines = 5, shape = RoundedCornerShape(14.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Teal, unfocusedBorderColor = Surface3,
                         cursorColor = Teal, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary
@@ -387,7 +384,7 @@ private fun ConfigTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                 val count = state.ruleSyncUrls.split(",").filter { it.trim().startsWith("http") }.size
                 if (count > 0) {
                     Spacer(Modifier.height(4.dp))
-                    Text("$count URL(s) subscribed. Synced during periodic blocklist updates.", color = TextDim, fontSize = 10.sp)
+                    Text("$count URL(s) subscribed. Synced during periodic blocklist updates.", color = TextDim, fontSize = 12.sp)
                 }
             }
         }
@@ -415,7 +412,7 @@ private fun ConfigTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                         )
                         Spacer(Modifier.width(8.dp))
                         Text(label, color = if (state.dohProvider == key) TextPrimary else TextSecondary,
-                            fontSize = 13.sp)
+                            fontSize = 14.sp)
                     }
                 }
             }
@@ -434,7 +431,7 @@ private fun DiagTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
         // Batch domain test
         item {
             GlassInfoCard("Batch Domain Test") {
-                Text("Paste domains (one per line) to test blocklist + resolution:", color = TextDim, fontSize = 11.sp)
+                Text("Paste domains (one per line) to test blocklist + resolution:", color = TextDim, fontSize = 12.sp)
                 Spacer(Modifier.height(6.dp))
                 OutlinedTextField(
                     value = state.batchInput,
@@ -442,7 +439,7 @@ private fun DiagTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                     placeholder = { Text("example.com\nad.doubleclick.net\ngoogle.com", color = TextDim) },
                     modifier = Modifier.fillMaxWidth().heightIn(min = 80.dp, max = 140.dp),
                     maxLines = 10,
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(14.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Teal, unfocusedBorderColor = Surface3,
                         cursorColor = Teal, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary
@@ -454,7 +451,6 @@ private fun DiagTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                         onClick = { viewModel.runBatchTest() },
                         enabled = !state.isBatchRunning && state.batchInput.isNotBlank(),
                         colors = ButtonDefaults.buttonColors(containerColor = Teal),
-                        shape = RoundedCornerShape(8.dp)
                     ) {
                         if (state.isBatchRunning) {
                             CircularProgressIndicator(
@@ -463,9 +459,9 @@ private fun DiagTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                                 strokeWidth = 2.dp
                             )
                             Spacer(Modifier.width(6.dp))
-                            Text("${state.batchProgress}/${state.batchTotal}", fontSize = 12.sp)
+                            Text("${state.batchProgress}/${state.batchTotal}", fontSize = 13.sp)
                         } else {
-                            Text("Test all", fontSize = 12.sp)
+                            Text("Test all", fontSize = 13.sp)
                         }
                     }
                     if (state.batchResults.isNotEmpty()) {
@@ -473,7 +469,7 @@ private fun DiagTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                         val blocked = state.batchResults.count { it.isBlocked }
                         val failed = state.batchResults.count { it.error.isNotEmpty() }
                         Text("$blocked blocked, $failed failed, ${state.batchResults.size - blocked - failed} allowed",
-                            color = TextDim, fontSize = 10.sp)
+                            color = TextDim, fontSize = 12.sp)
                     }
                 }
             }
@@ -484,7 +480,7 @@ private fun DiagTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
             items(state.batchResults) { result ->
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(14.dp),
                     color = if (result.isBlocked) Red.copy(alpha = 0.06f) else Surface2.copy(alpha = 0.5f)
                 ) {
                     Row(
@@ -494,10 +490,10 @@ private fun DiagTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                         Box(modifier = Modifier.size(6.dp).clip(CircleShape)
                             .background(if (result.isBlocked) Red else if (result.error.isNotEmpty()) Yellow else Green))
                         Spacer(Modifier.width(8.dp))
-                        Text(result.domain, color = TextPrimary, fontSize = 11.sp,
+                        Text(result.domain, color = TextPrimary, fontSize = 12.sp,
                             fontFamily = FontFamily.Monospace, modifier = Modifier.weight(1f),
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text("${result.latencyMs}ms", color = TextDim, fontSize = 9.sp, fontFamily = FontFamily.Monospace)
+                        Text("${result.latencyMs}ms", color = TextDim, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
                     }
                 }
             }
@@ -511,7 +507,7 @@ private fun DiagTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                     onValueChange = { pingTarget = it },
                     placeholder = { Text("8.8.8.8 or google.com", color = TextDim) },
                     modifier = Modifier.fillMaxWidth(),
-                    singleLine = true, shape = RoundedCornerShape(8.dp),
+                    singleLine = true, shape = RoundedCornerShape(14.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Peach, unfocusedBorderColor = Surface3,
                         cursorColor = Peach, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary
@@ -523,14 +519,12 @@ private fun DiagTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                         onClick = { viewModel.runPing(pingTarget) },
                         enabled = !state.isPinging && pingTarget.isNotBlank(),
                         colors = ButtonDefaults.buttonColors(containerColor = Peach),
-                        shape = RoundedCornerShape(8.dp)
-                    ) { Text("Ping", fontSize = 12.sp) }
+                    ) { Text("Ping", fontSize = 13.sp) }
                     OutlinedButton(
                         onClick = { viewModel.runTraceroute(pingTarget) },
                         enabled = !state.isPinging && pingTarget.isNotBlank(),
-                        shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Blue)
-                    ) { Text("Traceroute", fontSize = 12.sp) }
+                    ) { Text("Traceroute", fontSize = 13.sp) }
                     if (state.isPinging) {
                         CircularProgressIndicator(
                             Modifier
@@ -546,13 +540,13 @@ private fun DiagTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                     Spacer(Modifier.height(8.dp))
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(6.dp), color = Surface1
+                        shape = RoundedCornerShape(10.dp), color = Surface1
                     ) {
                         Text(
                             state.pingResult,
                             modifier = Modifier.padding(8.dp),
-                            color = Teal, fontSize = 10.sp, fontFamily = FontFamily.Monospace,
-                            lineHeight = 14.sp
+                            color = Teal, fontSize = 12.sp, fontFamily = FontFamily.Monospace,
+                            lineHeight = 17.sp
                         )
                     }
                 }
@@ -565,15 +559,14 @@ private fun DiagTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
 private fun GlassInfoCard(title: String, content: @Composable ColumnScope.() -> Unit) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
-        color = Surface1.copy(alpha = 0.94f),
-        border = BorderStroke(1.dp, Surface3.copy(alpha = 0.58f)),
+        shape = RoundedCornerShape(24.dp),
+        color = Surface0,
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
             Text(
                 title,
                 color = TextSecondary,
-                fontSize = 11.sp,
+                fontSize = 12.sp,
                 fontWeight = FontWeight.Bold,
                 letterSpacing = 0.sp,
                 modifier = Modifier.accessibilityHeading()

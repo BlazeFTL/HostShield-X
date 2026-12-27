@@ -1,3 +1,8 @@
+@file:OptIn(
+    androidx.compose.material3.ExperimentalMaterial3Api::class,
+    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+)
+
 package com.hostshield.ui.screens.home
 
 import androidx.compose.foundation.clickable
@@ -38,45 +43,39 @@ fun HomeStatsSection(
     onToggleCategory: (String, Boolean) -> Unit,
     onNavigateToAppLogs: (String) -> Unit
 ) {
-    // Stats grid
+    // Stats bento
     Column(
         modifier = Modifier.padding(horizontal = 20.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            StatTile(
-                modifier = Modifier.weight(1f),
-                icon = Icons.Filled.Shield,
-                value = formatNumber(totalDomainsBlocked),
-                label = stringResource(R.string.home_stat_domains_blocked),
-                accent = Teal,
-                glowColor = TealGlow
-            )
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             StatTile(
                 modifier = Modifier.weight(1f),
                 icon = Icons.Filled.Block,
                 value = formatNumber(blockedToday),
                 label = stringResource(R.string.home_stat_blocked_today),
                 accent = Red,
-                glowColor = Red,
+                shape = RoundedCornerShape(topStart = 32.dp, topEnd = 8.dp, bottomStart = 8.dp, bottomEnd = 8.dp),
                 onClick = onNavigateToLogs
             )
-        }
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
             StatTile(
                 modifier = Modifier.weight(1f),
                 icon = Icons.Filled.Dns,
                 value = formatNumber(totalQueriesToday),
                 label = stringResource(R.string.home_stat_queries_today),
                 accent = Blue,
-                glowColor = Blue,
+                shape = RoundedCornerShape(topStart = 8.dp, topEnd = 32.dp, bottomStart = 8.dp, bottomEnd = 8.dp),
                 onClick = onNavigateToLogs
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            StatTile(
+                modifier = Modifier.weight(1f),
+                icon = Icons.Filled.Shield,
+                value = formatNumber(totalDomainsBlocked),
+                label = stringResource(R.string.home_stat_domains_blocked),
+                accent = Teal,
+                shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 32.dp, bottomEnd = 8.dp),
             )
             StatTile(
                 modifier = Modifier.weight(1f),
@@ -84,7 +83,7 @@ fun HomeStatsSection(
                 value = enabledSources.toString(),
                 label = stringResource(R.string.home_stat_active_sources),
                 accent = Mauve,
-                glowColor = Mauve
+                shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 8.dp, bottomEnd = 32.dp),
             )
         }
     }
@@ -100,21 +99,20 @@ fun HomeStatsSection(
                     else -> Red
                 }
                 Box(
-                    modifier = Modifier.size(44.dp),
+                    modifier = Modifier.size(64.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    CircularProgressIndicator(
+                    CircularWavyProgressIndicator(
                         progress = { privacyScore / 100f },
-                        modifier = Modifier.size(44.dp).accessibilityLiveRegion(
+                        modifier = Modifier.size(64.dp).accessibilityLiveRegion(
                             stringResource(R.string.home_privacy_score_a11y, privacyScore)
                         ),
                         color = scoreColor,
                         trackColor = Surface3,
-                        strokeWidth = 4.dp
                     )
                     Text(
                         "$privacyScore",
-                        color = scoreColor, fontWeight = FontWeight.Bold, fontSize = 14.sp
+                        color = scoreColor, style = MaterialTheme.typography.titleMedium
                     )
                 }
                 Spacer(Modifier.width(14.dp))
@@ -123,7 +121,7 @@ fun HomeStatsSection(
                         stringResource(R.string.stats_privacy_score),
                         color = TextPrimary,
                         fontWeight = FontWeight.SemiBold,
-                        fontSize = 13.sp
+                        fontSize = 14.sp
                     )
                     val passCount = privacyItems.count { it.passed }
                     val totalCount = privacyItems.size
@@ -135,19 +133,19 @@ fun HomeStatsSection(
                             totalCount
                         ),
                         color = TextDim,
-                        fontSize = 11.sp
+                        fontSize = 12.sp
                     )
                 }
                 val failedItems = privacyItems.filter { !it.passed }
                 if (failedItems.isNotEmpty()) {
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = Yellow.copy(alpha = 0.1f)
                     ) {
                         Text(
                             pluralStringResource(R.plurals.home_privacy_tips, failedItems.size, failedItems.size),
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                            color = Yellow, fontSize = 10.sp, fontWeight = FontWeight.SemiBold
+                            color = Yellow, fontSize = 12.sp, fontWeight = FontWeight.SemiBold
                         )
                     }
                 }
@@ -162,10 +160,8 @@ fun HomeStatsSection(
             Column(modifier = Modifier.padding(14.dp)) {
                 Text(
                     stringResource(R.string.stats_source_categories),
-                    color = TextDim,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.sp,
+                    color = TextPrimary,
+                    style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.accessibilityHeading()
                 )
                 Spacer(Modifier.height(8.dp))
@@ -184,13 +180,21 @@ fun HomeStatsSection(
                         val (enabled, total) = counts
                         val color = catColors[cat] ?: TextDim
                         val allEnabled = enabled == total
-                        Surface(
+                        FilterChip(
+                            selected = allEnabled,
                             onClick = { onToggleCategory(cat, !allEnabled) },
-                            shape = RoundedCornerShape(8.dp),
-                            color = if (allEnabled) color.copy(alpha = 0.12f) else Surface2,
-                            modifier = Modifier
-                                .heightIn(min = 48.dp)
-                                .accessibilitySelection(
+                            label = {
+                                Text("${cat.lowercase().replaceFirstChar { it.uppercase() }}  $enabled/$total")
+                            },
+                            leadingIcon = {
+                                Icon(
+                                    if (allEnabled) Icons.Filled.Check else Icons.Filled.Add,
+                                    null,
+                                    tint = color,
+                                    modifier = Modifier.size(18.dp),
+                                )
+                            },
+                            modifier = Modifier.accessibilitySelection(
                                 pluralStringResource(
                                     R.plurals.home_source_category_a11y,
                                     total,
@@ -200,20 +204,7 @@ fun HomeStatsSection(
                                 ),
                                 allEnabled
                             )
-                        ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    cat.lowercase().replaceFirstChar { it.uppercase() },
-                                    color = if (allEnabled) color else TextDim,
-                                    fontSize = 11.sp, fontWeight = FontWeight.SemiBold
-                                )
-                                Spacer(Modifier.width(4.dp))
-                                Text("$enabled/$total", color = TextDim, fontSize = 9.sp)
-                            }
-                        }
+                        )
                     }
                 }
             }
@@ -227,10 +218,8 @@ fun HomeStatsSection(
             Column(modifier = Modifier.padding(14.dp)) {
                 Text(
                     stringResource(R.string.stats_top_querying_apps),
-                    color = TextDim,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = 0.sp,
+                    color = TextPrimary,
+                    style = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.accessibilityHeading()
                 )
                 Spacer(Modifier.height(8.dp))
@@ -251,13 +240,13 @@ fun HomeStatsSection(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         val medalColor = when (idx) { 0 -> Teal; 1 -> Blue; else -> TextDim }
-                        Text("${idx + 1}", color = medalColor, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+                        Text("${idx + 1}", color = medalColor, fontSize = 13.sp, fontWeight = FontWeight.Bold,
                             modifier = Modifier.width(18.dp))
-                        Text(label.ifBlank { stringResource(R.string.home_unknown) }, color = TextPrimary, fontSize = 12.sp,
+                        Text(label.ifBlank { stringResource(R.string.home_unknown) }, color = TextPrimary, fontSize = 13.sp,
                             maxLines = 1, modifier = Modifier.weight(1f),
                             overflow = TextOverflow.Ellipsis)
                         Icon(Icons.Filled.ChevronRight, null, tint = TextDim.copy(alpha = 0.4f), modifier = Modifier.size(14.dp))
-                        Text("$count", color = TextDim, fontSize = 11.sp, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace)
+                        Text("$count", color = TextDim, fontSize = 12.sp, fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace)
                     }
                 }
             }

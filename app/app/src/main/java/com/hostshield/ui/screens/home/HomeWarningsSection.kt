@@ -72,12 +72,12 @@ fun HomeWarningsSection(
     privateDnsWarning?.let {
         Spacer(Modifier.height(8.dp))
         Surface(
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(24.dp),
             color = Yellow.copy(alpha = 0.08f),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(24.dp))
                 .semantics {
                     role = Role.Button
                     contentDescription = "Private DNS is active. Open Network settings to turn it off."
@@ -102,15 +102,15 @@ fun HomeWarningsSection(
                         stringResource(R.string.warning_private_dns_title),
                         color = Yellow,
                         fontWeight = FontWeight.SemiBold,
-                        fontSize = 12.sp,
-                        lineHeight = 16.sp
+                        fontSize = 13.sp,
+                        lineHeight = 19.sp
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
                         stringResource(R.string.warning_private_dns_message),
                         color = Yellow.copy(alpha = 0.8f),
-                        fontSize = 11.sp,
-                        lineHeight = 16.sp
+                        fontSize = 12.sp,
+                        lineHeight = 19.sp
                     )
                 }
                 IconButton(
@@ -136,12 +136,12 @@ fun HomeWarningsSection(
         Spacer(Modifier.height(8.dp))
         val batteryA11yDesc = stringResource(R.string.warning_battery_a11y)
         Surface(
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(24.dp),
             color = Peach.copy(alpha = 0.08f),
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(24.dp))
                 .semantics {
                     role = Role.Button
                     contentDescription = batteryA11yDesc
@@ -163,15 +163,15 @@ fun HomeWarningsSection(
                         stringResource(R.string.warning_battery_title),
                         color = Peach,
                         fontWeight = FontWeight.SemiBold,
-                        fontSize = 12.sp,
-                        lineHeight = 16.sp
+                        fontSize = 13.sp,
+                        lineHeight = 19.sp
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
                         stringResource(R.string.warning_battery_message),
                         color = Peach.copy(alpha = 0.8f),
-                        fontSize = 11.sp,
-                        lineHeight = 16.sp
+                        fontSize = 12.sp,
+                        lineHeight = 19.sp
                     )
                 }
                 IconButton(
@@ -188,7 +188,7 @@ fun HomeWarningsSection(
     vpnRecoveryAdvisory?.let { advisory ->
         Spacer(Modifier.height(8.dp))
         Surface(
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(24.dp),
             color = Red.copy(alpha = 0.09f),
             modifier = Modifier
                 .fillMaxWidth()
@@ -211,15 +211,15 @@ fun HomeWarningsSection(
                             advisory.title,
                             color = Red,
                             fontWeight = FontWeight.SemiBold,
-                            fontSize = 12.sp,
-                            lineHeight = 16.sp
+                            fontSize = 13.sp,
+                            lineHeight = 19.sp
                         )
                         Spacer(Modifier.height(2.dp))
                         Text(
                             stringResource(if (canRestartDevice) R.string.warning_vpn_recovery_root else R.string.warning_vpn_recovery_no_root),
                             color = Red.copy(alpha = 0.82f),
-                            fontSize = 11.sp,
-                            lineHeight = 16.sp
+                            fontSize = 12.sp,
+                            lineHeight = 19.sp
                         )
                     }
                     IconButton(
@@ -234,7 +234,7 @@ fun HomeWarningsSection(
                     val restartA11yDesc = stringResource(R.string.warning_vpn_recovery_restart_a11y)
                     Surface(
                         onClick = onRestartDevice,
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(14.dp),
                         color = Red.copy(alpha = 0.18f),
                         modifier = Modifier
                             .align(Alignment.End)
@@ -250,7 +250,7 @@ fun HomeWarningsSection(
                         ) {
                             Icon(Icons.Filled.RestartAlt, null, tint = Red, modifier = Modifier.size(14.dp))
                             Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.warning_vpn_recovery_restart), color = Red, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.warning_vpn_recovery_restart), color = Red, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -262,7 +262,7 @@ fun HomeWarningsSection(
     privateSpaceWarning?.let { warning ->
         Spacer(Modifier.height(8.dp))
         Surface(
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(24.dp),
             color = Red.copy(alpha = 0.08f),
             modifier = Modifier
                 .fillMaxWidth()
@@ -283,15 +283,15 @@ fun HomeWarningsSection(
                         stringResource(R.string.warning_private_space_title),
                         color = Red,
                         fontWeight = FontWeight.SemiBold,
-                        fontSize = 12.sp,
-                        lineHeight = 16.sp
+                        fontSize = 13.sp,
+                        lineHeight = 19.sp
                     )
                     Spacer(Modifier.height(2.dp))
                     Text(
                         warning,
                         color = Red.copy(alpha = 0.8f),
-                        fontSize = 11.sp,
-                        lineHeight = 16.sp
+                        fontSize = 12.sp,
+                        lineHeight = 19.sp
                     )
                 }
                 IconButton(
@@ -308,7 +308,7 @@ fun HomeWarningsSection(
     queryAnomalyWarning?.let { warning ->
         Spacer(Modifier.height(8.dp))
         Surface(
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(24.dp),
             color = Peach.copy(alpha = 0.08f),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)
         ) {
@@ -316,8 +316,8 @@ fun HomeWarningsSection(
                 Icon(Icons.AutoMirrored.Filled.TrendingUp, null, tint = Peach, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(10.dp))
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(stringResource(R.string.warning_high_query_rate), color = Peach, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, lineHeight = 16.sp)
-                    Text(warning, color = Peach.copy(alpha = 0.8f), fontSize = 11.sp, lineHeight = 16.sp)
+                    Text(stringResource(R.string.warning_high_query_rate), color = Peach, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 19.sp)
+                    Text(warning, color = Peach.copy(alpha = 0.8f), fontSize = 12.sp, lineHeight = 19.sp)
                 }
             }
         }
@@ -327,7 +327,7 @@ fun HomeWarningsSection(
     if (droppedQueries > 0) {
         Spacer(Modifier.height(8.dp))
         Surface(
-            shape = RoundedCornerShape(12.dp),
+            shape = RoundedCornerShape(24.dp),
             color = Red.copy(alpha = 0.08f),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)
         ) {
@@ -337,8 +337,8 @@ fun HomeWarningsSection(
                 Text(
                     pluralStringResource(R.plurals.warning_dropped_queries, droppedQueries, droppedQueries),
                     color = Red,
-                    fontSize = 11.sp,
-                    lineHeight = 16.sp
+                    fontSize = 12.sp,
+                    lineHeight = 19.sp
                 )
             }
         }
@@ -376,14 +376,14 @@ fun HomeWarningsSection(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text("$queriesPerMinute", color = Blue, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            Text(" ${stringResource(R.string.unit_queries_per_min)}", color = TextDim, fontSize = 10.sp)
+            Text(" ${stringResource(R.string.unit_queries_per_min)}", color = TextDim, fontSize = 12.sp)
             Spacer(Modifier.width(16.dp))
             Text("$blocksPerMinute", color = Red, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            Text(" ${stringResource(R.string.unit_blocks_per_min)}", color = TextDim, fontSize = 10.sp)
+            Text(" ${stringResource(R.string.unit_blocks_per_min)}", color = TextDim, fontSize = 12.sp)
             if (avgLatencyMs > 0) {
                 Spacer(Modifier.width(16.dp))
                 Text("$avgLatencyMs", color = Peach, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                Text(" ${stringResource(R.string.unit_ms)}", color = TextDim, fontSize = 10.sp)
+                Text(" ${stringResource(R.string.unit_ms)}", color = TextDim, fontSize = 12.sp)
             }
         }
         // Latency sparkline

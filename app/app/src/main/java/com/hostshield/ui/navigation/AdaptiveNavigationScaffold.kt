@@ -1,3 +1,7 @@
+@file:OptIn(
+    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+)
+
 package com.hostshield.ui.navigation
 
 import androidx.compose.foundation.background
@@ -11,9 +15,15 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.navigationsuite.ExperimentalMaterial3AdaptiveNavigationSuiteApi
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
+import androidx.compose.material3.ShortNavigationBar
+import androidx.compose.material3.ShortNavigationBarItem
+import androidx.compose.material3.WideNavigationRail
+import androidx.compose.material3.WideNavigationRailItem
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -41,7 +51,6 @@ internal fun hostShieldAdaptiveNavigationLayout(
     }
 }
 
-@OptIn(ExperimentalMaterial3AdaptiveNavigationSuiteApi::class)
 @Composable
 internal fun HostShieldAdaptiveNavigationScaffold(
     screens: List<Screen>,
@@ -54,62 +63,74 @@ internal fun HostShieldAdaptiveNavigationScaffold(
 ) {
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
         val layout = hostShieldAdaptiveNavigationLayout(maxWidth, maxHeight, showTopLevelNavigation)
-        NavigationSuiteScaffold(
-            navigationSuiteItems = {
-                if (layout != HostShieldAdaptiveNavigationLayout.None) {
+        val bar = layout == HostShieldAdaptiveNavigationLayout.Bar
+        val rail = layout == HostShieldAdaptiveNavigationLayout.Rail
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Black)
+                .testTag(HostShieldTestTags.Nav.layout(layout.testName)),
+        ) {
+            Row(modifier = Modifier.weight(1f)) {
+                if (rail) {
+                    WideNavigationRail {
+                        screens.forEach { screen ->
+                            val selected = isSelected(screen)
+                            WideNavigationRailItem(
+                                selected = selected,
+                                onClick = { onNavigate(screen) },
+                                icon = { NavIcon(screen, selected) },
+                                label = { NavLabel(screen) },
+                                railExpanded = false,
+                                modifier = Modifier.testTag(HostShieldTestTags.Nav.route(screen.route)),
+                            )
+                        }
+                    }
+                }
+                // The bar/rail consumes its own edge; content pads the rest.
+                var sides = WindowInsetsSides.Top + WindowInsetsSides.End
+                if (!rail) sides += WindowInsetsSides.Start
+                if (!bar) sides += WindowInsetsSides.Bottom
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .windowInsetsPadding(WindowInsets.safeDrawing.only(sides))
+                        .then(
+                            if (bar) Modifier.consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom))
+                            else Modifier
+                        ),
+                ) {
+                    content()
+                }
+            }
+            if (bar) {
+                ShortNavigationBar {
                     screens.forEach { screen ->
                         val selected = isSelected(screen)
-                        item(
+                        ShortNavigationBarItem(
                             selected = selected,
                             onClick = { onNavigate(screen) },
-                            icon = {
-                                Icon(
-                                    imageVector = if (selected) screen.selectedIcon else screen.unselectedIcon,
-                                    contentDescription = screen.title,
-                                )
-                            },
-                            label = {
-                                Text(
-                                    text = screen.title,
-                                    style = MaterialTheme.typography.labelMedium,
-                                    maxLines = 1,
-                                )
-                            },
-                            alwaysShowLabel = true,
+                            icon = { NavIcon(screen, selected) },
+                            label = { NavLabel(screen) },
                             modifier = Modifier.testTag(HostShieldTestTags.Nav.route(screen.route)),
                         )
                     }
                 }
-            },
-            modifier = Modifier
-                .fillMaxSize()
-                .testTag(HostShieldTestTags.Nav.layout(layout.testName)),
-            layoutType = layout.toNavigationSuiteType(),
-            containerColor = Black,
-        ) {
-            // Bottom-bar layout: the NavigationBar consumes the bottom inset.
-            // Sub-screens (None) and Rail layouts have nothing at the bottom,
-            // so the content itself must pad past the navigation bar.
-            val contentSides = if (layout == HostShieldAdaptiveNavigationLayout.Bar) {
-                WindowInsetsSides.Top + WindowInsetsSides.Horizontal
-            } else {
-                WindowInsetsSides.Top + WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom
-            }
-            androidx.compose.foundation.layout.Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(Black)
-                    .windowInsetsPadding(WindowInsets.safeDrawing.only(contentSides))
-            ) {
-                content()
             }
         }
     }
 }
 
-private fun HostShieldAdaptiveNavigationLayout.toNavigationSuiteType(): NavigationSuiteType =
-    when (this) {
-        HostShieldAdaptiveNavigationLayout.None -> NavigationSuiteType.None
-        HostShieldAdaptiveNavigationLayout.Bar -> NavigationSuiteType.NavigationBar
-        HostShieldAdaptiveNavigationLayout.Rail -> NavigationSuiteType.NavigationRail
-    }
+@Composable
+private fun NavIcon(screen: Screen, selected: Boolean) {
+    Icon(
+        imageVector = if (selected) screen.selectedIcon else screen.unselectedIcon,
+        contentDescription = screen.title,
+    )
+}
+
+@Composable
+private fun NavLabel(screen: Screen) {
+    Text(text = screen.title, style = MaterialTheme.typography.labelMedium, maxLines = 1)
+}

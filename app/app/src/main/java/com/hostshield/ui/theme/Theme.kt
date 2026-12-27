@@ -1,3 +1,7 @@
+@file:OptIn(
+    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+)
+
 package com.hostshield.ui.theme
 
 import android.app.Activity
@@ -11,16 +15,21 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.ExperimentalTextApi
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import com.hostshield.R
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 
-// Material 3 AMOLED theme
+// Material 3 Expressive theme
 
 internal data class HostShieldPalette(
     val black: Color,
@@ -263,35 +272,34 @@ internal val LightHostShieldPalette = HostShieldPalette(
     textDim = Color(0xFF79747E)
 )
 
-internal fun paletteFromDynamicScheme(scheme: ColorScheme): HostShieldPalette = HostShieldPalette(
-    black = scheme.background,
-    surface0 = scheme.surface,
-    surface1 = scheme.surfaceContainerLow,
-    surface2 = scheme.surfaceContainer,
-    surface3 = scheme.surfaceContainerHigh,
-    surface4 = scheme.surfaceContainerHighest,
-    teal = scheme.primary,
-    tealBright = scheme.primaryContainer,
-    tealDim = scheme.primary.copy(alpha = 0.6f),
-    tealGlow = scheme.primary,
-    mauve = scheme.secondary,
-    mauveDim = scheme.secondary.copy(alpha = 0.6f),
-    // Semantic colors must stay visually distinct even under Material You:
-    // mapping green→primary and yellow/peach→tertiary made "Allowed" identical
-    // to the accent and yellow identical to peach. Derive them from fixed
-    // semantic seeds harmonized toward the wallpaper primary so status meaning
-    // survives while still matching the dynamic theme.
-    green = lerp(Color(0xFF43A047), scheme.primary, 0.25f),
-    red = scheme.error,
-    yellow = lerp(Color(0xFFF9A825), scheme.primary, 0.20f),
-    blue = scheme.secondary,
-    peach = lerp(Color(0xFFFF8A65), scheme.primary, 0.20f),
-    flamingo = lerp(Color(0xFFEC407A), scheme.primary, 0.20f),
-    sky = scheme.secondary.copy(alpha = 0.8f),
-    textPrimary = scheme.onBackground,
-    textSecondary = scheme.onSurfaceVariant,
-    textDim = scheme.outline
-)
+/** Maps an M3 scheme onto the app palette so every screen follows the same tones. */
+internal fun paletteFromScheme(scheme: ColorScheme, dark: Boolean): HostShieldPalette {
+    val card = if (dark) scheme.surfaceContainer else scheme.surfaceContainerLowest
+    return HostShieldPalette(
+        black = if (dark) scheme.surface else scheme.surfaceContainer,
+        surface0 = card,
+        surface1 = card,
+        surface2 = scheme.surfaceContainerHigh,
+        surface3 = scheme.surfaceContainerHighest,
+        surface4 = scheme.outlineVariant,
+        teal = scheme.primary,
+        tealBright = scheme.primary,
+        tealDim = scheme.primary.copy(alpha = 0.6f),
+        tealGlow = scheme.primary,
+        mauve = if (dark) Color(0xFFD3BCFD) else Color(0xFF6D4EA8),
+        mauveDim = if (dark) Color(0xFFA78BD8) else Color(0xFF9A7FD0),
+        green = if (dark) Color(0xFF8FD88A) else Color(0xFF2E7D32),
+        red = scheme.error,
+        yellow = if (dark) Color(0xFFF5C453) else Color(0xFF8A5A00),
+        blue = if (dark) Color(0xFFA8C8FF) else Color(0xFF2B5EA7),
+        peach = if (dark) Color(0xFFFFB695) else Color(0xFFA8461C),
+        flamingo = if (dark) Color(0xFFFFB0CB) else Color(0xFFA83260),
+        sky = if (dark) Color(0xFF8AD2EB) else Color(0xFF00677F),
+        textPrimary = scheme.onSurface,
+        textSecondary = scheme.onSurfaceVariant,
+        textDim = scheme.outline
+    )
+}
 
 internal fun hostShieldLightColorScheme(palette: HostShieldPalette) = lightColorScheme(
     primary = palette.teal,
@@ -352,80 +360,49 @@ internal fun hostShieldColorScheme(
     surfaceTint = palette.teal
 )
 
-private val DefaultHostShieldTypography = Typography()
+@OptIn(ExperimentalTextApi::class)
+private fun outfit(weight: FontWeight) = Font(
+    R.font.outfit,
+    weight = weight,
+    variationSettings = FontVariation.Settings(FontVariation.weight(weight.weight)),
+)
+
+private val DisplayFont = FontFamily(
+    outfit(FontWeight.Normal),
+    outfit(FontWeight.Medium),
+    outfit(FontWeight.SemiBold),
+    outfit(FontWeight.Bold),
+)
+
+private val Base = Typography()
+
+private fun TextStyle.display(size: Int, line: Int, weight: FontWeight = FontWeight.Bold) =
+    copy(fontFamily = DisplayFont, fontSize = size.sp, lineHeight = line.sp, fontWeight = weight, letterSpacing = 0.sp)
 
 val HostShieldTypography = Typography(
-    headlineLarge = DefaultHostShieldTypography.headlineLarge.copy(
-        fontWeight = FontWeight.Bold,
-        fontSize = 30.sp,
-        lineHeight = 36.sp,
-        letterSpacing = 0.sp,
-    ),
-    headlineMedium = DefaultHostShieldTypography.headlineMedium.copy(
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 25.sp,
-        lineHeight = 31.sp,
-        letterSpacing = 0.sp,
-    ),
-    titleLarge = DefaultHostShieldTypography.titleLarge.copy(
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 21.sp,
-        lineHeight = 27.sp,
-        letterSpacing = 0.sp,
-    ),
-    titleMedium = DefaultHostShieldTypography.titleMedium.copy(
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 16.sp,
-        lineHeight = 22.sp,
-        letterSpacing = 0.sp,
-    ),
-    titleSmall = DefaultHostShieldTypography.titleSmall.copy(
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 14.sp,
-        lineHeight = 19.sp,
-        letterSpacing = 0.sp,
-    ),
-    bodyLarge = DefaultHostShieldTypography.bodyLarge.copy(
-        fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.sp,
-    ),
-    bodyMedium = DefaultHostShieldTypography.bodyMedium.copy(
-        fontSize = 14.sp,
-        lineHeight = 20.sp,
-        letterSpacing = 0.sp,
-    ),
-    bodySmall = DefaultHostShieldTypography.bodySmall.copy(
-        fontSize = 12.sp,
-        lineHeight = 17.sp,
-        letterSpacing = 0.sp,
-    ),
-    labelLarge = DefaultHostShieldTypography.labelLarge.copy(
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 14.sp,
-        lineHeight = 18.sp,
-        letterSpacing = 0.sp,
-    ),
-    labelMedium = DefaultHostShieldTypography.labelMedium.copy(
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 12.sp,
-        lineHeight = 16.sp,
-        letterSpacing = 0.sp,
-    ),
-    labelSmall = DefaultHostShieldTypography.labelSmall.copy(
-        fontWeight = FontWeight.Medium,
-        fontSize = 10.sp,
-        lineHeight = 13.sp,
-        letterSpacing = 0.sp,
-    ),
+    displayLarge = Base.displayLarge.display(57, 64),
+    displayMedium = Base.displayMedium.display(45, 52),
+    displaySmall = Base.displaySmall.display(36, 44),
+    headlineLarge = Base.headlineLarge.display(34, 40),
+    headlineMedium = Base.headlineMedium.display(28, 36),
+    headlineSmall = Base.headlineSmall.display(24, 30),
+    titleLarge = Base.titleLarge.display(22, 28, FontWeight.SemiBold),
+    titleMedium = Base.titleMedium.display(18, 24, FontWeight.SemiBold),
+    titleSmall = Base.titleSmall.display(16, 22, FontWeight.SemiBold),
+    bodyLarge = Base.bodyLarge.copy(fontSize = 16.sp, lineHeight = 24.sp),
+    bodyMedium = Base.bodyMedium.copy(fontSize = 14.sp, lineHeight = 20.sp),
+    bodySmall = Base.bodySmall.copy(fontSize = 13.sp, lineHeight = 18.sp),
+    labelLarge = Base.labelLarge.copy(fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 20.sp),
+    labelMedium = Base.labelMedium.copy(fontWeight = FontWeight.SemiBold, fontSize = 12.sp, lineHeight = 16.sp),
+    labelSmall = Base.labelSmall.copy(fontWeight = FontWeight.Medium, fontSize = 12.sp, lineHeight = 16.sp),
 )
 
 private val HostShieldShapes = Shapes(
-    extraSmall = RoundedCornerShape(4.dp),
-    small = RoundedCornerShape(6.dp),
-    medium = RoundedCornerShape(8.dp),
-    large = RoundedCornerShape(12.dp),
-    extraLarge = RoundedCornerShape(12.dp)
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(28.dp)
 )
 
 @Composable
@@ -444,22 +421,22 @@ fun HostShieldTheme(
     }
 
     val view = LocalView.current
+    val context = LocalContext.current
     val useDynamic = dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-    val colorScheme = when {
-        useDynamic && isDark -> dynamicDarkColorScheme(LocalContext.current)
-        useDynamic && !isDark -> dynamicLightColorScheme(LocalContext.current)
-        isDark -> hostShieldColorScheme(
-            hostShieldPalette(highContrastAmoled, accentColor), highContrastAmoled
-        )
-        else -> hostShieldLightColorScheme(LightHostShieldPalette.withAccent(accentColor))
-    }
-
-    val palette = if (useDynamic) {
-        paletteFromDynamicScheme(colorScheme)
-    } else if (isDark) {
-        hostShieldPalette(highContrastAmoled, accentColor)
+    val amoled = highContrastAmoled && isDark && !useDynamic
+    val colorScheme: ColorScheme
+    val palette: HostShieldPalette
+    if (amoled) {
+        palette = hostShieldPalette(true, accentColor)
+        colorScheme = hostShieldColorScheme(palette, true)
     } else {
-        LightHostShieldPalette.withAccent(accentColor)
+        val base = when {
+            useDynamic && isDark -> dynamicDarkColorScheme(context)
+            useDynamic -> dynamicLightColorScheme(context)
+            else -> expressiveScheme(accentColor, isDark)
+        }
+        palette = paletteFromScheme(base, isDark)
+        colorScheme = base.copy(background = palette.black, surface = palette.black)
     }
 
     if (!view.isInEditMode) {
@@ -486,8 +463,9 @@ fun HostShieldTheme(
         LocalHighContrastAmoled provides highContrastAmoled,
         LocalHostShieldPalette provides palette,
     ) {
-        MaterialTheme(
+        MaterialExpressiveTheme(
             colorScheme = colorScheme,
+            motionScheme = MotionScheme.expressive(),
             typography = HostShieldTypography,
             shapes = HostShieldShapes,
             content = content

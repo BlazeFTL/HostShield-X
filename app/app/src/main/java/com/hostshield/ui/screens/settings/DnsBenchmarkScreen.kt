@@ -1,3 +1,7 @@
+@file:OptIn(
+    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+)
+
 package com.hostshield.ui.screens.settings
 
 import androidx.compose.foundation.background
@@ -54,7 +58,6 @@ fun DnsBenchmarkScreen(
         Button(
             onClick = { viewModel.runBenchmark() },
             enabled = !viewModel.isRunning,
-            shape = RoundedCornerShape(10.dp),
             colors = ButtonDefaults.buttonColors(containerColor = Teal, contentColor = if (Teal.luminance() > 0.5f) Color.Black else Color.White),
             modifier = Modifier.fillMaxWidth(),
         ) {
@@ -75,9 +78,9 @@ fun DnsBenchmarkScreen(
                 message = "Testing resolver response time. ${(viewModel.progress * 100).toInt()}% complete.",
                 accent = Teal,
             )
-            LinearProgressIndicator(
+            LinearWavyProgressIndicator(
                 progress = { viewModel.progress },
-                modifier = Modifier.fillMaxWidth().clip(RoundedCornerShape(4.dp)),
+                modifier = Modifier.fillMaxWidth(),
                 color = Teal,
                 trackColor = Surface3,
             )
@@ -112,20 +115,20 @@ fun DnsBenchmarkScreen(
                                 modifier = Modifier.size(26.dp)
                                     .background(
                                         if (index == 0) Teal.copy(alpha = 0.15f) else Surface2,
-                                        RoundedCornerShape(6.dp),
+                                        RoundedCornerShape(10.dp),
                                     ),
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Text(
                                     "#${index + 1}",
                                     color = if (index == 0) Teal else TextDim,
-                                    fontSize = 10.sp, fontWeight = FontWeight.Bold,
+                                    fontSize = 12.sp, fontWeight = FontWeight.Bold,
                                 )
                             }
                             Spacer(Modifier.width(10.dp))
                             Column(modifier = Modifier.weight(1f)) {
                                 Text(result.serverName, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
-                                Text(result.serverIp, color = TextDim, fontSize = 11.sp)
+                                Text(result.serverIp, color = TextDim, fontSize = 12.sp)
                             }
                             Column(horizontalAlignment = Alignment.End) {
                                 if (result.isReachable) {
@@ -134,7 +137,7 @@ fun DnsBenchmarkScreen(
                                         color = barColor, fontSize = 18.sp, fontWeight = FontWeight.Bold,
                                     )
                                 } else {
-                                    Text("Unreachable", color = Red, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                                    Text("Unreachable", color = Red, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                                 }
                             }
                         }
@@ -160,9 +163,9 @@ fun DnsBenchmarkScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                             ) {
-                                Text("Min: ${result.minLatencyMs}ms", color = TextDim, fontSize = 10.sp)
-                                Text("Max: ${result.maxLatencyMs}ms", color = TextDim, fontSize = 10.sp)
-                                Text("Success: ${(result.successRate * 100).toInt()}%", color = TextDim, fontSize = 10.sp)
+                                Text("Min: ${result.minLatencyMs}ms", color = TextDim, fontSize = 12.sp)
+                                Text("Max: ${result.maxLatencyMs}ms", color = TextDim, fontSize = 12.sp)
+                                Text("Success: ${(result.successRate * 100).toInt()}%", color = TextDim, fontSize = 12.sp)
                             }
                         }
                     }

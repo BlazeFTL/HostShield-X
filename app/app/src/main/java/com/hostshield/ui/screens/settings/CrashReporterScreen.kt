@@ -87,7 +87,7 @@ fun CrashReporterScreen(
                     modifier = Modifier.size(40.dp)
                         .background(
                             if (viewModel.reports.isEmpty()) Green.copy(alpha = 0.1f) else Red.copy(alpha = 0.1f),
-                            RoundedCornerShape(10.dp),
+                            RoundedCornerShape(18.dp),
                         ),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -105,7 +105,7 @@ fun CrashReporterScreen(
                         else "${viewModel.reports.size} crash report${if (viewModel.reports.size != 1) "s" else ""}",
                         color = TextPrimary, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
                     )
-                    Text("Stored locally, never sent to any server", color = TextDim, fontSize = 11.sp)
+                    Text("Stored locally, never sent to any server", color = TextDim, fontSize = 12.sp)
                 }
             }
         }
@@ -127,12 +127,12 @@ fun CrashReporterScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(modifier = Modifier.weight(1f)) {
-                                Text(firstLine.take(80), color = Red, fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+                                Text(firstLine.take(80), color = Red, fontSize = 13.sp, fontWeight = FontWeight.Medium, maxLines = 1)
                                 Spacer(Modifier.height(2.dp))
                                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                                    Text(dateStr, color = TextDim, fontSize = 10.sp)
-                                    Text("SDK ${report.sdkVersion}", color = TextDim, fontSize = 10.sp)
-                                    Text(report.deviceModel, color = TextDim, fontSize = 10.sp)
+                                    Text(dateStr, color = TextDim, fontSize = 12.sp)
+                                    Text("SDK ${report.sdkVersion}", color = TextDim, fontSize = 12.sp)
+                                    Text(report.deviceModel, color = TextDim, fontSize = 12.sp)
                                 }
                             }
                             Icon(
@@ -161,15 +161,15 @@ fun CrashReporterScreen(
 
                         // Stack trace
                         Surface(
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(14.dp),
                             color = Surface0,
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             Text(
                                 report.stackTrace.take(2000),
                                 color = Red.copy(alpha = 0.8f),
-                                fontSize = 9.sp,
-                                lineHeight = 13.sp,
+                                fontSize = 11.sp,
+                                lineHeight = 16.sp,
                                 fontFamily = FontFamily.Monospace,
                                 modifier = Modifier.padding(10.dp),
                             )
@@ -199,7 +199,7 @@ fun CrashReporterScreen(
 @Composable
 private fun InfoChip(label: String, value: String) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Text(label, color = TextDim, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
-        Text(value, color = TextSecondary, fontSize = 11.sp)
+        Text(label, color = TextDim, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
+        Text(value, color = TextSecondary, fontSize = 12.sp)
     }
 }

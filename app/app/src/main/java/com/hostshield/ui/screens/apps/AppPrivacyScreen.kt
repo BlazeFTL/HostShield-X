@@ -141,7 +141,7 @@ private fun AppReportCard(report: AppPrivacyScorer.AppReport) {
                     Text(
                         report.appLabel.ifEmpty { report.packageName },
                         color = TextPrimary,
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.Medium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
@@ -149,7 +149,7 @@ private fun AppReportCard(report: AppPrivacyScorer.AppReport) {
                     Text(
                         "${report.totalQueries} queries, ${report.blockedQueries} blocked (${(report.blockRate * 100).toInt()}%)",
                         color = TextDim,
-                        fontSize = 10.sp,
+                        fontSize = 12.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -175,14 +175,14 @@ private fun AppReportCard(report: AppPrivacyScorer.AppReport) {
                 // Insights
                 report.insights.forEach { insight ->
                     Row(modifier = Modifier.padding(vertical = 2.dp)) {
-                        Text("  -  ", color = TextDim, fontSize = 11.sp)
-                        Text(insight, color = TextSecondary, fontSize = 11.sp)
+                        Text("  -  ", color = TextDim, fontSize = 12.sp)
+                        Text(insight, color = TextSecondary, fontSize = 12.sp)
                     }
                 }
                 // Embedded tracker SDKs
                 if (report.embeddedTrackers.isNotEmpty()) {
                     Spacer(Modifier.height(8.dp))
-                    Text("Embedded SDKs:", color = TextDim, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Embedded SDKs:", color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     report.embeddedTrackers.forEach { sdk ->
                         Row(modifier = Modifier.padding(start = 8.dp, top = 1.dp), verticalAlignment = Alignment.CenterVertically) {
                             Box(
@@ -193,23 +193,23 @@ private fun AppReportCard(report: AppPrivacyScorer.AppReport) {
                             )
                             Spacer(Modifier.width(5.dp))
                             Text(sdk.name, color = sdkCategoryColor(sdk.category).copy(alpha = 0.8f),
-                                fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                                fontSize = 12.sp, fontFamily = FontFamily.Monospace)
                             Spacer(Modifier.width(6.dp))
-                            Text(sdk.category, color = TextDim, fontSize = 9.sp)
+                            Text(sdk.category, color = TextDim, fontSize = 11.sp)
                         }
                     }
                 }
                 // Top blocked domains
                 if (report.trackerDomains.isNotEmpty()) {
                     Spacer(Modifier.height(6.dp))
-                    Text("Top blocked:", color = TextDim, fontSize = 10.sp, fontWeight = FontWeight.SemiBold)
+                    Text("Top blocked:", color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     report.trackerDomains.forEach { domain ->
-                        Text(domain, color = Red.copy(alpha = 0.7f), fontSize = 10.sp,
+                        Text(domain, color = Red.copy(alpha = 0.7f), fontSize = 12.sp,
                             fontFamily = FontFamily.Monospace, modifier = Modifier.padding(start = 8.dp))
                     }
                 }
                 Spacer(Modifier.height(4.dp))
-                Text(report.packageName, color = TextDim, fontSize = 9.sp, fontFamily = FontFamily.Monospace)
+                Text(report.packageName, color = TextDim, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
             }
         }
     }

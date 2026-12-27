@@ -111,7 +111,7 @@ fun OverlapAnalysisScreen(
                     GlassCard(modifier = Modifier.fillMaxWidth()) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Teal.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+                                Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(Teal.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
                                     Icon(Icons.Filled.Analytics, null, tint = Teal, modifier = Modifier.size(14.dp))
                                 }
                                 Spacer(Modifier.width(10.dp))
@@ -145,7 +145,7 @@ fun OverlapAnalysisScreen(
                     GlassCard(modifier = Modifier.fillMaxWidth()) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(8.dp)).background(Blue.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
+                                Box(modifier = Modifier.size(28.dp).clip(RoundedCornerShape(14.dp)).background(Blue.copy(alpha = 0.1f)), contentAlignment = Alignment.Center) {
                                     Icon(Icons.Filled.Storage, null, tint = Blue, modifier = Modifier.size(14.dp))
                                 }
                                 Spacer(Modifier.width(10.dp))
@@ -158,7 +158,7 @@ fun OverlapAnalysisScreen(
                                     modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Text(label, color = TextSecondary, fontSize = 11.sp, modifier = Modifier.weight(1f), maxLines = 1)
+                                    Text(label, color = TextSecondary, fontSize = 12.sp, modifier = Modifier.weight(1f), maxLines = 1)
                                     Spacer(Modifier.width(8.dp))
                                     Box(
                                         modifier = Modifier.width(60.dp).height(4.dp)
@@ -170,7 +170,7 @@ fun OverlapAnalysisScreen(
                                         )
                                     }
                                     Spacer(Modifier.width(8.dp))
-                                    Text(nf.format(size), color = TextDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace)
+                                    Text(nf.format(size), color = TextDim, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
                                 }
                             }
                         }
@@ -193,11 +193,11 @@ fun OverlapAnalysisScreen(
                     GlassCard(modifier = Modifier.fillMaxWidth()) {
                         Column(modifier = Modifier.padding(14.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(pair.sourceA, color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Medium,
+                                Text(pair.sourceA, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium,
                                     modifier = Modifier.weight(1f), maxLines = 1)
-                                Surface(shape = RoundedCornerShape(4.dp), color = Surface3) {
+                                Surface(shape = RoundedCornerShape(8.dp), color = Surface3) {
                                     Text(nf.format(pair.sizeA), modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
-                                        color = TextDim, fontSize = 9.sp, fontFamily = FontFamily.Monospace)
+                                        color = TextDim, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
                                 }
                             }
                             Row(
@@ -208,7 +208,7 @@ fun OverlapAnalysisScreen(
                                 Icon(Icons.Filled.SwapVert, null, tint = TextDim, modifier = Modifier.size(14.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Surface(
-                                    shape = RoundedCornerShape(6.dp),
+                                    shape = RoundedCornerShape(10.dp),
                                     color = when {
                                         pair.overlapPercent > 80 -> Red.copy(alpha = 0.12f)
                                         pair.overlapPercent > 40 -> Yellow.copy(alpha = 0.1f)
@@ -223,16 +223,16 @@ fun OverlapAnalysisScreen(
                                             pair.overlapPercent > 40 -> Yellow
                                             else -> Green
                                         },
-                                        fontSize = 11.sp, fontWeight = FontWeight.SemiBold
+                                        fontSize = 12.sp, fontWeight = FontWeight.SemiBold
                                     )
                                 }
                             }
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(pair.sourceB, color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Medium,
+                                Text(pair.sourceB, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium,
                                     modifier = Modifier.weight(1f), maxLines = 1)
-                                Surface(shape = RoundedCornerShape(4.dp), color = Surface3) {
+                                Surface(shape = RoundedCornerShape(8.dp), color = Surface3) {
                                     Text(nf.format(pair.sizeB), modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
-                                        color = TextDim, fontSize = 9.sp, fontFamily = FontFamily.Monospace)
+                                        color = TextDim, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
                                 }
                             }
                         }
@@ -265,7 +265,7 @@ private fun SummaryRow(label: String, value: String, valueColor: Color = TextPri
         modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(label, color = TextDim, fontSize = 12.sp)
-        Text(value, color = valueColor, fontSize = 12.sp, fontWeight = FontWeight.Medium, fontFamily = FontFamily.Monospace)
+        Text(label, color = TextDim, fontSize = 13.sp)
+        Text(value, color = valueColor, fontSize = 13.sp, fontWeight = FontWeight.Medium, fontFamily = FontFamily.Monospace)
     }
 }

@@ -173,7 +173,7 @@ private fun CommandReferenceTab() {
             Text(
                 "Package: $appId",
                 color = Blue,
-                fontSize = 12.sp,
+                fontSize = 13.sp,
                 fontFamily = FontFamily.Monospace,
                 modifier = Modifier.padding(bottom = 4.dp)
             )
@@ -195,7 +195,7 @@ private fun CommandCard(entry: CommandEntry, context: Context) {
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(entry.label, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                Text(entry.label, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
                 IconButton(
                     onClick = {
                         val clip = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
@@ -210,11 +210,11 @@ private fun CommandCard(entry: CommandEntry, context: Context) {
             Text(
                 entry.command,
                 color = Green,
-                fontSize = 11.sp,
+                fontSize = 12.sp,
                 fontFamily = FontFamily.Monospace,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(6.dp))
+                    .clip(RoundedCornerShape(10.dp))
                     .background(Surface2)
                     .padding(8.dp)
                     .horizontalScroll(rememberScrollState()),
@@ -222,7 +222,7 @@ private fun CommandCard(entry: CommandEntry, context: Context) {
             )
             if (entry.note != null) {
                 Spacer(Modifier.height(4.dp))
-                Text(entry.note, color = TextDim, fontSize = 10.sp)
+                Text(entry.note, color = TextDim, fontSize = 12.sp)
             }
         }
     }
@@ -245,14 +245,14 @@ private fun AuditEntryCard(entry: AutomationAuditEntry, dateFormat: SimpleDateFo
             verticalAlignment = Alignment.CenterVertically
         ) {
             Surface(
-                shape = RoundedCornerShape(6.dp),
+                shape = RoundedCornerShape(10.dp),
                 color = resultColor.copy(alpha = 0.12f),
                 modifier = Modifier.width(52.dp)
             ) {
                 Text(
                     entry.result,
                     color = resultColor,
-                    fontSize = 10.sp,
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.padding(horizontal = 6.dp, vertical = 3.dp),
                     fontFamily = FontFamily.Monospace
@@ -260,7 +260,7 @@ private fun AuditEntryCard(entry: AutomationAuditEntry, dateFormat: SimpleDateFo
             }
             Spacer(Modifier.width(10.dp))
             Column(modifier = Modifier.weight(1f)) {
-                Text(actionShort, color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium)
+                Text(actionShort, color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium)
                 val caller = if (entry.callerUid == AutomationReceiver.UNKNOWN_CALLER_UID) {
                     entry.callerPackage
                 } else {
@@ -268,12 +268,12 @@ private fun AuditEntryCard(entry: AutomationAuditEntry, dateFormat: SimpleDateFo
                 }
                 Text(
                     "from $caller",
-                    color = TextDim, fontSize = 10.sp
+                    color = TextDim, fontSize = 12.sp
                 )
             }
             Text(
                 dateFormat.format(Date(entry.timestamp)),
-                color = TextDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace
+                color = TextDim, fontSize = 12.sp, fontFamily = FontFamily.Monospace
             )
         }
     }

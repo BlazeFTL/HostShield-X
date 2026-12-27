@@ -1,3 +1,8 @@
+@file:OptIn(
+    androidx.compose.material3.ExperimentalMaterial3Api::class,
+    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+)
+
 package com.hostshield.ui.screens.home
 
 import androidx.compose.animation.*
@@ -87,7 +92,7 @@ fun HomeScreen(
             .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(16.dp))
 
         // Brand header
         BrandHeader()
@@ -108,49 +113,62 @@ fun HomeScreen(
             onSearchApps = onSearchApps
         )
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(16.dp))
 
-        // Shield Orb — the centerpiece
-        ShieldOrb(
-            isEnabled = state.isEnabled,
-            isApplying = state.isApplying,
-            blockedCount = state.totalDomainsBlocked,
-            onToggle = {
-                if (state.isEnabled) {
-                    viewModel.disableBlocking()
-                } else if (state.blockMethod == com.hostshield.data.model.BlockMethod.VPN) {
-                    requestVpnThenApply()
-                } else if (state.blockMethod == com.hostshield.data.model.BlockMethod.DNS_PROXY) {
-                    viewModel.applyProxyMode()
-                    onRequestNotificationPermission()
-                } else {
-                    viewModel.applyRootMode()
-                    onRequestNotificationPermission()
-                }
-            }
-        )
-
-        Spacer(Modifier.height(6.dp))
-
-        // Status label
-        StatusLabel(state.isEnabled, state.isApplying)
-
-        // Progress message
-        AnimatedVisibility(
-            visible = state.isApplying && state.progressMessage.isNotEmpty(),
-            enter = fadeIn() + expandVertically(),
-            exit = fadeOut() + shrinkVertically()
+        // Hero
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .clip(RoundedCornerShape(40.dp))
+                .background(if (state.isEnabled) MaterialTheme.colorScheme.primaryContainer else Surface0)
+                .padding(vertical = 24.dp, horizontal = 16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Text(
-                text = state.progressMessage,
-                color = TextSecondary,
-                style = MaterialTheme.typography.bodySmall,
-                modifier = Modifier
-                    .padding(top = 6.dp)
-                    .accessibilityLiveRegion(state.progressMessage),
-                textAlign = TextAlign.Center
+            // Shield Orb — the centerpiece
+            ShieldOrb(
+                isEnabled = state.isEnabled,
+                isApplying = state.isApplying,
+                blockedCount = state.totalDomainsBlocked,
+                onToggle = {
+                    if (state.isEnabled) {
+                        viewModel.disableBlocking()
+                    } else if (state.blockMethod == com.hostshield.data.model.BlockMethod.VPN) {
+                        requestVpnThenApply()
+                    } else if (state.blockMethod == com.hostshield.data.model.BlockMethod.DNS_PROXY) {
+                        viewModel.applyProxyMode()
+                        onRequestNotificationPermission()
+                    } else {
+                        viewModel.applyRootMode()
+                        onRequestNotificationPermission()
+                    }
+                }
             )
+
+            Spacer(Modifier.height(12.dp))
+
+            // Status label
+            StatusLabel(state.isEnabled, state.isApplying)
+
+            // Progress message
+            AnimatedVisibility(
+                visible = state.isApplying && state.progressMessage.isNotEmpty(),
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
+            ) {
+                Text(
+                    text = state.progressMessage,
+                    color = TextSecondary,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier
+                        .padding(top = 6.dp)
+                        .accessibilityLiveRegion(state.progressMessage),
+                    textAlign = TextAlign.Center
+                )
+            }
         }
+
+        Spacer(Modifier.height(12.dp))
 
         // Error banner
         state.errorMessage?.let { error ->
@@ -210,10 +228,9 @@ fun HomeScreen(
         Column(modifier = Modifier.padding(horizontal = 20.dp)) {
             Text(
                 stringResource(R.string.home_protection_modules),
-                style = MaterialTheme.typography.titleSmall,
-                color = TextSecondary,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(bottom = 10.dp).accessibilityHeading()
+                style = MaterialTheme.typography.titleLarge,
+                color = TextPrimary,
+                                modifier = Modifier.padding(bottom = 10.dp).accessibilityHeading()
             )
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -315,7 +332,7 @@ fun HomeScreen(
                         )
                     } else {
                         val recentEntries = liveLogs.take(8)
-                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                             for (entry in recentEntries) {
                                 LiveLogRow(
                                     entry = entry,
@@ -333,18 +350,17 @@ fun HomeScreen(
         // ── Feature Access Cards ────────────────────────────
         Column(
             modifier = Modifier.padding(horizontal = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Text(
                 stringResource(R.string.home_tools),
-                style = MaterialTheme.typography.titleSmall,
-                color = TextSecondary,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(bottom = 2.dp).accessibilityHeading()
+                style = MaterialTheme.typography.titleLarge,
+                color = TextPrimary,
+                                modifier = Modifier.padding(bottom = 2.dp).accessibilityHeading()
             )
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 FeatureAccessCard(
                     modifier = Modifier.weight(1f),
@@ -352,7 +368,7 @@ fun HomeScreen(
                     title = stringResource(R.string.home_dns_logs),
                     subtitle = stringResource(R.string.home_blocked_today, formatCompact(state.blockedToday)),
                     accent = Blue,
-                    gradientEnd = Teal,
+                    shape = RoundedCornerShape(topStart = 28.dp, topEnd = 8.dp, bottomStart = 8.dp, bottomEnd = 8.dp),
                     onClick = onNavigateToLogs
                 )
                 FeatureAccessCard(
@@ -361,13 +377,13 @@ fun HomeScreen(
                     title = stringResource(R.string.home_firewall_log),
                     subtitle = stringResource(R.string.home_blocked_count, formatCompact(state.firewallBlockedConnections)),
                     accent = Peach,
-                    gradientEnd = Red,
+                    shape = RoundedCornerShape(topStart = 8.dp, topEnd = 28.dp, bottomStart = 8.dp, bottomEnd = 8.dp),
                     onClick = onNavigateToConnectionLog
                 )
             }
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                horizontalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 FeatureAccessCard(
                     modifier = Modifier.weight(1f),
@@ -375,7 +391,7 @@ fun HomeScreen(
                     title = stringResource(R.string.home_app_activity),
                     subtitle = stringResource(R.string.home_app_activity_sub),
                     accent = Mauve,
-                    gradientEnd = Flamingo,
+                    shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 28.dp, bottomEnd = 8.dp),
                     onClick = onNavigateToApps
                 )
                 FeatureAccessCard(
@@ -388,7 +404,7 @@ fun HomeScreen(
                         state.firewalledApps
                     ),
                     accent = Red,
-                    gradientEnd = Peach,
+                    shape = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp, bottomStart = 8.dp, bottomEnd = 28.dp),
                     onClick = onNavigateToFirewall
                 )
             }
@@ -401,29 +417,17 @@ fun HomeScreen(
             // Mode selector
             GlassCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            modifier = Modifier
-                                .size(28.dp)
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(Teal.copy(alpha = 0.1f)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(Icons.Filled.Tune, null, tint = Teal, modifier = Modifier.size(16.dp))
-                        }
-                        Spacer(Modifier.width(10.dp))
-                        Text(
-                            stringResource(R.string.home_blocking_mode),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = TextPrimary,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.accessibilityHeading()
-                        )
-                    }
+                    HostShieldPanelHeader(
+                        icon = Icons.Filled.Tune,
+                        title = stringResource(R.string.home_blocking_mode),
+                        accent = Teal,
+                    )
                     Spacer(Modifier.height(12.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween)) {
                         ModeChip(
                             label = stringResource(R.string.mode_root),
+                            modifier = Modifier.weight(1f),
+                            shapes = ButtonGroupDefaults.connectedLeadingButtonShapes(),
                             icon = Icons.Filled.AdminPanelSettings,
                             selected = state.blockMethod == com.hostshield.data.model.BlockMethod.ROOT_HOSTS,
                             enabled = state.isRootAvailable,
@@ -436,6 +440,8 @@ fun HomeScreen(
                         )
                         ModeChip(
                             label = stringResource(R.string.module_vpn),
+                            modifier = Modifier.weight(1f),
+                            shapes = ButtonGroupDefaults.connectedTrailingButtonShapes(),
                             icon = Icons.Filled.VpnLock,
                             selected = state.blockMethod == com.hostshield.data.model.BlockMethod.VPN,
                             enabled = true,
@@ -467,25 +473,11 @@ fun HomeScreen(
             // Quick Actions
             GlassCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(
-                            modifier = Modifier
-                                .size(28.dp)
-                                .clip(RoundedCornerShape(8.dp))
-                                .background(Peach.copy(alpha = 0.1f)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(Icons.Filled.FlashOn, null, tint = Peach, modifier = Modifier.size(16.dp))
-                        }
-                        Spacer(Modifier.width(10.dp))
-                        Text(
-                            stringResource(R.string.home_quick_actions),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = TextPrimary,
-                            fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.accessibilityHeading()
-                        )
-                    }
+                    HostShieldPanelHeader(
+                        icon = Icons.Filled.FlashOn,
+                        title = stringResource(R.string.home_quick_actions),
+                        accent = Peach,
+                    )
                     Spacer(Modifier.height(12.dp))
                     ActionRow(
                         icon = Icons.Filled.Refresh,
@@ -532,7 +524,7 @@ fun HomeScreen(
             snackbarData = data,
             containerColor = Surface2,
             contentColor = TextPrimary,
-            shape = RoundedCornerShape(12.dp)
+            shape = RoundedCornerShape(20.dp)
         )
     }
     } // Box
@@ -604,7 +596,6 @@ private fun PauseTimerSection(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PauseDurationSheet(
     onDismiss: () -> Unit,
@@ -615,9 +606,7 @@ private fun PauseDurationSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = Surface1,
         contentColor = TextPrimary,
-        shape = RoundedCornerShape(topStart = 16.dp, topEnd = 16.dp)
     ) {
         Column(
             modifier = Modifier

@@ -83,13 +83,13 @@ fun NetworkStatsScreen(
 
         // Column headers
         Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-            Text("#", modifier = Modifier.width(24.dp), color = TextDim, fontSize = 9.sp, fontWeight = FontWeight.Bold)
-            Text("App", modifier = Modifier.weight(1f), color = TextDim, fontSize = 9.sp, fontWeight = FontWeight.Bold)
-            Text("Wi-Fi", modifier = Modifier.width(60.dp), color = TextDim, fontSize = 9.sp, fontWeight = FontWeight.Bold,
+            Text("#", modifier = Modifier.width(24.dp), color = TextDim, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text("App", modifier = Modifier.weight(1f), color = TextDim, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Text("Wi-Fi", modifier = Modifier.width(60.dp), color = TextDim, fontSize = 11.sp, fontWeight = FontWeight.Bold,
                 textAlign = androidx.compose.ui.text.style.TextAlign.End)
-            Text("Mobile", modifier = Modifier.width(60.dp), color = TextDim, fontSize = 9.sp, fontWeight = FontWeight.Bold,
+            Text("Mobile", modifier = Modifier.width(60.dp), color = TextDim, fontSize = 11.sp, fontWeight = FontWeight.Bold,
                 textAlign = androidx.compose.ui.text.style.TextAlign.End)
-            Text("Total", modifier = Modifier.width(64.dp), color = TextDim, fontSize = 9.sp, fontWeight = FontWeight.Bold,
+            Text("Total", modifier = Modifier.width(64.dp), color = TextDim, fontSize = 11.sp, fontWeight = FontWeight.Bold,
                 textAlign = androidx.compose.ui.text.style.TextAlign.End)
         }
 
@@ -144,14 +144,14 @@ private fun AppStatsRow(
             "$rank",
             modifier = Modifier.width(24.dp),
             color = when (rank) { 1 -> Yellow; 2 -> TextSecondary; 3 -> Peach; else -> TextDim },
-            fontSize = 11.sp, fontWeight = if (rank <= 3) FontWeight.Bold else FontWeight.Normal
+            fontSize = 12.sp, fontWeight = if (rank <= 3) FontWeight.Bold else FontWeight.Normal
         )
 
         // App info + bar
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 stat.appLabel,
-                color = TextPrimary, fontSize = 12.sp, fontWeight = FontWeight.Medium,
+                color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium,
                 maxLines = 1, overflow = TextOverflow.Ellipsis
             )
             Spacer(Modifier.height(2.dp))
@@ -174,7 +174,7 @@ private fun AppStatsRow(
         Text(
             formatBytes(stat.wifiRxBytes + stat.wifiTxBytes),
             modifier = Modifier.width(60.dp),
-            color = TextSecondary, fontSize = 10.sp,
+            color = TextSecondary, fontSize = 12.sp,
             textAlign = androidx.compose.ui.text.style.TextAlign.End
         )
 
@@ -182,7 +182,7 @@ private fun AppStatsRow(
         Text(
             formatBytes(stat.mobileRxBytes + stat.mobileTxBytes),
             modifier = Modifier.width(60.dp),
-            color = TextSecondary, fontSize = 10.sp,
+            color = TextSecondary, fontSize = 12.sp,
             textAlign = androidx.compose.ui.text.style.TextAlign.End
         )
 
@@ -190,7 +190,7 @@ private fun AppStatsRow(
         Text(
             formatBytes(stat.totalBytes),
             modifier = Modifier.width(64.dp),
-            color = Teal, fontSize = 10.sp, fontWeight = FontWeight.SemiBold,
+            color = Teal, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
             textAlign = androidx.compose.ui.text.style.TextAlign.End
         )
     }

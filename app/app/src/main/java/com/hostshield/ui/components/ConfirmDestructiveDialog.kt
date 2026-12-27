@@ -33,7 +33,7 @@ fun ConfirmDestructiveDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = Surface1,
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(24.dp),
         icon = {
             Icon(icon, contentDescription = null, tint = Red)
         },
@@ -58,7 +58,6 @@ fun ConfirmDestructiveDialog(
                     onConfirm()
                     onDismiss()
                 },
-                shape = RoundedCornerShape(8.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Red,
                     contentColor = MaterialTheme.colorScheme.onError,

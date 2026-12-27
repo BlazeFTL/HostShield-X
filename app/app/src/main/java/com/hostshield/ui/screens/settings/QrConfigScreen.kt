@@ -83,7 +83,6 @@ fun QrConfigScreen(
                 Button(
                     onClick = { viewModel.generateQr() },
                     enabled = !viewModel.isGenerating,
-                    shape = RoundedCornerShape(10.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Teal, contentColor = if (Teal.luminance() > 0.5f) Color.Black else Color.White),
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                 ) {
@@ -107,7 +106,7 @@ fun QrConfigScreen(
                     ) {
                         val qrSize = if (maxWidth < 260.dp) maxWidth else 260.dp
                         Surface(
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(24.dp),
                             color = Color.White,
                             modifier = Modifier.size(qrSize),
                         ) {
@@ -121,7 +120,7 @@ fun QrConfigScreen(
                     Spacer(Modifier.height(8.dp))
                     Text(
                         viewModel.configSummary,
-                        color = TextDim, fontSize = 11.sp,
+                        color = TextDim, fontSize = 12.sp,
                     )
                 } ?: run {
                     if (!viewModel.isGenerating) {
@@ -141,10 +140,10 @@ fun QrConfigScreen(
         if (viewModel.encodedString.isNotEmpty()) {
             GlassCard(modifier = Modifier.fillMaxWidth()) {
                 Column(modifier = Modifier.padding(16.dp)) {
-                    Text(stringResource(R.string.qr_encoded_string), color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.qr_encoded_string), color = TextSecondary, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                     Spacer(Modifier.height(6.dp))
                     Surface(
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(14.dp),
                         color = Surface0,
                         modifier = Modifier.fillMaxWidth(),
                     ) {
@@ -152,7 +151,7 @@ fun QrConfigScreen(
                             viewModel.encodedString.take(200) +
                                 if (viewModel.encodedString.length > 200) "..." else "",
                             color = Teal.copy(alpha = 0.8f),
-                            fontSize = 10.sp, lineHeight = 14.sp,
+                            fontSize = 12.sp, lineHeight = 17.sp,
                             fontFamily = FontFamily.Monospace,
                             maxLines = 4,
                             overflow = TextOverflow.Ellipsis,
@@ -175,7 +174,7 @@ fun QrConfigScreen(
                 Spacer(Modifier.height(8.dp))
                 Text(
                     stringResource(R.string.qr_import_hint),
-                    color = TextDim, fontSize = 11.sp,
+                    color = TextDim, fontSize = 12.sp,
                 )
                 Spacer(Modifier.height(8.dp))
 
@@ -185,7 +184,7 @@ fun QrConfigScreen(
                         importInput = it
                         viewModel.clearPendingImport()
                     },
-                    placeholder = { Text(stringResource(R.string.qr_placeholder), color = TextDim, fontSize = 12.sp) },
+                    placeholder = { Text(stringResource(R.string.qr_placeholder), color = TextDim, fontSize = 13.sp) },
                     singleLine = false,
                     minLines = 3,
                     maxLines = 4,
@@ -194,7 +193,7 @@ fun QrConfigScreen(
                         imeAction = ImeAction.Done,
                     ),
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(18.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Blue, unfocusedBorderColor = Surface3,
                         cursorColor = Blue, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary,
@@ -205,13 +204,12 @@ fun QrConfigScreen(
                 OutlinedButton(
                     onClick = { viewModel.importFromString(importInput) },
                     enabled = importInput.isNotBlank() && !viewModel.isApplyingImport,
-                    shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Blue),
                     modifier = Modifier.heightIn(min = 44.dp),
                 ) {
                     Icon(Icons.Filled.Download, null, modifier = Modifier.size(14.dp))
                     Spacer(Modifier.width(4.dp))
-                    Text(stringResource(R.string.qr_decode_preview), fontSize = 12.sp)
+                    Text(stringResource(R.string.qr_decode_preview), fontSize = 13.sp)
                 }
 
                 if (hasPendingImport) {
@@ -219,18 +217,17 @@ fun QrConfigScreen(
                     Button(
                         onClick = { viewModel.applyPendingImport() },
                         enabled = !viewModel.isApplyingImport,
-                        shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Blue, contentColor = if (Blue.luminance() > 0.5f) Color.Black else Color.White),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) {
                         if (viewModel.isApplyingImport) {
                             CircularProgressIndicator(Modifier.size(14.dp), color = if (Blue.luminance() > 0.5f) Color.Black else Color.White, strokeWidth = 2.dp)
                             Spacer(Modifier.width(6.dp))
-                            Text(stringResource(R.string.qr_importing), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(R.string.qr_importing), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                         } else {
                             Icon(Icons.Filled.Check, null, modifier = Modifier.size(14.dp))
                             Spacer(Modifier.width(6.dp))
-                            Text(stringResource(R.string.qr_apply_import), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                            Text(stringResource(R.string.qr_apply_import), fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }

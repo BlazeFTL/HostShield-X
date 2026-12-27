@@ -1,5 +1,6 @@
 package com.hostshield.ui.screens.settings
 
+import com.hostshield.ui.components.HostShieldSwitch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -62,7 +63,7 @@ fun ContentFilterScreen(
             ) {
                 Box(
                     modifier = Modifier.size(40.dp)
-                        .background(Mauve.copy(alpha = 0.1f), RoundedCornerShape(10.dp)),
+                        .background(Mauve.copy(alpha = 0.1f), RoundedCornerShape(18.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(Icons.Filled.FilterList, null, tint = Mauve, modifier = Modifier.size(20.dp))
@@ -75,7 +76,7 @@ fun ContentFilterScreen(
                     )
                     Text(
                         "Local DNS rules update immediately",
-                        color = TextDim, fontSize = 12.sp,
+                        color = TextDim, fontSize = 13.sp,
                     )
                 }
             }
@@ -83,7 +84,7 @@ fun ContentFilterScreen(
 
         Text(
             "Block entire categories of content at the DNS level. Changes take effect immediately.",
-            color = TextDim, fontSize = 12.sp, lineHeight = 16.sp,
+            color = TextDim, fontSize = 13.sp, lineHeight = 19.sp,
             modifier = Modifier.padding(horizontal = 4.dp),
         )
 
@@ -154,7 +155,7 @@ private fun CategoryCard(
         ) {
             Box(
                 modifier = Modifier.size(32.dp)
-                    .background(color.copy(alpha = 0.1f), RoundedCornerShape(8.dp)),
+                    .background(color.copy(alpha = 0.1f), RoundedCornerShape(14.dp)),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(icon, null, tint = color, modifier = Modifier.size(16.dp))
@@ -168,19 +169,13 @@ private fun CategoryCard(
                 )
                 Text(
                     "${category.description} · $domainCount domains",
-                    color = TextDim, fontSize = 11.sp,
+                    color = TextDim, fontSize = 12.sp,
                     maxLines = 2, overflow = TextOverflow.Ellipsis,
                 )
             }
-            Switch(
+            HostShieldSwitch(
                 checked = enabled, onCheckedChange = onToggle,
                 modifier = Modifier.accessibilityToggle("${category.displayName} content filter", enabled),
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = color,
-                    checkedTrackColor = color.copy(alpha = 0.25f),
-                    uncheckedThumbColor = TextDim,
-                    uncheckedTrackColor = Surface3,
-                ),
             )
         }
     }

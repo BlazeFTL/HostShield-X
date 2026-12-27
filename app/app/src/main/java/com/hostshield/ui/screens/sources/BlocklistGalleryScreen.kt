@@ -194,7 +194,7 @@ private fun GalleryListItem(
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Medium,
                         color = TextPrimary,
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
@@ -203,12 +203,12 @@ private fun GalleryListItem(
                         Spacer(Modifier.width(6.dp))
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(4.dp))
+                                .clip(RoundedCornerShape(8.dp))
                                 .background(Green.copy(alpha = 0.1f))
                                 .padding(horizontal = 5.dp, vertical = 1.dp)
                         ) {
                             Text("RECOMMENDED", style = MaterialTheme.typography.labelSmall,
-                                color = Green, fontSize = 8.sp, letterSpacing = 0.sp)
+                                color = Green, fontSize = 11.sp, letterSpacing = 0.sp)
                         }
                     }
                 }
@@ -216,22 +216,22 @@ private fun GalleryListItem(
                 Text(
                     list.description,
                     color = TextSecondary,
-                    fontSize = 11.sp,
-                    lineHeight = 15.sp,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
                 Spacer(Modifier.height(4.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(list.entries + " entries", color = TextDim, fontSize = 10.sp)
+                    Text(list.entries + " entries", color = TextDim, fontSize = 12.sp)
                     list.tier?.let { tier ->
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(4.dp))
+                                .clip(RoundedCornerShape(8.dp))
                                 .background(galleryCategoryColor(list.category).copy(alpha = 0.1f))
                                 .padding(horizontal = 5.dp, vertical = 1.dp)
                         ) {
-                            Text(tier, color = galleryCategoryColor(list.category), fontSize = 8.sp, letterSpacing = 0.sp)
+                            Text(tier, color = galleryCategoryColor(list.category), fontSize = 11.sp, letterSpacing = 0.sp)
                         }
                     }
                 }
@@ -243,8 +243,8 @@ private fun GalleryListItem(
                         Text(
                             warning,
                             color = Yellow,
-                            fontSize = 10.sp,
-                            lineHeight = 13.sp,
+                            fontSize = 12.sp,
+                            lineHeight = 16.sp,
                             modifier = Modifier.weight(1f)
                         )
                     }
@@ -256,11 +256,11 @@ private fun GalleryListItem(
             if (isAdded) {
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(RoundedCornerShape(14.dp))
                         .background(Teal.copy(alpha = 0.1f))
                         .padding(horizontal = 10.dp, vertical = 6.dp)
                 ) {
-                    Text("Added", color = Teal, fontSize = 11.sp, fontWeight = FontWeight.Medium)
+                    Text("Added", color = Teal, fontSize = 12.sp, fontWeight = FontWeight.Medium)
                 }
             } else {
                 FilledIconButton(

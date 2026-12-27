@@ -1,3 +1,7 @@
+@file:OptIn(
+    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+)
+
 package com.hostshield
 
 import android.Manifest
@@ -392,9 +396,9 @@ private fun StartupLoadingScreen() {
         Column(
             modifier = Modifier
                 .padding(32.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(24.dp))
                 .background(Surface1.copy(alpha = 0.9f))
-                .border(1.dp, Surface3.copy(alpha = 0.7f), RoundedCornerShape(12.dp))
+                .border(1.dp, Surface3.copy(alpha = 0.7f), RoundedCornerShape(24.dp))
                 .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -409,7 +413,7 @@ private fun StartupLoadingScreen() {
                 style = MaterialTheme.typography.bodyMedium
             )
             Spacer(Modifier.height(18.dp))
-            CircularProgressIndicator(color = Teal, strokeWidth = 2.dp, modifier = Modifier.size(24.dp))
+            ContainedLoadingIndicator(modifier = Modifier.size(64.dp))
         }
     }
 }

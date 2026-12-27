@@ -86,7 +86,7 @@ fun TlsFingerprintScreen(
             ) {
                 Box(
                     modifier = Modifier.size(40.dp)
-                        .background(Sky.copy(alpha = 0.1f), RoundedCornerShape(10.dp)),
+                        .background(Sky.copy(alpha = 0.1f), RoundedCornerShape(18.dp)),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(Icons.Filled.Fingerprint, null, tint = Sky, modifier = Modifier.size(20.dp))
@@ -101,7 +101,7 @@ fun TlsFingerprintScreen(
                     val appCount = viewModel.groupedByApp.size
                     Text(
                         "$uniqueJa3 unique JA3 hashes across $appCount apps",
-                        color = TextDim, fontSize = 11.sp,
+                        color = TextDim, fontSize = 12.sp,
                     )
                 }
             }
@@ -146,7 +146,7 @@ fun TlsFingerprintScreen(
                     item {
                     Text(
                         "${viewModel.fingerprints.size - 100} more not shown",
-                        color = TextDim, fontSize = 11.sp,
+                        color = TextDim, fontSize = 12.sp,
                         modifier = Modifier.padding(start = 4.dp),
                     )
                     }
@@ -164,11 +164,11 @@ fun TlsFingerprintScreen(
                                         fps.first().appLabel.ifEmpty { pkg },
                                         color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium,
                                     )
-                                    Text(pkg, color = TextDim, fontSize = 10.sp)
+                                    Text(pkg, color = TextDim, fontSize = 12.sp)
                                 }
                                 Column(horizontalAlignment = Alignment.End) {
                                     Text("${fps.size}x", color = Sky, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                                    Text("${uniqueJa3.size} unique", color = TextDim, fontSize = 10.sp)
+                                    Text("${uniqueJa3.size} unique", color = TextDim, fontSize = 12.sp)
                                 }
                             }
                             Spacer(Modifier.height(8.dp))
@@ -180,20 +180,20 @@ fun TlsFingerprintScreen(
                                 ) {
                                     Text(
                                         ja3.take(16) + "...",
-                                        color = Teal, fontSize = 10.sp, fontFamily = FontFamily.Monospace,
+                                        color = Teal, fontSize = 12.sp, fontFamily = FontFamily.Monospace,
                                         modifier = Modifier.weight(1f),
                                     )
                                     sample.fingerprint.knownIdentity?.let { id ->
                                         Surface(
-                                            shape = RoundedCornerShape(4.dp),
+                                            shape = RoundedCornerShape(8.dp),
                                             color = Green.copy(alpha = 0.1f),
                                         ) {
-                                            Text(id, color = Green, fontSize = 9.sp, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
+                                            Text(id, color = Green, fontSize = 11.sp, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
                                         }
                                     }
                                     sample.fingerprint.sni?.let { sni ->
                                         Spacer(Modifier.width(6.dp))
-                                        Text(sni, color = TextDim, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        Text(sni, color = TextDim, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                     }
                                 }
                             }
@@ -240,16 +240,16 @@ private fun FingerprintCard(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Text(
                                 captured.appLabel.ifEmpty { captured.packageName },
-                                color = TextPrimary, fontSize = 13.sp, fontWeight = FontWeight.Medium,
+                                color = TextPrimary, fontSize = 14.sp, fontWeight = FontWeight.Medium,
                             )
                             fp.knownIdentity?.let { id ->
                                 Spacer(Modifier.width(8.dp))
                                 Surface(
-                                    shape = RoundedCornerShape(4.dp),
+                                    shape = RoundedCornerShape(8.dp),
                                     color = Green.copy(alpha = 0.1f),
                                 ) {
                                     Text(
-                                        id, color = Green, fontSize = 9.sp,
+                                        id, color = Green, fontSize = 11.sp,
                                         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                                     )
                                 }
@@ -258,10 +258,10 @@ private fun FingerprintCard(
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Text(
                                 dateFormat.format(Date(captured.timestamp)),
-                                color = TextDim, fontSize = 10.sp,
+                                color = TextDim, fontSize = 12.sp,
                             )
                             fp.sni?.let { sni ->
-                                Text(sni, color = Sky, fontSize = 10.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(sni, color = Sky, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }
@@ -294,11 +294,11 @@ private fun FingerprintField(label: String, value: String, valueColor: Color) {
         verticalAlignment = Alignment.Top,
     ) {
         Text(
-            "$label:", color = TextDim, fontSize = 10.sp, fontWeight = FontWeight.Bold,
+            "$label:", color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.Bold,
             modifier = Modifier.width(60.dp),
         )
         Text(
-            value, color = valueColor, fontSize = 10.sp,
+            value, color = valueColor, fontSize = 12.sp,
             fontFamily = FontFamily.Monospace,
             modifier = Modifier.weight(1f),
         )

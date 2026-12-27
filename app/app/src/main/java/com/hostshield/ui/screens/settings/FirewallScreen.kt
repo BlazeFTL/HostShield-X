@@ -1,5 +1,6 @@
 package com.hostshield.ui.screens.settings
 
+import com.hostshield.ui.components.HostShieldSwitch
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import androidx.compose.animation.*
@@ -168,7 +169,7 @@ fun FirewallScreen(viewModel: FirewallViewModel = hiltViewModel(), onBack: () ->
             placeholder = { Text("Search apps...", color = TextDim) },
             leadingIcon = { Icon(Icons.Filled.Search, null, tint = TextDim) },
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            singleLine = true, shape = RoundedCornerShape(12.dp),
+            singleLine = true, shape = RoundedCornerShape(24.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = Teal, unfocusedBorderColor = Surface3,
                 cursorColor = Teal, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary
@@ -199,14 +200,14 @@ private fun DnsFirewallTab(
     // Info banner
     Surface(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        shape = RoundedCornerShape(10.dp), color = Surface2
+        shape = RoundedCornerShape(18.dp), color = Surface2
     ) {
         Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.Info, null, tint = Blue, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(8.dp))
             Text(
                 "DNS-blocked apps receive NXDOMAIN for all queries, cutting off internet. Works in both VPN and root modes.",
-                color = TextSecondary, fontSize = 11.sp, lineHeight = 15.sp
+                color = TextSecondary, fontSize = 12.sp, lineHeight = 17.sp
             )
         }
     }
@@ -269,22 +270,18 @@ private fun DnsFirewallTab(
                             maxLines = 1, overflow = TextOverflow.Ellipsis)
                         if (isExcluded) {
                             Spacer(Modifier.width(6.dp))
-                            Surface(shape = RoundedCornerShape(4.dp), color = Yellow.copy(alpha = 0.12f)) {
+                            Surface(shape = RoundedCornerShape(8.dp), color = Yellow.copy(alpha = 0.12f)) {
                                 Text("EXCLUDED", modifier = Modifier.padding(horizontal = 4.dp, vertical = 1.dp),
-                                    color = Yellow, fontSize = 8.sp, fontWeight = FontWeight.Bold)
+                                    color = Yellow, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                             }
                         }
                     }
                     Text(app.packageName, color = TextDim, style = MaterialTheme.typography.labelSmall,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
-                Switch(
+                HostShieldSwitch(
                     checked = isBlocked, onCheckedChange = { viewModel.toggleDnsBlock(app.packageName) },
                     modifier = Modifier.accessibilityToggle("${app.label} DNS block", isBlocked),
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = Red, checkedTrackColor = Red.copy(alpha = 0.25f),
-                        uncheckedThumbColor = TextDim, uncheckedTrackColor = Surface3
-                    )
                 )
             }
             HorizontalDivider(color = Surface2.copy(alpha = 0.5f))
@@ -313,13 +310,13 @@ private fun NetworkFirewallTab(
     if (iptablesError.isNotBlank()) {
         Surface(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-            shape = RoundedCornerShape(10.dp),
+            shape = RoundedCornerShape(18.dp),
             color = Red.copy(alpha = 0.1f)
         ) {
             Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.Error, null, tint = Red, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(8.dp))
-                Text(iptablesError, color = Red, fontSize = 11.sp, lineHeight = 15.sp)
+                Text(iptablesError, color = Red, fontSize = 12.sp, lineHeight = 17.sp)
             }
         }
     }
@@ -327,7 +324,7 @@ private fun NetworkFirewallTab(
     // Info banner
     Surface(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(18.dp),
         color = if (iptablesActive) Teal.copy(alpha = 0.08f) else Surface2
     ) {
         Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -341,7 +338,7 @@ private fun NetworkFirewallTab(
                     "iptables firewall active. Per-app Wi-Fi and mobile data control enforced at kernel level."
                 else
                     "Network firewall requires root. Configure rules below, then tap Apply to enforce via iptables.",
-                color = TextSecondary, fontSize = 11.sp, lineHeight = 15.sp
+                color = TextSecondary, fontSize = 12.sp, lineHeight = 17.sp
             )
         }
     }
@@ -358,7 +355,6 @@ private fun NetworkFirewallTab(
             enabled = !isApplyingIptables,
             modifier = Modifier.weight(1f),
             colors = ButtonDefaults.buttonColors(containerColor = Teal),
-            shape = RoundedCornerShape(10.dp)
         ) {
             if (isApplyingIptables) {
                 CircularProgressIndicator(Modifier.size(14.dp), color = if (Teal.luminance() > 0.5f) Color.Black else Color.White, strokeWidth = 2.dp)
@@ -366,26 +362,24 @@ private fun NetworkFirewallTab(
                 Icon(Icons.Filled.PlayArrow, null, modifier = Modifier.size(16.dp))
             }
             Spacer(Modifier.width(4.dp))
-            Text(if (isApplyingIptables) "Working" else "Apply", fontSize = 12.sp)
+            Text(if (isApplyingIptables) "Working" else "Apply", fontSize = 13.sp)
         }
         OutlinedButton(
             onClick = { viewModel.clearIptables() },
             enabled = !isApplyingIptables,
             modifier = Modifier.weight(1f),
-            shape = RoundedCornerShape(10.dp),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = Red)
         ) {
             Icon(Icons.Filled.Stop, null, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(4.dp))
-            Text("Clear", fontSize = 12.sp)
+            Text("Clear", fontSize = 13.sp)
         }
         OutlinedButton(
             onClick = { pendingBulkAction = FirewallBulkAction.RESET },
             modifier = Modifier.weight(1f),
-            shape = RoundedCornerShape(10.dp),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = TextDim)
         ) {
-            Text("Reset", fontSize = 12.sp)
+            Text("Reset", fontSize = 13.sp)
         }
     }
 
@@ -398,7 +392,6 @@ private fun NetworkFirewallTab(
             onClick = { viewModel.runDiagnostic() },
             enabled = !isDiagnosing,
             modifier = Modifier.weight(1f),
-            shape = RoundedCornerShape(10.dp),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = Blue)
         ) {
             if (isDiagnosing) {
@@ -411,23 +404,21 @@ private fun NetworkFirewallTab(
                 Icon(Icons.Filled.BugReport, null, modifier = Modifier.size(14.dp))
             }
             Spacer(Modifier.width(4.dp))
-            Text("Diagnose", fontSize = 11.sp)
+            Text("Diagnose", fontSize = 12.sp)
         }
         OutlinedButton(
             onClick = { pendingBulkAction = FirewallBulkAction.BLOCK_WIFI },
             modifier = Modifier.weight(1f),
-            shape = RoundedCornerShape(10.dp),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = Yellow)
         ) {
-            Text("Block Wi-Fi", fontSize = 11.sp)
+            Text("Block Wi-Fi", fontSize = 12.sp)
         }
         OutlinedButton(
             onClick = { pendingBulkAction = FirewallBulkAction.BLOCK_DATA },
             modifier = Modifier.weight(1f),
-            shape = RoundedCornerShape(10.dp),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = Yellow)
         ) {
-            Text("Block Data", fontSize = 11.sp)
+            Text("Block Data", fontSize = 12.sp)
         }
     }
 
@@ -471,15 +462,15 @@ private fun NetworkFirewallTab(
     if (diagOutput.isNotBlank()) {
         Surface(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            shape = RoundedCornerShape(8.dp),
+            shape = RoundedCornerShape(14.dp),
             color = Surface1
         ) {
             Text(
                 diagOutput,
                 modifier = Modifier.padding(8.dp).heightIn(max = 200.dp)
                     .verticalScroll(rememberScrollState()),
-                color = Teal, fontSize = 9.sp, fontFamily = FontFamily.Monospace,
-                lineHeight = 12.sp
+                color = Teal, fontSize = 11.sp, fontFamily = FontFamily.Monospace,
+                lineHeight = 15.sp
             )
         }
     }
@@ -488,11 +479,11 @@ private fun NetworkFirewallTab(
 
     // Column headers
     Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-        Text("App", modifier = Modifier.weight(1f), color = TextDim, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-        Text("Wi-Fi", modifier = Modifier.widthIn(min = 48.dp), color = TextDim, fontSize = 10.sp, fontWeight = FontWeight.Bold,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2, lineHeight = 12.sp)
-        Text("Data", modifier = Modifier.widthIn(min = 48.dp), color = TextDim, fontSize = 10.sp, fontWeight = FontWeight.Bold,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2, lineHeight = 12.sp)
+        Text("App", modifier = Modifier.weight(1f), color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        Text("Wi-Fi", modifier = Modifier.widthIn(min = 48.dp), color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2, lineHeight = 15.sp)
+        Text("Data", modifier = Modifier.widthIn(min = 48.dp), color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.Bold,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2, lineHeight = 15.sp)
     }
 
     HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp), color = Surface3)
@@ -550,9 +541,9 @@ private fun NetworkFirewallTab(
                 // App info
                 Column(modifier = Modifier.weight(1f)) {
                     Text(rule.appLabel, color = if (anyBlocked) Red.copy(alpha = 0.7f) else TextPrimary,
-                        fontSize = 13.sp, fontWeight = FontWeight.Medium,
+                        fontSize = 14.sp, fontWeight = FontWeight.Medium,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
-                    Text("UID ${rule.uid}", color = TextDim, fontSize = 9.sp)
+                    Text("UID ${rule.uid}", color = TextDim, fontSize = 11.sp)
                 }
 
                 // Wi-Fi toggle
@@ -598,7 +589,7 @@ private fun ContextFirewallTab(
     // Info banner
     Surface(
         modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        shape = RoundedCornerShape(10.dp), color = Mauve.copy(alpha = 0.08f)
+        shape = RoundedCornerShape(18.dp), color = Mauve.copy(alpha = 0.08f)
     ) {
         Row(modifier = Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.Tune, null, tint = Mauve, modifier = Modifier.size(16.dp))
@@ -606,7 +597,7 @@ private fun ContextFirewallTab(
             Text(
                 "Block apps based on context: screen off, background, or metered network. " +
                 "DNS queries are blocked with NXDOMAIN when conditions match.",
-                color = TextSecondary, fontSize = 11.sp, lineHeight = 15.sp
+                color = TextSecondary, fontSize = 12.sp, lineHeight = 17.sp
             )
         }
     }
@@ -615,13 +606,13 @@ private fun ContextFirewallTab(
 
     // Column headers
     Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-        Text("App", modifier = Modifier.weight(1f), color = TextDim, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-        Text("Screen off", modifier = Modifier.widthIn(min = 48.dp), color = TextDim, fontSize = 9.sp, fontWeight = FontWeight.Bold,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2, lineHeight = 11.sp)
-        Text("Background", modifier = Modifier.widthIn(min = 48.dp), color = TextDim, fontSize = 9.sp, fontWeight = FontWeight.Bold,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2, lineHeight = 11.sp)
-        Text("Metered", modifier = Modifier.widthIn(min = 48.dp), color = TextDim, fontSize = 9.sp, fontWeight = FontWeight.Bold,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2, lineHeight = 11.sp)
+        Text("App", modifier = Modifier.weight(1f), color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.Bold)
+        Text("Screen off", modifier = Modifier.widthIn(min = 48.dp), color = TextDim, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2, lineHeight = 15.sp)
+        Text("Background", modifier = Modifier.widthIn(min = 48.dp), color = TextDim, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2, lineHeight = 15.sp)
+        Text("Metered", modifier = Modifier.widthIn(min = 48.dp), color = TextDim, fontSize = 11.sp, fontWeight = FontWeight.Bold,
+            textAlign = androidx.compose.ui.text.style.TextAlign.Center, maxLines = 2, lineHeight = 15.sp)
     }
 
     HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp), color = Surface3)
@@ -667,7 +658,7 @@ private fun ContextFirewallTab(
 
                 Column(modifier = Modifier.weight(1f)) {
                     Text(rule.appLabel, color = if (hasContext) Mauve.copy(alpha = 0.8f) else TextPrimary,
-                        fontSize = 12.sp, fontWeight = FontWeight.Medium,
+                        fontSize = 13.sp, fontWeight = FontWeight.Medium,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
 
@@ -721,7 +712,7 @@ private fun ContextFirewallTab(
 private fun FilterChipSmall(label: String, selected: Boolean, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(14.dp),
         color = if (selected) Red.copy(alpha = 0.12f) else Surface2,
         modifier = Modifier.accessibilitySelection("$label firewall filter", selected)
     ) {
@@ -729,7 +720,7 @@ private fun FilterChipSmall(label: String, selected: Boolean, onClick: () -> Uni
             label,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
             color = if (selected) Red else TextDim,
-            fontSize = 11.sp, fontWeight = FontWeight.SemiBold
+            fontSize = 12.sp, fontWeight = FontWeight.SemiBold
         )
     }
 }

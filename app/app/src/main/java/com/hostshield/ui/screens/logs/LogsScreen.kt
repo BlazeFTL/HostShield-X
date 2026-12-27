@@ -174,9 +174,8 @@ fun LogsScreen(viewModel: LogsViewModel = hiltViewModel(), onBack: (() -> Unit)?
         if (multiSelectMode && selectedHostnames.isNotEmpty()) {
             Surface(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-                shape = RoundedCornerShape(10.dp),
+                shape = RoundedCornerShape(18.dp),
                 color = Surface2.copy(alpha = 0.86f),
-                border = androidx.compose.foundation.BorderStroke(1.dp, Teal.copy(alpha = 0.20f)),
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 9.dp),
@@ -186,7 +185,7 @@ fun LogsScreen(viewModel: LogsViewModel = hiltViewModel(), onBack: (() -> Unit)?
                     Text(
                         "${selectedHostnames.size} selected",
                         color = Teal,
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold,
                         modifier = Modifier.weight(1f)
                     )
@@ -231,7 +230,7 @@ fun LogsScreen(viewModel: LogsViewModel = hiltViewModel(), onBack: (() -> Unit)?
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp)
                 .testTag(HostShieldTestTags.Logs.SearchField),
-            singleLine = true, shape = RoundedCornerShape(12.dp),
+            singleLine = true, shape = RoundedCornerShape(24.dp),
             colors = OutlinedTextFieldDefaults.colors(
                 focusedBorderColor = Teal, unfocusedBorderColor = Surface3,
                 cursorColor = Teal, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary
@@ -460,7 +459,7 @@ fun LogsScreen(viewModel: LogsViewModel = hiltViewModel(), onBack: (() -> Unit)?
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
                     )
                     request.error?.let { error ->
-                        Text(error, color = Red, fontSize = 12.sp)
+                        Text(error, color = Red, fontSize = 13.sp)
                     }
                 }
             },
@@ -530,7 +529,7 @@ private fun LogItem(entry: DedupedLogEntry, onBlock: () -> Unit, onAllow: () -> 
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(24.dp))
             .accessibilityAction(
                 "${entry.hostname}, ${if (blocked) "blocked" else "allowed"}, ${entry.hitCount} recent ${if (entry.hitCount == 1) "query" else "queries"}"
             )
@@ -580,8 +579,8 @@ private fun LogItem(entry: DedupedLogEntry, onBlock: () -> Unit, onAllow: () -> 
                         Text(
                             entry.hostname,
                             color = hostColor,
-                            fontSize = 12.sp,
-                            lineHeight = 16.sp,
+                            fontSize = 13.sp,
+                            lineHeight = 19.sp,
                             fontWeight = if (blocked) FontWeight.SemiBold else FontWeight.Medium,
                             fontFamily = FontFamily.Monospace,
                             maxLines = 2,
@@ -594,18 +593,18 @@ private fun LogItem(entry: DedupedLogEntry, onBlock: () -> Unit, onAllow: () -> 
                             verticalArrangement = Arrangement.spacedBy(2.dp)
                         ) {
                             if (entry.appLabel.isNotEmpty()) {
-                                Text(entry.appLabel, color = TextDim, fontSize = 10.sp, lineHeight = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(entry.appLabel, color = TextDim, fontSize = 12.sp, lineHeight = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                             if (entry.hitCount > 1) {
-                                Text("${entry.hitCount}x", color = TextDim, fontSize = 10.sp, lineHeight = 13.sp)
+                                Text("${entry.hitCount}x", color = TextDim, fontSize = 12.sp, lineHeight = 16.sp)
                             }
-                            Text(formatTime(entry.latestTimestamp), color = TextDim, fontSize = 10.sp, lineHeight = 13.sp)
+                            Text(formatTime(entry.latestTimestamp), color = TextDim, fontSize = 12.sp, lineHeight = 16.sp)
                         }
                     }
 
                     // ── Status badge ──
                     Surface(
-                        shape = RoundedCornerShape(6.dp),
+                        shape = RoundedCornerShape(10.dp),
                         color = badgeBg
                     ) {
                         Row(
@@ -622,7 +621,7 @@ private fun LogItem(entry: DedupedLogEntry, onBlock: () -> Unit, onAllow: () -> 
                             Text(
                                 if (blocked) "BLOCKED" else "OK",
                                 color = badgeText,
-                                fontSize = 10.sp,
+                                fontSize = 12.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 letterSpacing = 0.sp
                             )
@@ -638,7 +637,7 @@ private fun LogItem(entry: DedupedLogEntry, onBlock: () -> Unit, onAllow: () -> 
                     ) {
                         if (entry.appPackage.isNotEmpty()) {
                             Text(
-                                entry.appPackage, color = TextDim, fontSize = 10.sp,
+                                entry.appPackage, color = TextDim, fontSize = 12.sp,
                                 fontFamily = FontFamily.Monospace,
                                 maxLines = 1, overflow = TextOverflow.Ellipsis
                             )
@@ -793,17 +792,17 @@ private fun QueryDetailSheet(
         if (entry.cnameChain.isNotEmpty()) {
             Spacer(Modifier.height(8.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("CNAME Chain", color = TextDim, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                Text("CNAME Chain", color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                 if (entry.blocked && entry.cnameChain.isNotBlank()) {
                     Spacer(Modifier.width(8.dp))
                     Surface(
-                        shape = RoundedCornerShape(4.dp),
+                        shape = RoundedCornerShape(8.dp),
                         color = Red.copy(alpha = 0.15f)
                     ) {
                         Text(
                             "CNAME CLOAK",
                             color = Red,
-                            fontSize = 9.sp,
+                            fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
                             letterSpacing = 0.sp
@@ -813,14 +812,14 @@ private fun QueryDetailSheet(
             }
             entry.cnameChain.split(",").filter { it.isNotBlank() }.forEach { cname ->
                 Row(modifier = Modifier.padding(start = 8.dp, top = 2.dp)) {
-                    Text("\u2192 ", color = TextDim, fontSize = 12.sp)
-                    Text(cname.trim(), color = TextSecondary, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                    Text("\u2192 ", color = TextDim, fontSize = 13.sp)
+                    Text(cname.trim(), color = TextSecondary, fontSize = 13.sp, fontFamily = FontFamily.Monospace)
                 }
             }
         }
         if (entry.resolvedIps.isNotEmpty()) {
             Spacer(Modifier.height(8.dp))
-            Text("Resolved IPs", color = TextDim, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+            Text("Resolved IPs", color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
 
             val ips = entry.resolvedIps.split(",").filter { it.isNotBlank() }
             var geoResults by remember { mutableStateOf<List<GeoIpLookup.GeoInfo>>(emptyList()) }
@@ -836,12 +835,12 @@ private fun QueryDetailSheet(
                 Row(modifier = Modifier.padding(start = 8.dp, top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         trimmedIp,
-                        color = TextSecondary, fontSize = 12.sp, fontFamily = FontFamily.Monospace
+                        color = TextSecondary, fontSize = 13.sp, fontFamily = FontFamily.Monospace
                     )
                     if (geo != null) {
                         Spacer(Modifier.width(8.dp))
                         if (geo.flag.isNotEmpty()) {
-                            Text(geo.flag, fontSize = 12.sp)
+                            Text(geo.flag, fontSize = 13.sp)
                             Spacer(Modifier.width(4.dp))
                         }
                         Text(
@@ -849,7 +848,7 @@ private fun QueryDetailSheet(
                                 if (geo.country.isNotEmpty()) append(geo.country)
                                 if (geo.org.isNotEmpty()) { append(" - "); append(geo.org) }
                             },
-                            color = Sky, fontSize = 10.sp, maxLines = 1
+                            color = Sky, fontSize = 12.sp, maxLines = 1
                         )
                     }
                 }
@@ -859,7 +858,7 @@ private fun QueryDetailSheet(
             geoResults.firstOrNull()?.let { geo ->
                 if (geo.asn.isNotEmpty()) {
                     Spacer(Modifier.height(4.dp))
-                    Text(geo.asn, color = TextDim, fontSize = 10.sp, fontFamily = FontFamily.Monospace,
+                    Text(geo.asn, color = TextDim, fontSize = 12.sp, fontFamily = FontFamily.Monospace,
                         modifier = Modifier.padding(start = 8.dp))
                 }
             }
@@ -886,31 +885,31 @@ private fun QueryDetailSheet(
 
         // Quick rule actions
         Spacer(Modifier.height(12.dp))
-        Text("QUICK ACTIONS", color = TextDim, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
+        Text("QUICK ACTIONS", color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
         Spacer(Modifier.height(6.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (!entry.blocked) {
                 Surface(
                     onClick = { onBlock(); onDismiss() },
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(14.dp),
                     color = Red.copy(alpha = 0.1f)
                 ) {
                     Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Filled.Block, null, tint = Red, modifier = Modifier.size(14.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Block Domain", color = Red, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Block Domain", color = Red, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             } else {
                 Surface(
                     onClick = { onAllow(); onDismiss() },
-                    shape = RoundedCornerShape(8.dp),
+                    shape = RoundedCornerShape(14.dp),
                     color = Green.copy(alpha = 0.1f)
                 ) {
                     Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Filled.CheckCircle, null, tint = Green, modifier = Modifier.size(14.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Allow Domain", color = Green, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                        Text("Allow Domain", color = Green, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
@@ -919,17 +918,17 @@ private fun QueryDetailSheet(
         // Temporary allow (for blocked domains)
         if (entry.blocked) {
             Spacer(Modifier.height(12.dp))
-            Text("TEMPORARY ALLOW", color = TextDim, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
+            Text("TEMPORARY ALLOW", color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
             Spacer(Modifier.height(6.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(5 to "5 min", 15 to "15 min", 30 to "30 min", 60 to "1 hour").forEach { (mins, label) ->
                     Surface(
                         onClick = { onTemporaryAllow(mins); onDismiss() },
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(14.dp),
                         color = Yellow.copy(alpha = 0.1f)
                     ) {
                         Text(label, modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                            color = Yellow, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+                            color = Yellow, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
                     }
                 }
             }
@@ -937,7 +936,7 @@ private fun QueryDetailSheet(
 
         // Domain reputation lookup
         Spacer(Modifier.height(16.dp))
-        Text("REPUTATION CHECK", color = TextDim, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
+        Text("REPUTATION CHECK", color = TextDim, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
         Spacer(Modifier.height(8.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             ReputationButton("VirusTotal", Blue) {
@@ -965,19 +964,19 @@ private fun ThreatIntelReviewSection(
     }
     val source = entry.decisionSource.ifBlank { "Threat feed" }
     val matchedValue = entry.matchedValue.ifBlank { entry.hostname }
-    Surface(shape = RoundedCornerShape(10.dp), color = Red.copy(alpha = 0.08f)) {
+    Surface(shape = RoundedCornerShape(18.dp), color = Red.copy(alpha = 0.08f)) {
         Column(modifier = Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Filled.GppBad, null, tint = Red, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(8.dp))
-                Text("THREAT REVIEW", color = Red, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
+                Text("THREAT REVIEW", color = Red, fontSize = 12.sp, fontWeight = FontWeight.Bold, letterSpacing = 0.sp)
             }
             Spacer(Modifier.height(6.dp))
             Text(
                 "$source flagged $matchKind $matchedValue.",
                 color = TextSecondary,
-                fontSize = 11.sp,
-                lineHeight = 15.sp
+                fontSize = 12.sp,
+                lineHeight = 17.sp
             )
             Text(
                 if (entry.decisionReason == "threat_intel_ip") {
@@ -986,15 +985,15 @@ private fun ThreatIntelReviewSection(
                     "Use the narrowest allow scope that matches the false positive."
                 },
                 color = TextDim,
-                fontSize = 10.sp,
-                lineHeight = 14.sp
+                fontSize = 12.sp,
+                lineHeight = 17.sp
             )
             if (entry.appPackage.isNotBlank()) {
                 Text(
                     "App scope only affects ${entry.appLabel.ifBlank { entry.appPackage }}.",
                     color = TextDim,
-                    fontSize = 10.sp,
-                    lineHeight = 14.sp
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp
                 )
             }
             Spacer(Modifier.height(8.dp))
@@ -1012,7 +1011,7 @@ private fun ThreatIntelReviewSection(
 private fun ThreatReviewAction(label: String, color: Color, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(14.dp),
         color = color.copy(alpha = 0.1f),
         modifier = Modifier.heightIn(min = 40.dp)
     ) {
@@ -1020,7 +1019,7 @@ private fun ThreatReviewAction(label: String, color: Color, onClick: () -> Unit)
             label,
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
             color = color,
-            fontSize = 11.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold
         )
     }
@@ -1030,7 +1029,7 @@ private fun ThreatReviewAction(label: String, color: Color, onClick: () -> Unit)
 private fun ReputationButton(label: String, color: Color, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
-        shape = RoundedCornerShape(8.dp),
+        shape = RoundedCornerShape(14.dp),
         color = color.copy(alpha = 0.1f),
         modifier = Modifier.heightIn(min = 40.dp)
     ) {
@@ -1040,7 +1039,7 @@ private fun ReputationButton(label: String, color: Color, onClick: () -> Unit) {
         ) {
             Icon(Icons.Filled.Search, null, tint = color, modifier = Modifier.size(12.dp))
             Spacer(Modifier.width(4.dp))
-            Text(label, color = color, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+            Text(label, color = color, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
         }
     }
 }
@@ -1052,9 +1051,9 @@ private fun DetailRow(label: String, value: String, valueColor: Color = TextPrim
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(label, color = TextDim, fontSize = 12.sp, modifier = Modifier.weight(0.35f))
+        Text(label, color = TextDim, fontSize = 13.sp, modifier = Modifier.weight(0.35f))
         Text(
-            value, color = valueColor, fontSize = 12.sp, fontWeight = FontWeight.Medium,
+            value, color = valueColor, fontSize = 13.sp, fontWeight = FontWeight.Medium,
             fontFamily = if (label == "Domain" || label == "Package") FontFamily.Monospace else FontFamily.Default,
             modifier = Modifier.weight(0.65f),
             maxLines = 2,

@@ -81,19 +81,19 @@ fun WebDavSyncScreen(
                 OutlinedTextField(
                     value = url,
                     onValueChange = { url = it },
-                    label = { Text("Server URL", color = TextDim, fontSize = 12.sp) },
-                    placeholder = { Text("https://cloud.example.com/remote.php/dav/files/user", color = TextDim, fontSize = 11.sp) },
+                    label = { Text("Server URL", color = TextDim, fontSize = 13.sp) },
+                    placeholder = { Text("https://cloud.example.com/remote.php/dav/files/user", color = TextDim, fontSize = 12.sp) },
                     singleLine = true,
                     isError = url.isNotBlank() && !urlIsValid,
                     supportingText = if (url.isNotBlank() && !urlIsValid) {
-                        { Text("Use a complete HTTPS WebDAV URL.", color = Red, fontSize = 11.sp) }
+                        { Text("Use a complete HTTPS WebDAV URL.", color = Red, fontSize = 12.sp) }
                     } else null,
                     keyboardOptions = KeyboardOptions(
                         keyboardType = KeyboardType.Uri,
                         imeAction = ImeAction.Next,
                     ),
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(10.dp),
+                    shape = RoundedCornerShape(18.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Blue, unfocusedBorderColor = Surface3,
                         errorBorderColor = Red, errorLabelColor = Red, errorCursorColor = Red,
@@ -106,11 +106,11 @@ fun WebDavSyncScreen(
                     OutlinedTextField(
                         value = user,
                         onValueChange = { user = it },
-                        label = { Text("Username", color = TextDim, fontSize = 12.sp) },
+                        label = { Text("Username", color = TextDim, fontSize = 13.sp) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(18.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = Blue, unfocusedBorderColor = Surface3,
                             cursorColor = Blue, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary,
@@ -119,18 +119,18 @@ fun WebDavSyncScreen(
                     OutlinedTextField(
                         value = pass,
                         onValueChange = { pass = it },
-                        label = { Text("Password", color = TextDim, fontSize = 12.sp) },
+                        label = { Text("Password", color = TextDim, fontSize = 13.sp) },
                         singleLine = true,
                         visualTransformation = PasswordVisualTransformation(),
                         supportingText = if (viewModel.hasSavedPassword && pass.isBlank()) {
-                            { Text("Leave blank to keep the saved password.", color = TextDim, fontSize = 11.sp) }
+                            { Text("Leave blank to keep the saved password.", color = TextDim, fontSize = 12.sp) }
                         } else null,
                         keyboardOptions = KeyboardOptions(
                             keyboardType = KeyboardType.Password,
                             imeAction = ImeAction.Done,
                         ),
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(10.dp),
+                        shape = RoundedCornerShape(18.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = Blue, unfocusedBorderColor = Surface3,
                             cursorColor = Blue, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary,
@@ -144,18 +144,16 @@ fun WebDavSyncScreen(
                         onClick = { viewModel.saveCredentials(url, user, pass) },
                         enabled = urlIsValid && user.isNotBlank(),
                         modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                        shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Teal),
                     ) {
                         Icon(Icons.Filled.Save, null, modifier = Modifier.size(14.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text("Save settings", fontSize = 12.sp)
+                        Text("Save settings", fontSize = 13.sp)
                     }
                     OutlinedButton(
                         onClick = { viewModel.testConnection(url, user, pass) },
                         enabled = urlIsValid && user.isNotBlank() && hasUsablePassword && !viewModel.isSyncing,
                         modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                        shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Blue),
                     ) {
                         if (viewModel.isSyncing) {
@@ -164,7 +162,7 @@ fun WebDavSyncScreen(
                             Icon(Icons.Filled.Wifi, null, modifier = Modifier.size(14.dp))
                         }
                         Spacer(Modifier.width(4.dp))
-                        Text("Test connection", fontSize = 12.sp)
+                        Text("Test connection", fontSize = 13.sp)
                     }
                 }
                 Spacer(Modifier.height(8.dp))
@@ -172,12 +170,11 @@ fun WebDavSyncScreen(
                     onClick = { viewModel.uploadBackupNow(url, user, pass) },
                     enabled = urlIsValid && user.isNotBlank() && hasUsablePassword && !viewModel.isSyncing,
                     modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.buttonColors(containerColor = Blue, contentColor = if (Blue.luminance() > 0.5f) Color.Black else Color.White),
                 ) {
                     Icon(Icons.Filled.CloudUpload, null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text("Upload backup now", fontSize = 12.sp)
+                    Text("Upload backup now", fontSize = 13.sp)
                 }
             }
         }
@@ -208,7 +205,7 @@ fun WebDavSyncScreen(
                             Text(
                                 file.name,
                                 color = TextPrimary,
-                                fontSize = 12.sp,
+                                fontSize = 13.sp,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f),
@@ -216,7 +213,7 @@ fun WebDavSyncScreen(
                             if (!file.isDirectory && file.size > 0) {
                                 Text(
                                     formatSize(file.size),
-                                    color = TextDim, fontSize = 10.sp,
+                                    color = TextDim, fontSize = 12.sp,
                                 )
                             }
                         }
@@ -224,7 +221,7 @@ fun WebDavSyncScreen(
                     if (viewModel.remoteFiles.size > shownFiles.size) {
                         Text(
                             "…and ${viewModel.remoteFiles.size - shownFiles.size} more not shown",
-                            color = TextDim, fontSize = 10.sp,
+                            color = TextDim, fontSize = 12.sp,
                             modifier = Modifier.padding(top = 4.dp),
                         )
                     }

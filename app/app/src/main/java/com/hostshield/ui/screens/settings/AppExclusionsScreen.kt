@@ -1,5 +1,6 @@
 package com.hostshield.ui.screens.settings
 
+import com.hostshield.ui.components.HostShieldSwitch
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import androidx.compose.foundation.background
@@ -77,7 +78,7 @@ fun AppExclusionsScreen(viewModel: AppExclusionsViewModel = hiltViewModel(), onB
             placeholder = { Text("Search app name or package", color = TextDim) },
             leadingIcon = { Icon(Icons.Filled.Search, null, tint = TextDim) },
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            singleLine = true, shape = RoundedCornerShape(12.dp),
+            singleLine = true, shape = RoundedCornerShape(24.dp),
             colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Teal, unfocusedBorderColor = Surface3, cursorColor = Teal, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary)
         )
 
@@ -122,10 +123,9 @@ fun AppExclusionsScreen(viewModel: AppExclusionsViewModel = hiltViewModel(), onB
                                     Text(app.label, color = TextPrimary, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
                                     Text(app.packageName, color = TextDim, style = MaterialTheme.typography.labelSmall)
                                 }
-                                Switch(
+                                HostShieldSwitch(
                                     checked = isExcluded, onCheckedChange = { viewModel.toggleApp(app.packageName) },
                                     modifier = Modifier.accessibilityToggle("Exclude ${app.label} from blocking", isExcluded),
-                                    colors = SwitchDefaults.colors(checkedThumbColor = Peach, checkedTrackColor = Peach.copy(alpha = 0.25f), uncheckedThumbColor = TextDim, uncheckedTrackColor = Surface3)
                                 )
                             }
                         }

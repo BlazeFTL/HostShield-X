@@ -156,16 +156,16 @@ fun ConnectionLogScreen(
                                         color = TextPrimary, fontWeight = FontWeight.Medium,
                                         maxLines = 1, overflow = TextOverflow.Ellipsis
                                     )
-                                    Text("UID ${app.uid}", color = TextDim, fontSize = 10.sp)
+                                    Text("UID ${app.uid}", color = TextDim, fontSize = 12.sp)
                                 }
                                 Surface(
-                                    shape = RoundedCornerShape(6.dp),
+                                    shape = RoundedCornerShape(10.dp),
                                     color = Red.copy(alpha = 0.12f)
                                 ) {
                                     Text(
                                         "${app.cnt} blocked",
                                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                                        color = Red, fontSize = 11.sp, fontWeight = FontWeight.SemiBold
+                                        color = Red, fontSize = 12.sp, fontWeight = FontWeight.SemiBold
                                     )
                                 }
                             }
@@ -196,7 +196,7 @@ private fun ConnectionLogRow(entry: ConnectionLogEntry, timeFmt: SimpleDateForma
     ) {
         // Protocol badge
         Surface(
-            shape = RoundedCornerShape(4.dp),
+            shape = RoundedCornerShape(8.dp),
             color = when (entry.protocol) {
                 "TCP" -> Blue.copy(alpha = 0.12f)
                 "UDP" -> Teal.copy(alpha = 0.12f)
@@ -211,7 +211,7 @@ private fun ConnectionLogRow(entry: ConnectionLogEntry, timeFmt: SimpleDateForma
                     "UDP" -> Teal
                     else -> TextDim
                 },
-                fontSize = 8.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace
+                fontSize = 11.sp, fontWeight = FontWeight.Bold, fontFamily = FontFamily.Monospace
             )
         }
 
@@ -221,7 +221,7 @@ private fun ConnectionLogRow(entry: ConnectionLogEntry, timeFmt: SimpleDateForma
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     entry.destination,
-                    color = TextPrimary, fontSize = 12.sp,
+                    color = TextPrimary, fontSize = 13.sp,
                     fontFamily = FontFamily.Monospace,
                     maxLines = 1, overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false)
@@ -229,19 +229,19 @@ private fun ConnectionLogRow(entry: ConnectionLogEntry, timeFmt: SimpleDateForma
                 if (entry.port > 0) {
                     Text(
                         ":${entry.port}",
-                        color = Teal, fontSize = 12.sp, fontFamily = FontFamily.Monospace
+                        color = Teal, fontSize = 13.sp, fontFamily = FontFamily.Monospace
                     )
                 }
             }
             Row {
                 Text(
                     entry.appLabel.ifBlank { entry.packageName.ifBlank { "UID ${entry.uid}" } },
-                    color = TextDim, fontSize = 10.sp,
+                    color = TextDim, fontSize = 12.sp,
                     maxLines = 1, overflow = TextOverflow.Ellipsis
                 )
                 if (entry.interfaceName.isNotBlank()) {
                     val ifLabel = interfaceLabel(entry.interfaceName)
-                    Text(" via $ifLabel", color = TextDim.copy(alpha = 0.5f), fontSize = 10.sp)
+                    Text(" via $ifLabel", color = TextDim.copy(alpha = 0.5f), fontSize = 12.sp)
                 }
             }
         }
@@ -251,7 +251,7 @@ private fun ConnectionLogRow(entry: ConnectionLogEntry, timeFmt: SimpleDateForma
         Text(
             timeFmt.format(Date(entry.timestamp)),
             color = TextDim.copy(alpha = 0.6f),
-            fontSize = 9.sp, fontFamily = FontFamily.Monospace
+            fontSize = 11.sp, fontFamily = FontFamily.Monospace
         )
     }
 }

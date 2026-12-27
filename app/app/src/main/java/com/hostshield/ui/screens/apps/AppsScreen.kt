@@ -131,7 +131,7 @@ fun AppsScreen(viewModel: AppsViewModel = hiltViewModel(), onBack: () -> Unit = 
                 placeholder = { Text("Search app name or package", color = TextDim) },
                 leadingIcon = { Icon(Icons.Filled.Search, "Search", tint = TextDim) },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp),
-                singleLine = true, shape = RoundedCornerShape(12.dp),
+                singleLine = true, shape = RoundedCornerShape(24.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = Teal, unfocusedBorderColor = Surface3,
                     cursorColor = Teal, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary
@@ -301,7 +301,7 @@ private fun AppListItem(
         ) {
             // App icon placeholder
             Box(
-                modifier = Modifier.size(38.dp).clip(RoundedCornerShape(10.dp))
+                modifier = Modifier.size(38.dp).clip(RoundedCornerShape(18.dp))
                     .background(barColor.copy(alpha = 0.1f)),
                 contentAlignment = Alignment.Center
             ) {
@@ -318,19 +318,19 @@ private fun AppListItem(
                 )
                 Text(
                     "${app.totalQueries} queries \u2022 ${app.blockedQueries} blocked",
-                    color = TextDim, fontSize = 11.sp
+                    color = TextDim, fontSize = 12.sp
                 )
             }
 
             // Block rate badge
             Surface(
-                shape = RoundedCornerShape(6.dp),
+                shape = RoundedCornerShape(10.dp),
                 color = barColor.copy(alpha = 0.1f)
             ) {
                 Text(
                     "$blockRate%",
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                    color = barColor, fontSize = 11.sp, fontWeight = FontWeight.Bold
+                    color = barColor, fontSize = 12.sp, fontWeight = FontWeight.Bold
                 )
             }
 
@@ -369,7 +369,7 @@ private fun DiagnosisCard(
         Text(
             "Recent blocked domains for this app, with the rule path that matched.",
             color = TextDim,
-            fontSize = 11.sp,
+            fontSize = 12.sp,
             modifier = Modifier.padding(top = 2.dp, bottom = 8.dp),
         )
         diagnosis.blockedDomains.forEach { domain ->
@@ -397,24 +397,24 @@ private fun DiagnosisDomainItem(
                 Text(
                     domain.hostname,
                     color = TextPrimary,
-                    fontSize = 12.sp,
+                    fontSize = 13.sp,
                     fontFamily = FontFamily.Monospace,
                     maxLines = 1,
                     modifier = Modifier.weight(1f),
                 )
-                Text("${domain.hitCount}x", color = TextDim, fontSize = 10.sp)
+                Text("${domain.hitCount}x", color = TextDim, fontSize = 12.sp)
             }
             Text(
                 "Matched by: ${domain.sources.joinToString()}",
                 color = TextSecondary,
-                fontSize = 11.sp,
+                fontSize = 12.sp,
                 modifier = Modifier.padding(start = 22.dp, top = 5.dp),
             )
             if (domain.matchedValues.isNotEmpty()) {
                 Text(
                     "Rule: ${domain.matchedValues.joinToString()}",
                     color = TextDim,
-                    fontSize = 10.sp,
+                    fontSize = 12.sp,
                     maxLines = 2,
                     modifier = Modifier.padding(start = 22.dp, top = 2.dp),
                 )
@@ -423,7 +423,7 @@ private fun DiagnosisDomainItem(
                 Text(
                     "Allowed for this app",
                     color = Green,
-                    fontSize = 11.sp,
+                    fontSize = 12.sp,
                     fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(start = 22.dp, top = 8.dp),
                 )
@@ -434,7 +434,7 @@ private fun DiagnosisDomainItem(
                 ) {
                     Icon(Icons.Filled.Check, null, tint = Teal, modifier = Modifier.size(15.dp))
                     Spacer(Modifier.width(5.dp))
-                    Text("Allow for this app", color = Teal, fontSize = 12.sp)
+                    Text("Allow for this app", color = Teal, fontSize = 13.sp)
                 }
             }
         }
@@ -449,7 +449,7 @@ private fun MiniStat(modifier: Modifier, label: String, value: String, color: Co
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(value, color = color, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            Text(label, color = TextDim, fontSize = 10.sp)
+            Text(label, color = TextDim, fontSize = 12.sp)
         }
     }
 }
@@ -482,19 +482,19 @@ private fun DomainItem(domain: AppDomainStat, onBlock: () -> Unit) {
                     }
                     Text(
                         domain.hostname, color = if (domain.blocked) Red.copy(alpha = 0.65f) else TextPrimary,
-                        fontSize = 12.sp, fontFamily = FontFamily.Monospace, maxLines = 1,
+                        fontSize = 13.sp, fontFamily = FontFamily.Monospace, maxLines = 1,
                         modifier = Modifier.weight(1f)
                     )
-                    Text("${domain.cnt}x", color = TextDim, fontSize = 10.sp)
+                    Text("${domain.cnt}x", color = TextDim, fontSize = 12.sp)
                 }
 
                 AnimatedVisibility(visible = expanded && !domain.blocked) {
                     Row(modifier = Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.End) {
-                        Surface(onClick = onBlock, shape = RoundedCornerShape(8.dp), color = Red.copy(alpha = 0.1f)) {
+                        Surface(onClick = onBlock, shape = RoundedCornerShape(14.dp), color = Red.copy(alpha = 0.1f)) {
                             Row(modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Icon(Icons.Filled.Block, null, tint = Red, modifier = Modifier.size(14.dp))  // decorative, "Block" label follows
                                 Spacer(Modifier.width(6.dp))
-                                Text("Block", color = Red, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+                                Text("Block", color = Red, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                             }
                         }
                     }

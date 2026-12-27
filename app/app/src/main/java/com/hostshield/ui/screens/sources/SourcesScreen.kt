@@ -1,6 +1,9 @@
 package com.hostshield.ui.screens.sources
 
+import com.hostshield.ui.components.HostShieldSwitch
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -38,6 +41,7 @@ import com.hostshield.data.source.SourceUrlPolicy
 import com.hostshield.ui.accessibility.accessibilityLiveRegion
 import com.hostshield.ui.accessibility.accessibilityToggle
 import com.hostshield.ui.HostShieldTestTags
+import com.hostshield.ui.components.HostShieldIconBadge
 import com.hostshield.ui.components.ConfirmDestructiveDialog
 import com.hostshield.ui.components.HostShieldActionIconButton
 import com.hostshield.ui.components.HostShieldDenseListJumpBar
@@ -240,19 +244,21 @@ fun SourcesScreen(
                         .fillMaxWidth()
                         .testTag(HostShieldTestTags.Sources.SearchField),
                     singleLine = true,
-                    shape = RoundedCornerShape(12.dp),
+                    shape = CircleShape,
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Teal,
-                        unfocusedBorderColor = Surface3,
+                        unfocusedBorderColor = Color.Transparent,
+                        focusedContainerColor = Surface0,
+                        unfocusedContainerColor = Surface0,
                         cursorColor = Teal,
                         focusedTextColor = TextPrimary,
                         unfocusedTextColor = TextPrimary
                     )
                 )
                 Spacer(Modifier.height(8.dp))
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                Row(
+                    modifier = Modifier.horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     HostShieldFilterChip("All", sourceFilter == SourceListFilter.ALL, { viewModel.setFilter(SourceListFilter.ALL) }, accent = Teal)
                     HostShieldFilterChip("Enabled", sourceFilter == SourceListFilter.ENABLED, { viewModel.setFilter(SourceListFilter.ENABLED) }, accent = Green)
@@ -347,7 +353,7 @@ fun SourcesScreen(
 private fun SourceImpactPreviewCard(preview: SourceImpactPreview) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(10.dp),
+        shape = RoundedCornerShape(18.dp),
         color = Surface2,
     ) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -358,21 +364,21 @@ private fun SourceImpactPreviewCard(preview: SourceImpactPreview) {
                     Text(
                         stringResource(R.string.sources_update_preview),
                         color = TextPrimary,
-                        fontSize = 13.sp,
+                        fontSize = 14.sp,
                         fontWeight = FontWeight.SemiBold
                     )
                     Text(
                         "Active ${NumberFormat.getNumberInstance().format(preview.currentEntryCount)} -> preview ${NumberFormat.getNumberInstance().format(preview.previewEntryCount)} entries from ${preview.sourceCount} sources.",
                         color = TextDim,
-                        fontSize = 10.sp,
-                        lineHeight = 14.sp
+                        fontSize = 12.sp,
+                        lineHeight = 17.sp
                     )
                 }
                 if (preview.failedSourceCount > 0) {
                     Text(
                         "${preview.failedSourceCount} failed",
                         color = Red.copy(alpha = 0.85f),
-                        fontSize = 10.sp,
+                        fontSize = 12.sp,
                         fontWeight = FontWeight.SemiBold
                     )
                 }
@@ -403,15 +409,15 @@ private fun SourceImpactPreviewCard(preview: SourceImpactPreview) {
                 Text(
                     "No recent DNS queries would change verdict.",
                     color = TextSecondary,
-                    fontSize = 11.sp,
-                    lineHeight = 15.sp
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp
                 )
             } else {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(
                         "Recent verdict changes",
                         color = TextSecondary,
-                        fontSize = 11.sp,
+                        fontSize = 12.sp,
                         fontWeight = FontWeight.Medium
                     )
                     preview.changedQueries.forEach { change ->
@@ -425,10 +431,10 @@ private fun SourceImpactPreviewCard(preview: SourceImpactPreview) {
 
 @Composable
 private fun PreviewStat(label: String, value: String, color: Color, modifier: Modifier = Modifier) {
-    Surface(shape = RoundedCornerShape(8.dp), color = Surface3, modifier = modifier) {
+    Surface(shape = RoundedCornerShape(14.dp), color = Surface3, modifier = modifier) {
         Column(modifier = Modifier.padding(horizontal = 8.dp, vertical = 7.dp)) {
-            Text(value, color = color, fontWeight = FontWeight.Bold, fontSize = 13.sp, maxLines = 1)
-            Text(label, color = TextDim, fontSize = 9.sp, lineHeight = 12.sp)
+            Text(value, color = color, fontWeight = FontWeight.Bold, fontSize = 14.sp, maxLines = 1)
+            Text(label, color = TextDim, fontSize = 11.sp, lineHeight = 15.sp)
         }
     }
 }
@@ -450,13 +456,13 @@ private fun SourceImpactQueryChangeRow(change: SourceImpactQueryChange) {
                 .background(directionColor.copy(alpha = 0.75f))
         )
         Column(modifier = Modifier.weight(1f)) {
-            Text(change.hostname, color = TextPrimary, fontSize = 11.sp, lineHeight = 15.sp, maxLines = 2)
+            Text(change.hostname, color = TextPrimary, fontSize = 12.sp, lineHeight = 17.sp, maxLines = 2)
             if (appText.isNotBlank()) {
                 Text(
                     "$appText - ${change.queryCount} recent ${if (change.queryCount == 1) "query" else "queries"}",
                     color = TextDim,
-                    fontSize = 10.sp,
-                    lineHeight = 14.sp,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp,
                     maxLines = 1
                 )
             }
@@ -464,7 +470,7 @@ private fun SourceImpactQueryChangeRow(change: SourceImpactQueryChange) {
         Text(
             "${verdictLabel(change.currentBlocked)} -> ${verdictLabel(change.previewBlocked)}",
             color = directionColor,
-            fontSize = 10.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.SemiBold
         )
     }
@@ -482,33 +488,17 @@ private fun SourceItem(
 ) {
     GlassCard(modifier = Modifier.fillMaxWidth()) {
         Row(
-            modifier = Modifier.padding(14.dp),
+            modifier = Modifier.padding(16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(
-                modifier = Modifier
-                    .size(34.dp)
-                    .clip(RoundedCornerShape(9.dp))
-                    .background(categoryColor(source.category).copy(alpha = 0.10f)),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    categoryIcon(source.category),
-                    contentDescription = null,
-                    tint = categoryColor(source.category),
-                    modifier = Modifier.size(17.dp)
-                )
-            }
+            HostShieldIconBadge(categoryIcon(source.category), categoryColor(source.category))
             Spacer(Modifier.width(12.dp))
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         source.label,
-                        style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = FontWeight.Medium,
+                        style = MaterialTheme.typography.titleMedium,
                         color = TextPrimary,
-                        fontSize = 14.sp,
-                        lineHeight = 18.sp,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f)
@@ -517,7 +507,7 @@ private fun SourceItem(
                         Spacer(Modifier.width(8.dp))
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(4.dp))
+                                .clip(RoundedCornerShape(8.dp))
                                 .background(Mauve.copy(alpha = 0.1f))
                                 .padding(horizontal = 5.dp, vertical = 1.dp)
                         ) {
@@ -525,7 +515,7 @@ private fun SourceItem(
                                 stringResource(R.string.sources_built_in),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = Mauve,
-                                fontSize = 9.sp
+                                fontSize = 11.sp
                             )
                         }
                     }
@@ -541,11 +531,11 @@ private fun SourceItem(
                         Spacer(Modifier.width(6.dp))
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(4.dp))
+                                .clip(RoundedCornerShape(8.dp))
                                 .background(color.copy(alpha = 0.1f))
                                 .padding(horizontal = 5.dp, vertical = 1.dp)
                         ) {
-                            Text(text, style = MaterialTheme.typography.labelSmall, color = color, fontSize = 9.sp)
+                            Text(text, style = MaterialTheme.typography.labelSmall, color = color, fontSize = 11.sp)
                         }
                     }
                 }
@@ -557,7 +547,7 @@ private fun SourceItem(
                         color = TextSecondary,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
-                        lineHeight = 16.sp
+                        lineHeight = 19.sp
                     )
                 }
                 Spacer(Modifier.height(6.dp))
@@ -579,7 +569,7 @@ private fun SourceItem(
                                 "${NumberFormat.getNumberInstance().format(source.entryCount)} entries",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = Teal.copy(alpha = 0.8f),
-                                lineHeight = 14.sp
+                                lineHeight = 17.sp
                             )
                         }
                     }
@@ -588,7 +578,7 @@ private fun SourceItem(
                             formatTimestamp(source.lastUpdated),
                             style = MaterialTheme.typography.labelSmall,
                             color = TextDim,
-                            lineHeight = 14.sp
+                            lineHeight = 17.sp
                         )
                     }
                     if (source.domainsAdded > 0 || source.domainsRemoved > 0) {
@@ -597,7 +587,7 @@ private fun SourceItem(
                                 "+${source.domainsAdded}",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = Green.copy(alpha = 0.8f),
-                                lineHeight = 14.sp
+                                lineHeight = 17.sp
                             )
                         }
                         if (source.domainsRemoved > 0) {
@@ -605,7 +595,7 @@ private fun SourceItem(
                                 "-${source.domainsRemoved}",
                                 style = MaterialTheme.typography.labelSmall,
                                 color = Red.copy(alpha = 0.7f),
-                                lineHeight = 14.sp
+                                lineHeight = 17.sp
                             )
                         }
                     }
@@ -623,8 +613,8 @@ private fun SourceItem(
                         Text(
                             stringResource(R.string.sources_parse_diagnostics, source.lastError),
                             color = Yellow.copy(alpha = 0.85f),
-                            fontSize = 10.sp,
-                            lineHeight = 14.sp,
+                            fontSize = 12.sp,
+                            lineHeight = 17.sp,
                             maxLines = 4,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -644,14 +634,14 @@ private fun SourceItem(
                             Text(
                                 sourceFailureText(source),
                                 color = Red.copy(alpha = 0.85f),
-                                fontSize = 11.sp,
-                                lineHeight = 15.sp
+                                fontSize = 12.sp,
+                                lineHeight = 17.sp
                             )
                             Text(
                                 sourceLastSuccessText(source.lastUpdated),
                                 color = TextDim,
-                                fontSize = 10.sp,
-                                lineHeight = 14.sp
+                                fontSize = 12.sp,
+                                lineHeight = 17.sp
                             )
                         }
                     }
@@ -667,15 +657,15 @@ private fun SourceItem(
                                 Text(
                                     "Neutralizes ${NumberFormat.getNumberInstance().format(neutralized)} blocked domains",
                                     color = Green.copy(alpha = 0.9f),
-                                    fontSize = 11.sp,
-                                    lineHeight = 15.sp
+                                    fontSize = 12.sp,
+                                    lineHeight = 17.sp
                                 )
                                 allowlistImpact?.examples?.takeIf { it.isNotEmpty() }?.let { examples ->
                                     Text(
                                         examples.joinToString(", "),
                                         color = TextDim,
-                                        fontSize = 10.sp,
-                                        lineHeight = 14.sp,
+                                        fontSize = 12.sp,
+                                        lineHeight = 17.sp,
                                         maxLines = 2
                                     )
                                 }
@@ -693,16 +683,10 @@ private fun SourceItem(
                 }
             }
 
-            Switch(
+            HostShieldSwitch(
                 checked = source.enabled,
                 onCheckedChange = onToggle,
                 modifier = Modifier.accessibilityToggle("${source.label} source", source.enabled),
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = Teal,
-                    checkedTrackColor = Teal.copy(alpha = 0.25f),
-                    uncheckedThumbColor = TextDim,
-                    uncheckedTrackColor = Surface3
-                )
             )
         }
     }
@@ -727,7 +711,7 @@ private fun AddSourceDialog(
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = Surface1,
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(24.dp),
         title = {
             Text(
                 stringResource(R.string.sources_add_source),
@@ -742,7 +726,7 @@ private fun AddSourceDialog(
                     label = { Text(stringResource(R.string.sources_source_name)) }, singleLine = true,
                     isError = showLabelError,
                     supportingText = if (showLabelError) {
-                        { Text(stringResource(R.string.sources_enter_name), color = Red, fontSize = 11.sp) }
+                        { Text(stringResource(R.string.sources_enter_name), color = Red, fontSize = 12.sp) }
                     } else null,
                     keyboardOptions = KeyboardOptions(
                         capitalization = androidx.compose.ui.text.input.KeyboardCapitalization.Words,
@@ -751,7 +735,7 @@ private fun AddSourceDialog(
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag(HostShieldTestTags.Sources.NameField),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(24.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Teal, unfocusedBorderColor = Surface3,
                         cursorColor = Teal, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary
@@ -767,14 +751,14 @@ private fun AddSourceDialog(
                             Text(
                                 urlValidation.errorMessage ?: "Use a complete https:// URL.",
                                 color = Red,
-                                fontSize = 11.sp
+                                fontSize = 12.sp
                             )
                         }
                     } else null,
                     modifier = Modifier
                         .fillMaxWidth()
                         .testTag(HostShieldTestTags.Sources.UrlField),
-                    shape = RoundedCornerShape(12.dp),
+                    shape = RoundedCornerShape(24.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedBorderColor = Teal, unfocusedBorderColor = Surface3,
                         cursorColor = Teal, focusedTextColor = TextPrimary, unfocusedTextColor = TextPrimary
@@ -783,7 +767,7 @@ private fun AddSourceDialog(
 
                 Text(
                     "Category",
-                    color = TextSecondary, fontSize = 12.sp, fontWeight = FontWeight.Medium
+                    color = TextSecondary, fontSize = 13.sp, fontWeight = FontWeight.Medium
                 )
                 androidx.compose.foundation.layout.FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),

@@ -1,5 +1,6 @@
 package com.hostshield.ui.screens.settings
 
+import com.hostshield.ui.components.HostShieldSwitch
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -134,8 +135,8 @@ fun ProtectionSettingsSection(
                 lanDnsStatusMessage
             },
             color = if (lanDnsRunning) Green else TextDim,
-            fontSize = 11.sp,
-            lineHeight = 15.sp
+            fontSize = 12.sp,
+            lineHeight = 17.sp
         )
         Spacer(Modifier.height(8.dp))
         Row(
@@ -150,7 +151,7 @@ fun ProtectionSettingsSection(
                 },
                 modifier = Modifier.weight(1f),
                 singleLine = true,
-                label = { Text(stringResource(R.string.lan_dns_port), fontSize = 11.sp) },
+                label = { Text(stringResource(R.string.lan_dns_port), fontSize = 12.sp) },
                 leadingIcon = { Icon(Icons.Filled.SettingsEthernet, null, modifier = Modifier.size(16.dp), tint = TextDim) },
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = Green,
@@ -185,8 +186,8 @@ fun ProtectionSettingsSection(
         Text(
             stringResource(R.string.lan_dns_permission_note),
             color = Peach,
-            fontSize = 11.sp,
-            lineHeight = 15.sp
+            fontSize = 12.sp,
+            lineHeight = 17.sp
         )
     }
 
@@ -197,8 +198,8 @@ fun ProtectionSettingsSection(
                 Text(
                     stringResource(R.string.pcap_privacy_warning),
                     color = Peach,
-                    fontSize = 11.sp,
-                    lineHeight = 15.sp,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp,
                     modifier = Modifier.padding(top = 2.dp, bottom = 4.dp)
                 )
                 FlowRow(
@@ -218,7 +219,7 @@ fun ProtectionSettingsSection(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     CircularProgressIndicator(Modifier.size(14.dp), color = Teal, strokeWidth = 1.5.dp)
-                    Text(stringResource(R.string.pcap_generating), color = TextDim, fontSize = 11.sp)
+                    Text(stringResource(R.string.pcap_generating), color = TextDim, fontSize = 12.sp)
                 }
             }
             is PcapExportState.Ready -> {
@@ -226,14 +227,14 @@ fun ProtectionSettingsSection(
                 Text(
                     stringResource(R.string.pcap_ready_summary, pcapExport.mode, pcapExport.fileName),
                     color = TextSecondary,
-                    fontSize = 11.sp,
-                    lineHeight = 15.sp,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp,
                     modifier = Modifier.padding(vertical = 2.dp)
                 )
                 Text(
                     stringResource(R.string.pcap_privacy_warning),
                     color = Peach,
-                    fontSize = 11.sp,
+                    fontSize = 12.sp,
                     modifier = Modifier.padding(vertical = 2.dp)
                 )
                 FlowRow(
@@ -244,27 +245,24 @@ fun ProtectionSettingsSection(
                     OutlinedButton(
                         onClick = onSharePcap,
                         modifier = Modifier.heightIn(min = 44.dp),
-                        shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Teal)
                     ) {
                         Icon(Icons.Filled.Share, null, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text("${stringResource(R.string.action_share)} (${sizeKb} KB)", fontSize = 11.sp)
+                        Text("${stringResource(R.string.action_share)} (${sizeKb} KB)", fontSize = 12.sp)
                     }
                     OutlinedButton(
                         onClick = onSavePcap,
                         modifier = Modifier.heightIn(min = 44.dp),
-                        shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Blue)
                     ) {
                         Icon(Icons.Filled.Save, null, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text(stringResource(R.string.action_save_as), fontSize = 11.sp)
+                        Text(stringResource(R.string.action_save_as), fontSize = 12.sp)
                     }
                     OutlinedButton(
                         onClick = onDismissPcap,
                         modifier = Modifier.heightIn(min = 44.dp),
-                        shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = TextDim),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                     ) {
@@ -277,18 +275,17 @@ fun ProtectionSettingsSection(
                 }
             }
             PcapExportState.Empty -> {
-                Text(stringResource(R.string.pcap_empty), color = TextDim, fontSize = 11.sp, modifier = Modifier.padding(vertical = 4.dp))
+                Text(stringResource(R.string.pcap_empty), color = TextDim, fontSize = 12.sp, modifier = Modifier.padding(vertical = 4.dp))
                 OutlinedButton(
                     onClick = onDismissPcap,
                     modifier = Modifier.heightIn(min = 44.dp),
-                    shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = TextDim)
                 ) {
-                    Text(stringResource(R.string.action_discard), fontSize = 11.sp)
+                    Text(stringResource(R.string.action_discard), fontSize = 12.sp)
                 }
             }
             is PcapExportState.Failed -> {
-                Text(pcapExport.error, color = Red, fontSize = 11.sp, lineHeight = 15.sp, modifier = Modifier.padding(vertical = 4.dp))
+                Text(pcapExport.error, color = Red, fontSize = 12.sp, lineHeight = 17.sp, modifier = Modifier.padding(vertical = 4.dp))
                 FlowRow(
                     modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -297,18 +294,16 @@ fun ProtectionSettingsSection(
                     OutlinedButton(
                         onClick = { onExportPcap("all") },
                         modifier = Modifier.heightIn(min = 44.dp),
-                        shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Teal)
                     ) {
-                        Text(stringResource(R.string.action_retry), fontSize = 11.sp)
+                        Text(stringResource(R.string.action_retry), fontSize = 12.sp)
                     }
                     OutlinedButton(
                         onClick = onDismissPcap,
                         modifier = Modifier.heightIn(min = 44.dp),
-                        shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = TextDim)
                     ) {
-                        Text(stringResource(R.string.action_discard), fontSize = 11.sp)
+                        Text(stringResource(R.string.action_discard), fontSize = 12.sp)
                     }
                 }
             }
@@ -321,7 +316,7 @@ fun ProtectionSettingsSection(
         Text(
             stringResource(R.string.evidence_jsonl_title),
             color = TextPrimary,
-            fontSize = 12.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.SemiBold
         )
         Text(
@@ -333,8 +328,8 @@ fun ProtectionSettingsSection(
                 }
             ),
             color = if (evidenceRedacted) TextDim else Peach,
-            fontSize = 11.sp,
-            lineHeight = 15.sp,
+            fontSize = 12.sp,
+            lineHeight = 17.sp,
             modifier = Modifier.padding(top = 2.dp, bottom = 4.dp)
         )
 
@@ -361,7 +356,7 @@ fun ProtectionSettingsSection(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     CircularProgressIndicator(Modifier.size(14.dp), color = Teal, strokeWidth = 1.5.dp)
-                    Text(stringResource(R.string.evidence_jsonl_generating), color = TextDim, fontSize = 11.sp)
+                    Text(stringResource(R.string.evidence_jsonl_generating), color = TextDim, fontSize = 12.sp)
                 }
             }
             is EvidenceJsonlExportState.Ready -> {
@@ -374,16 +369,16 @@ fun ProtectionSettingsSection(
                         evidenceJsonlExport.chunkCount
                     ),
                     color = TextSecondary,
-                    fontSize = 11.sp,
-                    lineHeight = 15.sp,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp,
                     modifier = Modifier.padding(vertical = 2.dp)
                 )
                 if (evidenceJsonlExport.truncated) {
                     Text(
                         stringResource(R.string.evidence_jsonl_truncated),
                         color = Peach,
-                        fontSize = 11.sp,
-                        lineHeight = 15.sp,
+                        fontSize = 12.sp,
+                        lineHeight = 17.sp,
                         modifier = Modifier.padding(vertical = 2.dp)
                     )
                 }
@@ -395,27 +390,24 @@ fun ProtectionSettingsSection(
                     OutlinedButton(
                         onClick = onShareEvidenceJsonl,
                         modifier = Modifier.heightIn(min = 44.dp),
-                        shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Teal)
                     ) {
                         Icon(Icons.Filled.Share, null, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text("${stringResource(R.string.action_share)} (${sizeKb} KB)", fontSize = 11.sp)
+                        Text("${stringResource(R.string.action_share)} (${sizeKb} KB)", fontSize = 12.sp)
                     }
                     OutlinedButton(
                         onClick = onSaveEvidenceJsonl,
                         modifier = Modifier.heightIn(min = 44.dp),
-                        shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = Blue)
                     ) {
                         Icon(Icons.Filled.Save, null, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text(stringResource(R.string.action_save_as), fontSize = 11.sp)
+                        Text(stringResource(R.string.action_save_as), fontSize = 12.sp)
                     }
                     OutlinedButton(
                         onClick = onDismissEvidenceJsonl,
                         modifier = Modifier.heightIn(min = 44.dp),
-                        shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.outlinedButtonColors(contentColor = TextDim),
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
                     ) {
@@ -431,7 +423,7 @@ fun ProtectionSettingsSection(
                 Text(
                     stringResource(R.string.evidence_jsonl_empty),
                     color = TextDim,
-                    fontSize = 11.sp,
+                    fontSize = 12.sp,
                     modifier = Modifier.padding(vertical = 4.dp)
                 )
                 EvidenceJsonlControls(
@@ -450,18 +442,17 @@ fun ProtectionSettingsSection(
                 OutlinedButton(
                     onClick = onDismissEvidenceJsonl,
                     modifier = Modifier.heightIn(min = 44.dp),
-                    shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = TextDim)
                 ) {
-                    Text(stringResource(R.string.action_discard), fontSize = 11.sp)
+                    Text(stringResource(R.string.action_discard), fontSize = 12.sp)
                 }
             }
             is EvidenceJsonlExportState.Failed -> {
                 Text(
                     evidenceJsonlExport.error,
                     color = Red,
-                    fontSize = 11.sp,
-                    lineHeight = 15.sp,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp,
                     modifier = Modifier.padding(vertical = 4.dp)
                 )
                 EvidenceJsonlControls(
@@ -480,10 +471,9 @@ fun ProtectionSettingsSection(
                 OutlinedButton(
                     onClick = onDismissEvidenceJsonl,
                     modifier = Modifier.heightIn(min = 44.dp),
-                    shape = RoundedCornerShape(8.dp),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = TextDim)
                 ) {
-                    Text(stringResource(R.string.action_discard), fontSize = 11.sp)
+                    Text(stringResource(R.string.action_discard), fontSize = 12.sp)
                 }
             }
         }
@@ -499,13 +489,12 @@ private fun PcapExportButton(
     OutlinedButton(
         onClick = { onExportPcap(mode) },
         modifier = Modifier.heightIn(min = 44.dp),
-        shape = RoundedCornerShape(8.dp),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = Teal),
         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
     ) {
         Icon(Icons.Filled.SaveAlt, null, modifier = Modifier.size(15.dp))
         Spacer(Modifier.width(4.dp))
-        Text(label, fontSize = 11.sp)
+        Text(label, fontSize = 12.sp)
     }
 }
 
@@ -529,18 +518,12 @@ private fun EvidenceJsonlControls(
         Text(
             stringResource(R.string.evidence_jsonl_redact),
             color = TextSecondary,
-            fontSize = 11.sp,
+            fontSize = 12.sp,
             modifier = Modifier.weight(1f)
         )
-        Switch(
+        HostShieldSwitch(
             checked = redacted,
             onCheckedChange = onRedactedChange,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = Teal,
-                checkedTrackColor = Teal.copy(alpha = 0.35f),
-                uncheckedThumbColor = TextDim,
-                uncheckedTrackColor = Surface3
-            )
         )
     }
 
@@ -556,7 +539,7 @@ private fun EvidenceJsonlControls(
                 label = {
                     Text(
                         stringResource(R.string.evidence_jsonl_window_days, option),
-                        fontSize = 11.sp
+                        fontSize = 12.sp
                     )
                 }
             )
@@ -568,7 +551,7 @@ private fun EvidenceJsonlControls(
         onValueChange = onQueryChange,
         modifier = Modifier.fillMaxWidth(),
         singleLine = true,
-        label = { Text(stringResource(R.string.evidence_jsonl_query_label), fontSize = 11.sp) },
+        label = { Text(stringResource(R.string.evidence_jsonl_query_label), fontSize = 12.sp) },
         leadingIcon = { Icon(Icons.Filled.Search, null, modifier = Modifier.size(16.dp), tint = TextDim) },
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = Teal,
@@ -586,7 +569,7 @@ private fun EvidenceJsonlControls(
         onValueChange = onAppFilterChange,
         modifier = Modifier.fillMaxWidth(),
         singleLine = true,
-        label = { Text(stringResource(R.string.evidence_jsonl_app_label), fontSize = 11.sp) },
+        label = { Text(stringResource(R.string.evidence_jsonl_app_label), fontSize = 12.sp) },
         leadingIcon = { Icon(Icons.Filled.Apps, null, modifier = Modifier.size(16.dp), tint = TextDim) },
         colors = OutlinedTextFieldDefaults.colors(
             focusedBorderColor = Teal,
@@ -619,12 +602,11 @@ private fun EvidenceJsonlExportButton(
     OutlinedButton(
         onClick = { onExport(mode) },
         modifier = Modifier.heightIn(min = 44.dp),
-        shape = RoundedCornerShape(8.dp),
         colors = ButtonDefaults.outlinedButtonColors(contentColor = Teal),
         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
     ) {
         Icon(Icons.Filled.SaveAlt, null, modifier = Modifier.size(15.dp))
         Spacer(Modifier.width(4.dp))
-        Text(label, fontSize = 11.sp)
+        Text(label, fontSize = 12.sp)
     }
 }

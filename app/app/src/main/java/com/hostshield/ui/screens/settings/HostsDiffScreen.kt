@@ -115,8 +115,8 @@ fun HostsDiffScreen(viewModel: HostsDiffViewModel = hiltViewModel(), onBack: () 
                     Row(
                         modifier = Modifier.fillMaxWidth().background(bgColor).padding(horizontal = 4.dp, vertical = 1.dp).horizontalScroll(rememberScrollState())
                     ) {
-                        Text("${index + 1}", modifier = Modifier.width(40.dp), color = TextDim.copy(alpha = 0.4f), fontSize = 10.sp, fontFamily = FontFamily.Monospace)
-                        Text(line.text, color = textColor, fontSize = 10.sp, fontFamily = FontFamily.Monospace, maxLines = 1)
+                        Text("${index + 1}", modifier = Modifier.width(40.dp), color = TextDim.copy(alpha = 0.4f), fontSize = 12.sp, fontFamily = FontFamily.Monospace)
+                        Text(line.text, color = textColor, fontSize = 12.sp, fontFamily = FontFamily.Monospace, maxLines = 1)
                     }
                 }
             }

@@ -135,11 +135,11 @@ fun HostsEditorScreen(
                     .padding(horizontal = 12.dp, vertical = 4.dp),
                 textStyle = LocalTextStyle.current.copy(
                     fontFamily = FontFamily.Monospace,
-                    fontSize = 11.sp,
-                    lineHeight = 15.sp,
+                    fontSize = 12.sp,
+                    lineHeight = 17.sp,
                     color = TextPrimary
                 ),
-                shape = RoundedCornerShape(8.dp),
+                shape = RoundedCornerShape(14.dp),
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = Surface3,
                     unfocusedBorderColor = Surface2,
