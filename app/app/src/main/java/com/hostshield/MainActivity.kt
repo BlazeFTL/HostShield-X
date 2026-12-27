@@ -404,7 +404,7 @@ private fun StartupLoadingScreen() {
         ) {
             Icon(Icons.Filled.Shield, contentDescription = null, tint = Teal, modifier = Modifier.size(40.dp))
             Spacer(Modifier.height(16.dp))
-            Text("Preparing HostShield", color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
+            Text("Preparing HostShield X", color = TextPrimary, fontWeight = FontWeight.SemiBold, fontSize = 18.sp)
             Spacer(Modifier.height(6.dp))
             Text(
                 "Checking device capabilities before setup.",

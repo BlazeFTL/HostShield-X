@@ -761,7 +761,7 @@ class SettingsViewModel @Inject constructor(
                     fileName = "hostshield_rules.json",
                     mimeType = "application/json",
                     privacyNotice = "Contains user rules and source URLs.",
-                    shareSubject = "HostShield Rules Export",
+                    shareSubject = "HostShield X Rules Export",
                     chooserTitle = "Share Rules Export",
                     content = importExport.exportJson(rules, sources)
                 )
@@ -851,7 +851,7 @@ class SettingsViewModel @Inject constructor(
                     fileName = "hostshield_blocklist.txt",
                     mimeType = "text/plain",
                     privacyNotice = "Contains enabled block and allow domains intended for sharing.",
-                    shareSubject = "HostShield Shareable Blocklist",
+                    shareSubject = "HostShield X Shareable Blocklist",
                     chooserTitle = "Share Blocklist",
                     content = importExport.exportShareableHostsFile(blockRules, allowRules)
                 )
@@ -873,7 +873,7 @@ class SettingsViewModel @Inject constructor(
                     fileName = "hostshield_firewall_rules.json",
                     mimeType = "application/json",
                     privacyNotice = "Contains per-app firewall package names and network policy.",
-                    shareSubject = "HostShield Firewall Rules Export",
+                    shareSubject = "HostShield X Firewall Rules Export",
                     chooserTitle = "Share Firewall Rules",
                     content = importExport.exportFirewallJson(rules)
                 )
@@ -900,8 +900,8 @@ class SettingsViewModel @Inject constructor(
                         kind = ExportArtifactKind.BACKUP,
                         fileName = "hostshield_backup.json",
                         mimeType = "application/json",
-                        privacyNotice = "Contains HostShield settings, rules, sources, profiles, and local preferences.",
-                        shareSubject = "HostShield Backup",
+                        privacyNotice = "Contains HostShield X settings, rules, sources, profiles, and local preferences.",
+                        shareSubject = "HostShield X Backup",
                         chooserTitle = "Share Backup",
                         content = json
                     )
@@ -974,7 +974,7 @@ class SettingsViewModel @Inject constructor(
                         file = file,
                         mimeType = "application/vnd.tcpdump.pcap",
                         privacyNotice = "Contains DNS hostnames and connection destinations.",
-                        shareSubject = "HostShield PCAP Export ($mode)",
+                        shareSubject = "HostShield X PCAP Export ($mode)",
                         chooserTitle = "Share PCAP"
                     )
                     _uiState.update {
@@ -1076,7 +1076,7 @@ class SettingsViewModel @Inject constructor(
                         file = result.file,
                         mimeType = "application/x-ndjson",
                         privacyNotice = privacyNotice,
-                        shareSubject = "HostShield Evidence JSONL ($modeKey)",
+                        shareSubject = "HostShield X Evidence JSONL ($modeKey)",
                         chooserTitle = "Share Evidence JSONL"
                     )
                     _uiState.update {
@@ -1251,7 +1251,7 @@ class SettingsViewModel @Inject constructor(
                 val topApps = repository.getTopBlockedApps(30).first()
 
                 val sb = StringBuilder()
-                sb.appendLine("HostShield Statistics Report")
+                sb.appendLine("HostShield X Statistics Report")
                 sb.appendLine("Generated,${java.time.Instant.now()}")
                 sb.appendLine()
 
@@ -1279,7 +1279,7 @@ class SettingsViewModel @Inject constructor(
                     fileName = "hostshield_stats_${java.time.LocalDate.now()}.csv",
                     mimeType = "text/csv",
                     privacyNotice = "Contains local DNS statistics, blocked domains, and app package labels.",
-                    shareSubject = "HostShield Statistics CSV",
+                    shareSubject = "HostShield X Statistics CSV",
                     chooserTitle = "Share Statistics CSV",
                     content = sb.toString()
                 )
@@ -1310,7 +1310,7 @@ class SettingsViewModel @Inject constructor(
                     file = file,
                     mimeType = "application/zip",
                     privacyNotice = "Contains device info, app configuration, local logs, and diagnostic events.",
-                    shareSubject = "HostShield Diagnostic Package",
+                    shareSubject = "HostShield X Diagnostic Package",
                     chooserTitle = "Share Diagnostic Package"
                 )
                 _uiState.update {

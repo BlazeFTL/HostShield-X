@@ -81,7 +81,7 @@ class ImportExportUtil @Inject constructor() {
      */
     fun exportHostsFormat(blockRules: List<UserRule>, allowRules: List<UserRule>): String {
         val sb = StringBuilder()
-        sb.appendLine("# HostShield Export")
+        sb.appendLine("# HostShield X Export")
         sb.appendLine("# ${java.time.Instant.now()}")
         sb.appendLine()
 
@@ -424,7 +424,7 @@ class ImportExportUtil @Inject constructor() {
     fun exportShareableHostsFile(
         blockRules: List<UserRule>,
         allowRules: List<UserRule>,
-        appName: String = "HostShield",
+        appName: String = "HostShield X",
         author: String = ""
     ): String {
         val sb = StringBuilder()
@@ -432,11 +432,11 @@ class ImportExportUtil @Inject constructor() {
         if (author.isNotEmpty()) sb.appendLine("# Author: $author")
         sb.appendLine("# Last modified: ${java.time.Instant.now()}")
         sb.appendLine("# Entries: ${blockRules.size} blocked, ${allowRules.size} allowed")
-        sb.appendLine("# Homepage: https://github.com/SysAdminDoc/HostShield")
+        sb.appendLine("# Homepage: https://github.com/BlazeFTL/HostShield-X")
         sb.appendLine("# License: GPLv3")
         sb.appendLine("#")
         sb.appendLine("# This file was exported from $appName and can be used as a")
-        sb.appendLine("# hosts source in any ad blocker (AdAway, HostShield, Pi-hole, etc).")
+        sb.appendLine("# hosts source in any ad blocker (AdAway, HostShield X, Pi-hole, etc).")
         sb.appendLine()
 
         if (allowRules.isNotEmpty()) {

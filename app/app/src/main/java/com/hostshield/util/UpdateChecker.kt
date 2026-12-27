@@ -21,7 +21,7 @@ class UpdateChecker @Inject constructor() {
     companion object {
         private const val TAG = "UpdateChecker"
         private const val RELEASES_URL =
-            "https://api.github.com/repos/${BuildConfig.UPDATE_REPO}/releases?per_page=10"
+            "https://api.github.com/repos/BlazeFTL/HostShield-X/releases?per_page=10"
         private const val MAX_RELEASES_RESPONSE_BYTES = 512L * 1024L
 
         /** First non-draft, non-prerelease release in the page, or null when there is none. */

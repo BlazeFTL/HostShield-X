@@ -102,7 +102,7 @@ private fun AuditLogTab(entries: List<AutomationAuditEntry>, dateFormat: SimpleD
 private fun CommandReferenceTab() {
     val context = LocalContext.current
     val appId = BuildConfig.APPLICATION_ID
-    val receiverComponent = "$appId/.service.AutomationReceiver"
+    val receiverComponent = "$appId/com.hostshield.service.AutomationReceiver"
 
     val commands = remember(appId) {
         listOf(
@@ -124,7 +124,7 @@ private fun CommandReferenceTab() {
             CommandEntry(
                 "Query status",
                 "adb shell am broadcast -a com.hostshield.ACTION_STATUS -n $receiverComponent",
-                "Broadcasts $appId.STATUS_RESULT with extras: enabled, blocked_count, method, version"
+                "Broadcasts com.hostshield.STATUS_RESULT with extras: enabled, blocked_count, method, version"
             ),
             CommandEntry(
                 "Refresh blocklist",

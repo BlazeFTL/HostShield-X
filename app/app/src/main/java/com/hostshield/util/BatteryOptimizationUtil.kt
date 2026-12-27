@@ -45,14 +45,14 @@ class BatteryOptimizationUtil @Inject constructor(
                 isOptimized = true,
                 oemBatteryKiller = oemKiller,
                 needsUserAction = true,
-                message = "Battery optimization is on and $oemKiller may kill HostShield. " +
-                    "Disable battery optimization and add HostShield to $oemKiller's whitelist."
+                message = "Battery optimization is on and $oemKiller may kill HostShield X. " +
+                    "Disable battery optimization and add HostShield X to $oemKiller's whitelist."
             )
             // Battery optimization ON, no OEM killer
             !isIgnoring -> BatteryStatus(
                 isOptimized = true,
                 needsUserAction = true,
-                message = "Battery optimization may stop HostShield from running in the background. " +
+                message = "Battery optimization may stop HostShield X from running in the background. " +
                     "Tap to disable battery optimization."
             )
             // Battery exemption IS granted. OEM killer may exist but the

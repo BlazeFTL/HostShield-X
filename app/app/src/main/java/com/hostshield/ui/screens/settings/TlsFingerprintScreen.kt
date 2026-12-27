@@ -125,7 +125,7 @@ fun TlsFingerprintScreen(
             HostShieldEmptyState(
                 icon = Icons.Filled.Fingerprint,
                 title = "No TLS fingerprints yet",
-                message = "Enable HostShield in VPN mode and browse normally. JA3/JA4 identities will appear here for local inspection.",
+                message = "Enable HostShield X in VPN mode and browse normally. JA3/JA4 identities will appear here for local inspection.",
                 accent = Sky,
             )
             }

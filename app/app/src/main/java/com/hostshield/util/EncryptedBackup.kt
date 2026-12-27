@@ -57,7 +57,7 @@ class EncryptedBackup @Inject constructor() {
         }
 
         require(data.size >= MIN_PAYLOAD_SIZE) {
-            "Data too short to be an encrypted HostShield backup"
+            "Data too short to be an encrypted HostShield X backup"
         }
 
         val buf = ByteBuffer.wrap(data)

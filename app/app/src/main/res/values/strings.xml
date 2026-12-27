@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">HostShield</string>
+    <string name="app_name">HostShield X</string>
     <string name="widget_description">Quick toggle and block count</string>
     <string name="shortcut_toggle_tap_shield">Tap the shield to toggle protection.</string>
     <string name="shortcut_toggle_untrusted">Toggle Protection can only be triggered from your launcher.</string>
@@ -23,7 +23,7 @@
     <string name="widget_blocked_today_count">%1$s blocked today</string>
     <string name="widget_updated_ago">Updated %1$s ago</string>
     <string name="widget_updated_just_now">Updated just now</string>
-    <string name="widget_stats_title">HostShield Stats</string>
+    <string name="widget_stats_title">HostShield X Stats</string>
     <string name="widget_blocked_today">blocked today</string>
     <string name="widget_queries">queries</string>
     <string name="widget_block_rate">block rate</string>
@@ -82,7 +82,7 @@
     <!-- Blocked-domain notification actions -->
     <string name="notification_blocked_title">Blocked: %1$s</string>
     <string name="notification_blocked_body">Blocked by %1$s (%2$s). Choose an action or view why.</string>
-    <string name="notification_blocked_reason_default">HostShield blocklist</string>
+    <string name="notification_blocked_reason_default">HostShield X blocklist</string>
     <string name="notification_allow_once">Allow once</string>
     <string name="notification_allow_10_minutes">Allow 10 min</string>
     <string name="notification_allow_always">Always allow</string>
@@ -118,13 +118,13 @@
     <string name="settings_github_unavailable">No browser is available to open GitHub.</string>
     <string name="settings_no_browser_available">No browser is available to open the download link.</string>
     <string name="settings_oem_detected">%1$s detected</string>
-    <string name="settings_oem_whitelist_hint">Add HostShield to its whitelist for reliable protection. Visit dontkillmyapp.com for device-specific instructions.</string>
+    <string name="settings_oem_whitelist_hint">Add HostShield X to its whitelist for reliable protection. Visit dontkillmyapp.com for device-specific instructions.</string>
     <string name="settings_set_accent_color">Set accent color to %1$s</string>
 
     <!-- Settings rows — titles -->
-    <string name="settings_battery_warning">Battery optimization may stop HostShield in the background</string>
+    <string name="settings_battery_warning">Battery optimization may stop HostShield X in the background</string>
     <string name="settings_disable_battery_opt">Disable battery optimization</string>
-    <string name="settings_disable_battery_opt_sub">Prevents Android from killing HostShield</string>
+    <string name="settings_disable_battery_opt_sub">Prevents Android from killing HostShield X</string>
     <string name="settings_scheduled_blocking">Scheduled blocking</string>
     <string name="settings_scheduled_blocking_sub">Auto-enable/disable at set times</string>
     <string name="settings_dns_logging">DNS logging</string>
@@ -302,9 +302,9 @@
     <string name="home_status_applying">Applying</string>
     <string name="home_status_protection_active">Protection active</string>
     <string name="home_status_tap_activate">Tap to activate</string>
-    <string name="home_shield_applying">HostShield is applying protection</string>
-    <string name="home_shield_active_a11y">HostShield protection is active. Tap to turn off protection.</string>
-    <string name="home_shield_off_a11y">HostShield protection is off. Tap to activate protection.</string>
+    <string name="home_shield_applying">HostShield X is applying protection</string>
+    <string name="home_shield_active_a11y">HostShield X protection is active. Tap to turn off protection.</string>
+    <string name="home_shield_off_a11y">HostShield X protection is off. Tap to activate protection.</string>
     <string name="home_protection_disabled">Protection disabled</string>
     <string name="home_protection_disabled_sub">Tap the shield to re-enable</string>
     <string name="home_pause_protection">Pause protection</string>
@@ -345,18 +345,18 @@
 
     <!-- QR config sharing -->
     <string name="qr_screen_title">QR Config Sharing</string>
-    <string name="qr_screen_description">Share your HostShield configuration via QR code. The recipient can scan it to import your DNS settings, custom rules, and sources.</string>
+    <string name="qr_screen_description">Share your HostShield X configuration via QR code. The recipient can scan it to import your DNS settings, custom rules, and sources.</string>
     <string name="qr_export_configuration">Export Configuration</string>
     <string name="qr_export_subtitle">Share rules, sources, and DNS preferences as one code</string>
     <string name="qr_generating">Generating…</string>
     <string name="qr_generate_code">Generate QR Code</string>
     <string name="qr_code_content_description">QR Code</string>
     <string name="qr_empty_export_title">No export code generated</string>
-    <string name="qr_empty_export_message">Generate a QR code only when you are ready to share this device\'s HostShield configuration.</string>
+    <string name="qr_empty_export_message">Generate a QR code only when you are ready to share this device\'s HostShield X configuration.</string>
     <string name="qr_encoded_string">Encoded String</string>
     <string name="qr_import_configuration">Import Configuration</string>
     <string name="qr_import_subtitle">Preview changes before anything is applied</string>
-    <string name="qr_import_hint">Paste a HostShield config string (HS:…) to preview before importing.</string>
+    <string name="qr_import_hint">Paste a HostShield X config string (HS:…) to preview before importing.</string>
     <string name="qr_placeholder">HS:…</string>
     <string name="qr_decode_preview">Decode &amp; Preview</string>
     <string name="qr_importing">Importing…</string>
@@ -377,7 +377,7 @@
     <string name="warning_doh_pin_expired_title">Encrypted DNS Pins Expired</string>
     <string name="warning_doh_pin_expired_message">Certificate pins for %1$s expired after %2$s. Encrypted DNS is blocked until the pins are updated.</string>
     <string name="warning_battery_title">Battery Optimization</string>
-    <string name="warning_battery_message">Tap to allow HostShield to run in the background</string>
+    <string name="warning_battery_message">Tap to allow HostShield X to run in the background</string>
     <string name="warning_battery_a11y">Battery optimization may interrupt protection. Open battery exemption settings.</string>
     <string name="warning_battery_dismiss">Dismiss battery optimization warning</string>
     <string name="warning_vpn_recovery_root">Android 16 VPN stack corruption detected &#8212; always-on lockdown is active but no traffic is reaching the tunnel. This is a known Android bug. Restart now to recover.</string>
@@ -438,7 +438,7 @@
     <string name="dns_benchmark">DNS benchmark</string>
     <string name="dns_benchmark_sub">Test latency to public DNS resolvers</string>
     <string name="dns_leak_test">DNS leak test</string>
-    <string name="dns_leak_test_sub">Verify queries go through HostShield</string>
+    <string name="dns_leak_test_sub">Verify queries go through HostShield X</string>
     <string name="dns_custom_upstream">Custom Upstream DNS</string>
     <string name="dns_custom_upstream_hint">Comma-separated IPs (leave empty for system default)</string>
     <string name="dns_custom_upstream_example">e.g. 1.1.1.1, 9.9.9.9</string>

@@ -69,7 +69,7 @@ class BackupCrypto private constructor() {
          */
         fun decrypt(encrypted: ByteArray, passphrase: String): ByteArray {
             require(encrypted.size >= MIN_V1_PAYLOAD_SIZE) {
-                "Data too short to be an encrypted HostShield backup"
+                "Data too short to be an encrypted HostShield X backup"
             }
 
             val buf = ByteBuffer.wrap(encrypted)
@@ -78,7 +78,7 @@ class BackupCrypto private constructor() {
             val magic = ByteArray(MAGIC.size)
             buf.get(magic)
             require(magic.contentEquals(MAGIC)) {
-                "Not an encrypted HostShield backup (invalid header)"
+                "Not an encrypted HostShield X backup (invalid header)"
             }
 
             // Validate version
@@ -103,7 +103,7 @@ class BackupCrypto private constructor() {
 
         private fun decryptV1Pbkdf2(buf: ByteBuffer, passphrase: String, totalSize: Int): ByteArray {
             require(totalSize >= MIN_V1_PAYLOAD_SIZE) {
-                "Data too short to be an encrypted HostShield backup"
+                "Data too short to be an encrypted HostShield X backup"
             }
 
             // Extract salt
@@ -148,7 +148,7 @@ class BackupCrypto private constructor() {
 
         private fun decryptV2Argon2id(buf: ByteBuffer, passphrase: String, totalSize: Int): ByteArray {
             require(totalSize >= MIN_V2_PAYLOAD_SIZE) {
-                "Data too short to be an encrypted HostShield backup"
+                "Data too short to be an encrypted HostShield X backup"
             }
 
             val params = PasswordKdf.Argon2idParams(

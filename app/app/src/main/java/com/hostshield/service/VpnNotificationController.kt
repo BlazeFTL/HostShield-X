@@ -20,7 +20,7 @@ internal class VpnNotificationController(
         val notificationManager = service.getSystemService(NotificationManager::class.java)
         NotificationChannel(
             DnsVpnService.CHANNEL_ID,
-            "HostShield VPN",
+            "HostShield X VPN",
             NotificationManager.IMPORTANCE_LOW,
         ).apply {
             description = "VPN blocking status"
@@ -28,7 +28,7 @@ internal class VpnNotificationController(
         }.let { notificationManager.createNotificationChannel(it) }
         NotificationChannel(
             DnsVpnService.ALERT_CHANNEL_ID,
-            "HostShield Alerts",
+            "HostShield X Alerts",
             NotificationManager.IMPORTANCE_DEFAULT,
         ).apply { description = "Source health and system alerts" }
             .let { notificationManager.createNotificationChannel(it) }
@@ -59,7 +59,7 @@ internal class VpnNotificationController(
             }
         }
         val builder = NotificationCompat.Builder(service, DnsVpnService.CHANNEL_ID)
-            .setContentTitle(if (paused) "HostShield Paused" else "HostShield Active")
+            .setContentTitle(if (paused) "HostShield X Paused" else "HostShield X Active")
             .setContentText(subtitle)
             .setSmallIcon(com.hostshield.R.drawable.ic_shield)
             .setOngoing(true)

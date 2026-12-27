@@ -59,7 +59,7 @@ class PrivacyScorer @Inject constructor(
         // Battery optimization exempt (10 pts)
         val batteryOk = !batteryUtil.check().isOptimized
         items.add(ScoreItem("Battery exempt", if (batteryOk) 10 else 0, 10, batteryOk,
-            if (!batteryOk) "Prevents Android from killing HostShield" else ""))
+            if (!batteryOk) "Prevents Android from killing HostShield X" else ""))
 
         // Network firewall (10 pts)
         val firewall = prefs.networkFirewallEnabled.first()

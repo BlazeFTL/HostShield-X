@@ -668,7 +668,7 @@ fun StatsScreen(viewModel: StatsViewModel = hiltViewModel(), onNavigateToLogs: (
                         HostShieldCompactState(
                             icon = Icons.Filled.CalendarMonth,
                             title = "No daily history yet",
-                            message = "Daily totals will appear once HostShield records a full activity window.",
+                            message = "Daily totals will appear once HostShield X records a full activity window.",
                             accent = Peach,
                         )
                     } else {

@@ -8,7 +8,7 @@
         android:shortcutLongLabel="@string/shortcut_toggle_long">
         <intent
             android:action="com.hostshield.SHORTCUT_TOGGLE"
-            android:targetPackage="com.hostshield"
+            android:targetPackage="com.blazeftl.hostshieldx"
             android:targetClass="com.hostshield.MainActivity" />
     </shortcut>
     <shortcut
@@ -19,7 +19,7 @@
         android:shortcutLongLabel="@string/shortcut_refresh_long">
         <intent
             android:action="com.hostshield.SHORTCUT_REFRESH"
-            android:targetPackage="com.hostshield"
+            android:targetPackage="com.blazeftl.hostshieldx"
             android:targetClass="com.hostshield.MainActivity" />
     </shortcut>
     <shortcut
@@ -30,7 +30,7 @@
         android:shortcutLongLabel="@string/shortcut_logs_long">
         <intent
             android:action="com.hostshield.SHORTCUT_LOGS"
-            android:targetPackage="com.hostshield"
+            android:targetPackage="com.blazeftl.hostshieldx"
             android:targetClass="com.hostshield.MainActivity" />
     </shortcut>
 </shortcuts>

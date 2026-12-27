@@ -98,7 +98,7 @@ class LogCleanupWorker @AssistedInject constructor(
         val nm = applicationContext.getSystemService(NotificationManager::class.java) ?: return
         NotificationChannel(
             MAINTENANCE_CHANNEL_ID,
-            "HostShield Maintenance",
+            "HostShield X Maintenance",
             NotificationManager.IMPORTANCE_LOW,
         ).apply { description = "Log cleanup and other background maintenance notices" }
             .let { nm.createNotificationChannel(it) }

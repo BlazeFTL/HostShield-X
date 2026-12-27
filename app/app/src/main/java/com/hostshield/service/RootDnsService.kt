@@ -149,7 +149,7 @@ class RootDnsService : Service() {
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_shield)
-            .setContentTitle("HostShield Root Mode")
+            .setContentTitle("HostShield X Root Mode")
             .setContentText(text)
             .setContentIntent(openIntent)
             .addAction(R.drawable.ic_shield, "Stop", stopIntent)

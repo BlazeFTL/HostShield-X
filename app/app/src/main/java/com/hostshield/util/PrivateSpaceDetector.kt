@@ -49,6 +49,6 @@ object PrivateSpaceDetector {
             "Root-mode iptables rules may not cover Private Space apps."
         }
         return "Android Private Space detected. $modeNote " +
-            "For full coverage, install HostShield within Private Space separately."
+            "For full coverage, install HostShield X within Private Space separately."
     }
 }

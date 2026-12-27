@@ -66,7 +66,7 @@ import com.hostshield.ui.screens.home.GlassCard
 import com.hostshield.ui.theme.*
 import com.hostshield.service.localDnsRequiresLocalNetworkPermission
 
-internal const val HOSTSHIELD_GITHUB_REPOSITORY_URL = "https://github.com/SysAdminDoc/HostShield"
+internal const val HOSTSHIELD_GITHUB_REPOSITORY_URL = "https://github.com/BlazeFTL/HostShield-X"
 
 internal fun hostShieldGitHubRepositoryIntent(context: Context): Intent =
     Intent(Intent.ACTION_VIEW, HOSTSHIELD_GITHUB_REPOSITORY_URL.toUri()).apply {

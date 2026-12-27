@@ -273,10 +273,10 @@ class HomeViewModel @Inject constructor(
             val status = privateDnsDetector.detect()
             val warning = when {
                 status.mode == PrivateDnsDetector.PrivateDnsMode.STRICT ->
-                    "Private DNS is set to \"${status.hostname}\". This bypasses HostShield's DNS filtering. " +
+                    "Private DNS is set to \"${status.hostname}\". This bypasses HostShield X's DNS filtering. " +
                     "Go to Settings > Network > Private DNS and set it to \"Off\" for full protection."
                 status.mode == PrivateDnsDetector.PrivateDnsMode.AUTOMATIC ->
-                    "Private DNS is set to \"Automatic\". Some queries may bypass HostShield. " +
+                    "Private DNS is set to \"Automatic\". Some queries may bypass HostShield X. " +
                     "For full protection, set Private DNS to \"Off\" in system settings."
                 else -> null
             }
@@ -370,9 +370,9 @@ class HomeViewModel @Inject constructor(
             val dnsStatus = privateDnsDetector.detect()
             val dnsWarning = when {
                 dnsStatus.mode == PrivateDnsDetector.PrivateDnsMode.STRICT ->
-                    "Private DNS is set to \"${dnsStatus.hostname}\". This bypasses HostShield's DNS filtering."
+                    "Private DNS is set to \"${dnsStatus.hostname}\". This bypasses HostShield X's DNS filtering."
                 dnsStatus.mode == PrivateDnsDetector.PrivateDnsMode.AUTOMATIC ->
-                    "Private DNS is set to \"Automatic\". Some queries may bypass HostShield."
+                    "Private DNS is set to \"Automatic\". Some queries may bypass HostShield X."
                 else -> null
             }
             _uiState.update { it.copy(privateDnsWarning = dnsWarning) }
@@ -619,7 +619,7 @@ class HomeViewModel @Inject constructor(
             }
         } else {
             _uiState.update { it.copy(
-                errorMessage = "VPN permission denied. HostShield needs VPN access to filter DNS queries.",
+                errorMessage = "VPN permission denied. HostShield X needs VPN access to filter DNS queries.",
                 isApplying = false
             ) }
         }
@@ -690,7 +690,7 @@ class HomeViewModel @Inject constructor(
                     _uiState.update {
                         it.copy(
                             isEnabled = false, isApplying = false, progressMessage = "",
-                            errorMessage = "Android blocked DNS proxy restart. Open HostShield and enable protection again."
+                            errorMessage = "Android blocked DNS proxy restart. Open HostShield X and enable protection again."
                         )
                     }
                     return@launch
@@ -753,8 +753,8 @@ class HomeViewModel @Inject constructor(
 
             _uiState.update { it.copy(progressMessage = "Configuring DNS proxy ($count domains)...") }
             rootUtil.writeHostsFile(
-                "# HostShield root mode — blocking via DNS proxy\n" +
-                "# Do not edit: this file is managed by HostShield\n" +
+                "# HostShield X root mode — blocking via DNS proxy\n" +
+                "# Do not edit: this file is managed by HostShield X\n" +
                 "127.0.0.1 localhost\n::1 localhost\n"
             )
 
@@ -921,7 +921,7 @@ class HomeViewModel @Inject constructor(
                                 isEnabled = false,
                                 isApplying = false,
                                 progressMessage = "",
-                                errorMessage = "Android blocked protection restart. Open HostShield and enable protection again."
+                                errorMessage = "Android blocked protection restart. Open HostShield X and enable protection again."
                             )
                         }
                         return@launch
@@ -945,7 +945,7 @@ class HomeViewModel @Inject constructor(
                                 isEnabled = false,
                                 isApplying = false,
                                 progressMessage = "",
-                                errorMessage = "Android blocked DNS proxy restart. Open HostShield and enable protection again."
+                                errorMessage = "Android blocked DNS proxy restart. Open HostShield X and enable protection again."
                             )
                         }
                         return@launch

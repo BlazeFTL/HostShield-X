@@ -87,7 +87,7 @@ fun AppLogsScreen(
                 HostShieldEmptyState(
                     icon = Icons.Filled.Dns,
                     title = "No domains recorded",
-                    message = "Domains appear here after this app makes DNS requests while HostShield is active.",
+                    message = "Domains appear here after this app makes DNS requests while HostShield X is active.",
                     accent = Teal,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 20.dp),
                 )
@@ -121,7 +121,7 @@ fun AppLogsScreen(
                 HostShieldEmptyState(
                     icon = Icons.Filled.History,
                     title = "No recent queries",
-                    message = "The timeline fills as this app sends DNS traffic through HostShield.",
+                    message = "The timeline fills as this app sends DNS traffic through HostShield X.",
                     accent = Blue,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 20.dp),
                 )

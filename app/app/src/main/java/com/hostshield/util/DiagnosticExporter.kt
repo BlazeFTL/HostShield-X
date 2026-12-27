@@ -139,7 +139,7 @@ class DiagnosticExporter @Inject constructor(
         val ts = SimpleDateFormat("yyyy-MM-dd HH:mm:ss z", Locale.US).format(Date())
 
         sb.appendLine("╔══════════════════════════════════════════════════╗")
-        sb.appendLine("║       HostShield Diagnostic Report               ║")
+        sb.appendLine("║       HostShield X Diagnostic Report             ║")
         sb.appendLine("╚══════════════════════════════════════════════════╝")
         sb.appendLine("Generated: $ts")
         sb.appendLine()
@@ -413,7 +413,7 @@ class DiagnosticExporter @Inject constructor(
             val intent = Intent(Intent.ACTION_SEND).apply {
                 type = "application/zip"
                 putExtra(Intent.EXTRA_STREAM, uri)
-                putExtra(Intent.EXTRA_SUBJECT, "HostShield Diagnostic Package")
+                putExtra(Intent.EXTRA_SUBJECT, "HostShield X Diagnostic Package")
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                 addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }

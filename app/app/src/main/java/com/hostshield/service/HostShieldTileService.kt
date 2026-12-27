@@ -156,7 +156,7 @@ class HostShieldTileService : TileService() {
     private fun updateTile(isEnabled: Boolean, method: BlockMethod) {
         val tile = qsTile ?: return
         tile.state = if (isEnabled) Tile.STATE_ACTIVE else Tile.STATE_INACTIVE
-        tile.label = "HostShield"
+        tile.label = "HostShield X"
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             tile.subtitle = when {
                 !isEnabled -> "Off"

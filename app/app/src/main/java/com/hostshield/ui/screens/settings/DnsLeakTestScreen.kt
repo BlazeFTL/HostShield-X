@@ -56,7 +56,7 @@ fun DnsLeakTestScreen(
     Column(modifier = Modifier.fillMaxSize().background(Black)) {
         HostShieldBackHeader(
             title = "DNS leak test",
-            subtitle = "Verify DNS queries are filtered through HostShield",
+            subtitle = "Verify DNS queries are filtered through HostShield X",
             onBack = onBack,
             actions = {
                 HostShieldInlineAction(
@@ -123,8 +123,8 @@ fun DnsLeakTestScreen(
                                     fontWeight = FontWeight.Bold, fontSize = 16.sp
                                 )
                                 Text(
-                                    if (pass) "DNS queries appear to stay inside HostShield filtering."
-                                    else "Some queries may be bypassing HostShield filtering.",
+                                    if (pass) "DNS queries appear to stay inside HostShield X filtering."
+                                    else "Some queries may be bypassing HostShield X filtering.",
                                     color = TextSecondary, fontSize = 13.sp
                                 )
                             }

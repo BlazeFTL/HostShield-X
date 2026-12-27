@@ -264,7 +264,7 @@ private fun StatusTab(state: DnsToolsState, viewModel: DnsToolsViewModel) {
                     HostShieldCompactState(
                         icon = Icons.Filled.Storage,
                         title = "DNS cache is empty",
-                        message = "Cached lookups will appear here after HostShield resolves domains.",
+                        message = "Cached lookups will appear here after HostShield X resolves domains.",
                         accent = Teal,
                     )
                 }

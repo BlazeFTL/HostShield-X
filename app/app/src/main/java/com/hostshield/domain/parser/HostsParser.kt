@@ -422,7 +422,7 @@ object HostsParser {
             parts.add("Applied $appScopedApplied app-scoped AdGuard rule(s) for per-app DNS policy.")
         }
         if (scoped > 0) {
-            parts.add("Skipped $scoped scoped AdGuard rule(s) with unsupported or invalid app/client/ctag modifiers; HostShield rejected them instead of applying them globally.")
+            parts.add("Skipped $scoped scoped AdGuard rule(s) with unsupported or invalid app/client/ctag modifiers; HostShield X rejected them instead of applying them globally.")
         }
         if (unsupported > 0) {
             parts.add("Skipped $unsupported rule(s) with browser-only modifiers (e.g. \$removeparam/\$redirect/\$csp) instead of applying them as whole-domain DNS blocks.")

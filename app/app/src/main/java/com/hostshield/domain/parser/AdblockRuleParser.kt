@@ -189,7 +189,7 @@ object AdblockRuleParser {
                             lineNumber = lineNumber,
                             reason = "unsupported_scoped_modifier",
                             modifier = scopedModifier,
-                            message = "Skipped scoped AdGuard DNS rule instead of applying it globally; HostShield does not yet enforce per-app or per-client source modifiers."
+                            message = "Skipped scoped AdGuard DNS rule instead of applying it globally; HostShield X does not yet enforce per-app or per-client source modifiers."
                         )
                     )
                     skippedLines++

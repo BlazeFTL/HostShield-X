@@ -172,7 +172,7 @@ fun AppsScreen(viewModel: AppsViewModel = hiltViewModel(), onBack: () -> Unit = 
                     icon = Icons.Filled.Apps,
                     title = if (query.isBlank()) "No app activity yet" else "No apps match this search",
                     message = if (query.isBlank()) {
-                        "Enable VPN protection and open a few apps. HostShield will group DNS activity here by app."
+                        "Enable VPN protection and open a few apps. HostShield X will group DNS activity here by app."
                     } else {
                         "Try a different app name, package id, or saved filter."
                     },

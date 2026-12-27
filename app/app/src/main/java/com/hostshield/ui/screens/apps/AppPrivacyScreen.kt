@@ -104,7 +104,7 @@ fun AppPrivacyScreen(
                     HostShieldEmptyState(
                         icon = Icons.Filled.PrivacyTip,
                         title = "No app data yet",
-                        message = "Run protection for a while so HostShield can grade apps from local DNS activity and embedded tracker signals.",
+                        message = "Run protection for a while so HostShield X can grade apps from local DNS activity and embedded tracker signals.",
                         accent = Mauve,
                     )
                 }

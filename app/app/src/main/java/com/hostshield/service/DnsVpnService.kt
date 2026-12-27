@@ -809,7 +809,7 @@ class DnsVpnService : VpnService() {
             shutdownPipeWrite = pipe[1]
 
             val builder = Builder()
-                .setSession("HostShield")
+                .setSession("HostShield X")
                 .setMtu(VPN_MTU)
             // IPv4 + IPv6 dual-stack. Some OEM builds reject the IPv6 ULA
             // address on `addAddress` — skip it gracefully and continue v4-only

@@ -64,11 +64,12 @@ jobs:
             exit 1
           fi
           echo "VERSION=$name" >> "$GITHUB_ENV"
-          echo "APK=HostShield-V$name.apk" >> "$GITHUB_ENV"
+          echo "APK=HostShield-X-V$name.apk" >> "$GITHUB_ENV"
 
       - name: Optimize images
         if: inputs.shrink
         run: |
+          find app/app/src/main/res -name '*.png' | grep -q . || exit 0
           sudo apt-get update -qq
           sudo apt-get install -y -qq webp
           find app/app/src/main/res -name '*.png' ! -name '*.9.png' \
@@ -110,4 +111,4 @@ jobs:
               printf '\n**Full Changelog**: https://github.com/%s/compare/%s...%s\n' "$GH_REPO" "$prev" "$tag"
             fi
           } > notes.md
-          gh release create "$tag" "$APK" --title "HostShield $tag" --notes-file notes.md --target "$(git rev-parse HEAD)"
+          gh release create "$tag" "$APK" --title "HostShield X $tag" --notes-file notes.md --target "$(git rev-parse HEAD)"

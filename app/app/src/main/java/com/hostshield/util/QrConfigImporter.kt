@@ -221,7 +221,7 @@ class QrConfigImporter @Inject constructor(
             dohEnabled = prefs.dohEnabled.first(),
             dohProvider = prefs.dohProvider.first(),
             sourceUrls = sources,
-            profileName = "HostShield Config",
+            profileName = "HostShield X Config",
         )
     }
 

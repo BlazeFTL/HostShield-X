@@ -510,7 +510,7 @@ class IptablesManager @Inject constructor(
      */
     suspend fun dumpFullDiagnostic(): String {
         val parts = mutableListOf<String>()
-        parts.add("=== HostShield Firewall Diagnostic ===")
+        parts.add("=== HostShield X Firewall Diagnostic ===")
         parts.add("Active: ${_isActive.value}, Rules: ${_lastApplyCount.value}")
         parts.add("")
 

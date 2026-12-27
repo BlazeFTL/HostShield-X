@@ -36,15 +36,13 @@ android {
         compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.hostshield"
+        applicationId = "com.blazeftl.hostshieldx"
         minSdk = 26
         targetSdk = 37
         versionCode = 151
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-
-        buildConfigField("String", "UPDATE_REPO", "\"${releaseEnv("GITHUB_REPOSITORY") ?: "BlazeFTL/HostShield"}\"")
 
         ksp {
             arg("room.schemaLocation", "$projectDir/schemas")

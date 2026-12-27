@@ -109,7 +109,7 @@ internal class VpnRecoveryMonitor(
             if (advisoryState.value == null) {
                 advisoryState.value = VpnRecoveryAdvisory(
                     title = "Restart device to recover VPN",
-                    message = "Android 16 always-on lockdown is active, but HostShield has not received tunnel traffic since startup. This can happen after system updates; a device restart usually restores the VPN stack.",
+                    message = "Android 16 always-on lockdown is active, but HostShield X has not received tunnel traffic since startup. This can happen after system updates; a device restart usually restores the VPN stack.",
                     detectedAtMillis = System.currentTimeMillis(),
                 )
                 Log.w(TAG, "Android 16 VPN recovery advisory raised: $snapshot")

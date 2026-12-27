@@ -30,7 +30,7 @@ class SourceFailureNotifier @Inject constructor(
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
         NotificationChannel(
             DnsVpnService.ALERT_CHANNEL_ID,
-            "HostShield Alerts",
+            "HostShield X Alerts",
             NotificationManager.IMPORTANCE_DEFAULT,
         ).apply { description = "Source health and system alerts" }
             .let { nm.createNotificationChannel(it) }

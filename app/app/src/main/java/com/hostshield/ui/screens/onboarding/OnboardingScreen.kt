@@ -227,7 +227,7 @@ private fun WelcomePage(onNext: () -> Unit) {
 
         Spacer(Modifier.height(40.dp))
 
-        Text("HostShield", fontSize = 32.sp, fontWeight = FontWeight.Bold, color = TextPrimary, letterSpacing = 0.sp)
+        Text("HostShield X", fontSize = 32.sp, fontWeight = FontWeight.Bold, color = TextPrimary, letterSpacing = 0.sp)
         Spacer(Modifier.height(8.dp))
         Text(
             "System-wide ad blocking\nfor your Android device",
@@ -416,7 +416,7 @@ private fun PrivateDnsWarningPage(
 
         Text(
             "Your device has Private DNS set to $modeText. " +
-            "This bypasses HostShield's VPN filtering — DNS queries go directly to the Private DNS provider instead of through HostShield.",
+            "This bypasses HostShield X's VPN filtering — DNS queries go directly to the Private DNS provider instead of through HostShield X.",
             color = TextSecondary, textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodyMedium, lineHeight = 22.sp
         )
@@ -441,7 +441,7 @@ private fun PrivateDnsWarningPage(
                 }
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "HostShield's DoH feature provides encrypted DNS without needing Private DNS.",
+                    "HostShield X's DoH feature provides encrypted DNS without needing Private DNS.",
                     color = TextDim, fontSize = 12.sp, lineHeight = 19.sp
                 )
             }
@@ -748,7 +748,7 @@ private fun ReadyPage(
 
         val methodName = if (method == BlockMethod.ROOT_HOSTS) "Root" else "VPN"
         Text(
-            "HostShield will use $methodName mode with 4 pre-enabled sources. " +
+            "HostShield X will use $methodName mode with 4 pre-enabled sources. " +
             "Tap Activate to start blocking ads and trackers immediately.",
             color = TextSecondary, textAlign = TextAlign.Center,
             style = MaterialTheme.typography.bodyMedium, lineHeight = 22.sp

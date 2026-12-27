@@ -497,7 +497,7 @@ class DnsProxyService : Service() {
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_shield)
-            .setContentTitle("HostShield DNS Proxy")
+            .setContentTitle("HostShield X DNS Proxy")
             .setContentText(text)
             .setContentIntent(openIntent)
             .addAction(R.drawable.ic_shield, "Stop", stopIntent)

@@ -231,7 +231,7 @@ fun WebDavSyncScreen(
             HostShieldEmptyState(
                 icon = Icons.Filled.CloudDone,
                 title = "Connected. No remote files found.",
-                message = "The server accepted the credentials. HostShield backups will appear here after the first upload.",
+                message = "The server accepted the credentials. HostShield X backups will appear here after the first upload.",
                 accent = Blue,
             )
         }
