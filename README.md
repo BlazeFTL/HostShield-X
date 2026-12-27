@@ -1,3 +1,5 @@
+## **Archived**: As I Forked It Thinking I Could Exclude Apps With Root Mode But Thats Not Possible
+
 <p align="center">
   <img src="assets/banner.webp" alt="HostShield X" width="100%">
 </p>
